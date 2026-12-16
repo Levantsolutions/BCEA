@@ -126,7 +126,7 @@ def compile_newsletter_digest(req: DigestRequest) -> dict[str, str]:
         f'<p style="margin-top:20px;font-size:12px;color:#536170;">Invergarry Adult Education Centre, 12772 88 Ave, Surrey, BC · Cookie-free reporting</p>'
         f"</div></div>"
     )
-    text = f"BC Egyptian Academy — Issue #{req.issue_number}: {req.subject_en}\n\n" + "\n\n".join(
+    text = f"BC Egyptian Academy · Issue #{req.issue_number}: {req.subject_en}\n\n" + "\n\n".join(
         f"- {a.title.en}\n  {a.excerpt.en}" for a in req.articles
     )
     return {"html": html, "text": text}

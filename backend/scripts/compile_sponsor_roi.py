@@ -61,7 +61,7 @@ def render_report(campaign: dict[str, Any], s: dict[str, Any], month: str) -> tu
   <div style="max-width:600px;margin:0 auto;background:#fff;border:1px solid #E6DFD1;border-radius:16px;overflow:hidden;">
     <div style="background:#0C2238;color:#fff;padding:24px;">
       <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#C59234;">BC Egyptian Academy · Monthly Partner Report</div>
-      <h1 style="margin:8px 0 0;font-size:22px;">{name} — {month}</h1>
+      <h1 style="margin:8px 0 0;font-size:22px;">{name} · {month}</h1>
       <p style="margin:4px 0 0;font-size:13px;color:rgba(255,255,255,0.75);">{tier} Community Partner · Privacy-first, cookie-free aggregate stats</p>
     </div>
     <div style="padding:24px;">
@@ -101,7 +101,7 @@ def render_report(campaign: dict[str, Any], s: dict[str, Any], month: str) -> tu
 </html>"""
 
     text = (
-        f"BC Egyptian Academy — Monthly Community Partner Report ({month})\n"
+        f"BC Egyptian Academy · Monthly Community Partner Report ({month})\n"
         f"Partner: {name} ({tier})\n"
         f"Impressions: {impressions:,} | Clicks: {clicks:,} | CTR: {ctr}%\n"
         f"(Privacy-first, cookie-free aggregate counts only.)\n"

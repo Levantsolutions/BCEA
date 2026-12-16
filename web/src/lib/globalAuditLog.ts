@@ -1,4 +1,5 @@
 import type { GlobalAuditEvent, GlobalAuditModule } from "@/types/bcea";
+import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
 const AUDIT_STORAGE_KEY = "bcea_global_audit_log_v1";
 export const AUDIT_UPDATED_EVENT = "bcea:audit-log-updated";
@@ -99,8 +100,13 @@ export function loadGlobalAuditEvents(): GlobalAuditEvent[] {
   try {
     const raw = localStorage.getItem(AUDIT_STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as GlobalAuditEvent[];
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      const parsed = sanitizeEmDashesDeep(JSON.parse(raw) as GlobalAuditEvent[]);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        if (containsLegacyEmDash(raw)) {
+          localStorage.setItem(AUDIT_STORAGE_KEY, JSON.stringify(parsed));
+        }
+        return parsed;
+      }
     }
   } catch {
     /* ignore */

@@ -62,6 +62,7 @@ import {
   SEED_SUPPORT_TICKETS,
 } from "@/data/seedNoCode";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
+import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
 const STORE_KEY = "bcea_platform_data_v3";
 
@@ -204,16 +205,28 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
         const rawTickets = localStorage.getItem("bcea_support_tickets_v1");
         const savedTickets = rawTickets ? (JSON.parse(rawTickets) as VisitorSupportTicket[]) : null;
         if (raw || savedTickets) {
-          const parsed = raw ? (JSON.parse(raw) as Partial<PersistedState>) : {};
-          setState((prev) => ({
-            ...prev,
-            ...parsed,
-            tickets:
-              savedTickets && Array.isArray(savedTickets) && savedTickets.length > 0
-                ? savedTickets
-                : parsed.tickets ?? prev.tickets,
-            telemetry: [...(parsed.telemetry ?? []), ...prev.telemetry].slice(0, 600),
-          }));
+          const parsed = raw ? sanitizeEmDashesDeep(JSON.parse(raw) as Partial<PersistedState>) : {};
+          const cleanTickets = savedTickets ? sanitizeEmDashesDeep(savedTickets) : null;
+          setState((prev) => {
+            const nextState: PersistedState = {
+              ...prev,
+              ...parsed,
+              tickets:
+                cleanTickets && Array.isArray(cleanTickets) && cleanTickets.length > 0
+                  ? cleanTickets
+                  : parsed.tickets ?? prev.tickets,
+              telemetry: [...(parsed.telemetry ?? []), ...prev.telemetry].slice(0, 600),
+            };
+            if (containsLegacyEmDash(raw) || containsLegacyEmDash(rawTickets)) {
+              try {
+                localStorage.setItem(STORE_KEY, JSON.stringify(nextState));
+                localStorage.setItem("bcea_support_tickets_v1", JSON.stringify(nextState.tickets));
+              } catch {
+                /* ignore */
+              }
+            }
+            return nextState;
+          });
         }
       } catch {
         /* ignore */
@@ -229,11 +242,11 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
         try {
           const raw = localStorage.getItem(STORE_KEY);
           if (raw) {
-            base = { ...prev, ...(JSON.parse(raw) as Partial<PersistedState>) };
+            base = { ...prev, ...sanitizeEmDashesDeep(JSON.parse(raw) as Partial<PersistedState>) };
           }
           const rawTickets = localStorage.getItem("bcea_support_tickets_v1");
           if (rawTickets) {
-            const savedTickets = JSON.parse(rawTickets) as VisitorSupportTicket[];
+            const savedTickets = sanitizeEmDashesDeep(JSON.parse(rawTickets) as VisitorSupportTicket[]);
             if (Array.isArray(savedTickets) && savedTickets.length > 0) {
               base = { ...base, tickets: savedTickets };
             }

@@ -21,6 +21,7 @@ import type {
 } from "@/types/bcea";
 import { DEFAULT_BRAND_LIBRARY } from "@/data/seedEnterprise";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
+import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
 const STORAGE_KEY = "bcea_brand_library_v4";
 
@@ -154,8 +155,16 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
                 ? parsed.media_assets
                 : DEFAULT_BRAND_LIBRARY.media_assets,
           };
-          setBrand(merged);
-          syncCssVariables(merged);
+          const cleaned = sanitizeEmDashesDeep(merged);
+          setBrand(cleaned);
+          syncCssVariables(cleaned);
+          if (containsLegacyEmDash(raw)) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
+            } catch {
+              /* ignore */
+            }
+          }
         } else {
           syncCssVariables(DEFAULT_BRAND_LIBRARY);
         }

@@ -13,6 +13,7 @@ import type { AdminPermission, AdminUser, GranularPermissionKey, Role } from "@/
 import { SEED_USERS } from "@/data/seedEnterprise";
 import { ROLE_GRANULAR_PRESETS } from "@/data/seedIntegrationsSeo";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
+import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
 const USERS_KEY = "bcea_rbac_users_v2";
 const SESSION_KEY = "bcea_rbac_session_v1";
@@ -126,8 +127,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const rawUsers = localStorage.getItem(USERS_KEY);
         if (rawUsers) {
-          const parsed = JSON.parse(rawUsers) as AdminUser[];
-          if (Array.isArray(parsed) && parsed.length > 0) setUsers(parsed);
+          const parsed = sanitizeEmDashesDeep(JSON.parse(rawUsers) as AdminUser[]);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setUsers(parsed);
+            if (containsLegacyEmDash(rawUsers)) {
+              try {
+                localStorage.setItem(USERS_KEY, JSON.stringify(parsed));
+              } catch {
+                /* ignore */
+              }
+            }
+          }
         }
         const savedSession = localStorage.getItem(SESSION_KEY);
         if (savedSession) setUserId(savedSession);

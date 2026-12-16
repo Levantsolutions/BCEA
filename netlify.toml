@@ -1,0 +1,101 @@
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Preserve legacy WordPress URLs (SEO + parent bookmarks)
+[[redirects]]
+  from = "/apply-form"
+  to = "/register"
+  status = 301
+
+[[redirects]]
+  from = "/apply-form/*"
+  to = "/register"
+  status = 301
+
+[[redirects]]
+  from = "/our-teachers"
+  to = "/about/team"
+  status = 301
+
+[[redirects]]
+  from = "/school-team"
+  to = "/about/team"
+  status = 301
+
+[[redirects]]
+  from = "/programs-2"
+  to = "/programs"
+  status = 301
+
+[[redirects]]
+  from = "/career"
+  to = "/careers"
+  status = 301
+
+[[redirects]]
+  from = "/gallery"
+  to = "/about/gallery"
+  status = 301
+
+[[redirects]]
+  from = "/calendar"
+  to = "/about/calendar"
+  status = 301
+
+[[redirects]]
+  from = "/calender"
+  to = "/about/calendar"
+  status = 301
+
+[[redirects]]
+  from = "/confidentiality"
+  to = "/about/confidentiality"
+  status = 301
+
+[[redirects]]
+  from = "/curriculum"
+  to = "/about/curriculum"
+  status = 301
+
+[[redirects]]
+  from = "/faqs"
+  to = "/contact#faq"
+  status = 301
+
+[[redirects]]
+  from = "/arcade"
+  to = "/games"
+  status = 301
+
+[[redirects]]
+  from = "/staff"
+  to = "/login?tab=webmail"
+  status = 301
+
+[[redirects]]
+  from = "/email"
+  to = "/login?tab=webmail"
+  status = 301
+
+# Clean 404 fallback
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+[[headers]]
+  for = "/assets/bcea/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

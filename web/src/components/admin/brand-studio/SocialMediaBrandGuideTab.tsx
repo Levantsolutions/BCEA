@@ -144,7 +144,7 @@ const SOCIAL_PLATFORMS: SocialSpec[] = [
     banner: "Channel / Status Update: 1080 × 1920 px",
     feed: "Broadcast Flyer: 1080 × 1350 px (Mobile-First)",
     video: "Status Clips: 1080 × 1920 px (≤30 sec)",
-    safeZone: "Design high-contrast typography readable at 360px phone width—never send dense multi-paragraph flyers.",
+    safeZone: "Design high-contrast typography readable at 360px phone width; never send dense multi-paragraph flyers.",
     cadence: "1–2 Weekly Digests + Urgent Notices Only",
     avatarRule: "Official Square EA Crest on Pure Ivory (#FFFFFF) for instant recognition in family chats.",
     bestFormats: [
@@ -163,7 +163,7 @@ const SOCIAL_PLATFORMS: SocialSpec[] = [
     banner: "N/A (Text + Photo Cards)",
     feed: "1080 × 1350 px or 1080 × 1440 px",
     video: "Vertical Clip: 1080 × 1920 px",
-    safeZone: "Keep visual quote cards minimal—Warm Alabaster (#FAF8F3) background with Midnight Navy contrast.",
+    safeZone: "Keep visual quote cards minimal, using Warm Alabaster (#FAF8F3) background with Midnight Navy contrast.",
     cadence: "2–3 Conversational Posts / week",
     avatarRule: "Synced automatically with Instagram (Official Square EA Crest on Pure Ivory).",
     bestFormats: [
@@ -176,7 +176,7 @@ const SOCIAL_PLATFORMS: SocialSpec[] = [
 ];
 
 /**
- * Tab 6 — Complete 2027 Social Media Brand Guide (All 8 Major Platforms)
+ * Tab 6 · Complete 2027 Social Media Brand Guide (All 8 Major Platforms)
  * Ported natively from Phase 4 of `bcea_2027_official_brand_guidelines_studio.html`.
  */
 export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) => void }) {
@@ -203,7 +203,7 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
   const shortBio = `BC Egyptian Academy · Surrey, BC (Est. 1976)\nK–12 Arabic · BC Credit · Quran · Adult Program\nالأكاديمية المصرية للدراسات العربية والإسلامية\n🌐 bcegyptianacademy.org`;
   const extendedBioEn = `Serving Surrey, BC families since 1976, the BC Egyptian Academy for Arabic and Islamic Studies offers accredited K–12 Arabic Language, BC High School Credit pathways, Quran & Islamic Studies, and our dedicated Adult Program.`;
   const extendedBioAr = `تخدم الأكاديمية المصرية في كولومبيا البريطانية عائلات مدينة ساري منذ عام ١٩٧٦ من خلال برامج معتمدة للغة العربية، الساعات الثانوية المعتمدة، القرآن الكريم والدراسات الإسلامية، وبرنامج الكبار.`;
-  const captionTpl = `✨ Registration is open for ${termTok} at BC Egyptian Academy in Surrey, BC — K–12 Arabic, BC High School Credit, Quran & Islamic Studies, and our Adult Program.\n\nالتسجيل مفتوح الآن للفصل الدراسي القادم في الأكاديمية المصرية بساري لبرامج اللغة العربية والقرآن الكريم والدراسات الإسلامية وبرنامج الكبار.\n\n🌐 https://bcegyptianacademy.org/\n📧 ${emailTok} · 📞 ${phoneTok}\n\n#BCEgyptianAcademy #SurreyBC #ArabicEducation #BCHighSchoolCredit #الأكاديمية_المصرية`;
+  const captionTpl = `✨ Registration is open for ${termTok} at BC Egyptian Academy in Surrey, BC: K–12 Arabic, BC High School Credit, Quran & Islamic Studies, and our Adult Program.\n\nالتسجيل مفتوح الآن للفصل الدراسي القادم في الأكاديمية المصرية بساري لبرامج اللغة العربية والقرآن الكريم والدراسات الإسلامية وبرنامج الكبار.\n\n🌐 https://bcegyptianacademy.org/\n📧 ${emailTok} · 📞 ${phoneTok}\n\n#BCEgyptianAcademy #SurreyBC #ArabicEducation #BCHighSchoolCredit #الأكاديمية_المصرية`;
 
   return (
     <div className="space-y-6">
@@ -218,7 +218,7 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
             Official 2027 Social Media Brand Guide (8 Platforms)
           </h2>
           <p lang="ar" dir="rtl" className="font-ar mt-1 text-base font-bold text-gold">
-            الدليل الرسمي لمنصات التواصل الاجتماعي — الأكاديمية المصرية
+            الدليل الرسمي لمنصات التواصل الاجتماعي · الأكاديمية المصرية
           </p>
           <p className="mt-2 text-xs leading-relaxed text-white/80">
             Unified dimensions, safe zones, avatar lockups, bilingual voice, and ethical publishing standards across all 8 major platforms.
@@ -419,7 +419,7 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
                       <span className="rounded-full bg-gold-100 px-2 py-0.5 text-[0.6rem] font-bold text-nile">Family Notice</span>
                       <span className="text-[0.62rem] text-ink-2">Mobile-First 4:5</span>
                     </div>
-                    <p className="font-display font-bold text-nile">Registration Open — {termTok}</p>
+                    <p className="font-display font-bold text-nile">Registration Open · {termTok}</p>
                     <p lang="ar" dir="rtl" className="font-ar text-xs text-ink-2">
                       التسجيل مفتوح لبرامج اللغة العربية والقرآن الكريم وبرنامج الكبار.
                     </p>
@@ -484,7 +484,7 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
           <div>
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.15em] text-gold-600">Canva Custom-Size Cheat Sheet</p>
             <h3 className="font-display text-lg font-extrabold text-nile">
-              All 8 Social Media Platforms — Master Spec Matrix
+              All 8 Social Media Platforms · Master Spec Matrix
             </h3>
           </div>
           <button
@@ -595,7 +595,7 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
               <div>
                 <p className="text-[0.65rem] font-bold uppercase text-teal">1. English Hook + Core Details</p>
                 <p className="mt-0.5 text-ink">
-                  ✨ Registration is open for <strong>{termTok}</strong> at BC Egyptian Academy in Surrey, BC — K–12 Arabic, BC High School Credit, Quran &amp; Islamic Studies, and our Adult Program.
+                  ✨ Registration is open for <strong>{termTok}</strong> at BC Egyptian Academy in Surrey, BC: K–12 Arabic, BC High School Credit, Quran &amp; Islamic Studies, and our Adult Program.
                 </p>
               </div>
               <div className="border-t border-sand pt-2" dir="rtl" lang="ar">

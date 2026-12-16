@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
+  Bot,
   CheckCircle2,
+  Loader2,
   MessageSquareText,
   Send,
   ShieldCheck,
@@ -16,7 +18,12 @@ import type { BotChatMessage } from "@/types/bcea";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
-import { answerPublicQuery } from "@/lib/publicKnowledgeIndex";
+import {
+  answerPublicQuery,
+  isInternalRestrictedQuery,
+  type PublicKnowledgeSource,
+} from "@/lib/publicKnowledgeIndex";
+import { isLiveLlmReady, requestLiveLlmAnswer } from "@/lib/aiAssistantClient";
 
 const TICKET_TOPICS = [
   "Admissions & Grades",
@@ -49,6 +56,8 @@ export function BceaAssistantWidget() {
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const liveLlmActive = isLiveLlmReady(brand.integrations);
   const [messages, setMessages] = useState<BotChatMessage[]>(() => [
     {
       id: "welcome-1",
@@ -122,7 +131,7 @@ export function BceaAssistantWidget() {
     setSubmittedTicketId(null);
 
     // Strictly pass ONLY published public website data into the public knowledge engine
-    const reply = answerPublicQuery(clean, locale, {
+    const publicSource: PublicKnowledgeSource = {
       gradeLevels: data.gradeLevels.filter((g) => g.active),
       programs: data.programs.filter((p) => p.status === "published"),
       articles: data.articles.filter((a) => a.status === "published"),
@@ -133,24 +142,46 @@ export function BceaAssistantWidget() {
       studyPacks: data.studyPacks.filter((s) => s.status === "published"),
       arcadeGames: data.arcadeGames.filter((g) => g.status === "published"),
       publicTokens: {
-        CONTACT_EMAIL: brand.siteTokens.CONTACT_EMAIL,
-        ACADEMY_PHONE: brand.siteTokens.ACADEMY_PHONE,
+        CONTACT_EMAIL: brand.footerConfig.contactEmail || brand.siteTokens.CONTACT_EMAIL,
+        ACADEMY_PHONE: brand.footerConfig.contactPhone || brand.siteTokens.ACADEMY_PHONE,
         TERM_DATES: brand.siteTokens.TERM_DATES,
         CLASS_SCHEDULE_HOURS: brand.siteTokens.CLASS_SCHEDULE_HOURS,
-        NEXT_TERM_STATUS: brand.siteTokens.NEXT_TERM_STATUS,
+        NEXT_TERM_STATUS: brand.headerConfig.termStatusEn || brand.siteTokens.NEXT_TERM_STATUS,
       },
-    });
+    };
+
+    const localReply = answerPublicQuery(clean, locale, publicSource);
+    let finalText = localReply.text;
+
+    // Route to Live LLM Connector ONLY when enabled in Control Panel AND query passes security boundary
+    if (liveLlmActive && !isInternalRestrictedQuery(clean)) {
+      setThinking(true);
+      try {
+        const liveText = await requestLiveLlmAnswer({
+          integrations: brand.integrations,
+          source: publicSource,
+          locale,
+          history: messages,
+          userMessage: clean,
+        });
+        if (liveText) {
+          finalText = liveText;
+        }
+      } finally {
+        setThinking(false);
+      }
+    }
 
     const botMsg: BotChatMessage = {
       id: makeMsgId("a"),
       sender: "assistant",
-      text: reply.text,
-      links: reply.links,
+      text: finalText,
+      links: localReply.links,
       timestamp: new Date().toISOString(),
     };
     setMessages((prev) => [...prev, botMsg]);
-    setSuggestTicketBanner(Boolean(reply.suggestTicket));
-    if (reply.suggestedTopic) setTopic(reply.suggestedTopic);
+    setSuggestTicketBanner(Boolean(localReply.suggestTicket));
+    if (localReply.suggestedTopic) setTopic(localReply.suggestedTopic);
   };
 
   const handleTicketSubmit = async (e: React.FormEvent) => {
@@ -207,52 +238,52 @@ export function BceaAssistantWidget() {
 
   return (
     <>
-      {/* Subtle Authoritative Floating Trigger (Bottom-Right LTR / Bottom-Left RTL, above mobile CTA bar) */}
+      {/* Compact Circular 48px Robot Floating Button on Mobile; Sleek Compact Pill on Desktop */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={t("Open BCEA Family & Admissions Assistant", "افتح مساعد الأكاديمية المصرية")}
-          className="no-print fixed bottom-20 end-4 z-40 inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-nile py-2 pe-4 ps-2 text-white shadow-[var(--shadow-lift)] transition hover:-translate-y-0.5 hover:border-gold md:bottom-6 md:end-6"
+          aria-label={t("Ask BCEA AI Assistant", "اسأل مساعد الأكاديمية الذكي")}
+          style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+          className="no-print fixed end-4 z-40 inline-flex size-12 items-center justify-center rounded-full border-[1.5px] border-gold bg-nile text-white shadow-[var(--shadow-lift)] transition hover:-translate-y-0.5 hover:bg-teal md:bottom-6 md:end-6 md:h-12 md:w-auto md:gap-2.5 md:pe-4 md:ps-2.5"
         >
-          <span className="grid size-9 place-items-center rounded-full bg-white p-1 shadow-xs">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={brand.logos.crest} alt="" aria-hidden className="size-6 object-contain" />
+          <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-white/10">
+            <Bot aria-hidden className="size-5 text-white" />
+            <span
+              aria-hidden
+              className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full bg-leaf ring-2 ring-nile"
+            />
           </span>
-          <span className="text-start">
-            <span className="block font-display text-xs font-extrabold leading-none text-white">
-              {t("Ask BCEA Assistant", "اسأل مساعد الأكاديمية")}
-            </span>
-            <span className="mt-0.5 flex items-center gap-1 text-[0.65rem] font-medium text-gold">
-              <span aria-hidden className="size-1.5 rounded-full bg-leaf" />
-              {t("Admissions & Info · EN/AR", "القبول والاستفسارات")}
-            </span>
+          <span className="hidden font-display text-xs font-extrabold whitespace-nowrap text-white md:inline">
+            {t("Ask BCEA", "اسأل الأكاديمية")}
           </span>
         </button>
       )}
 
-      {/* Floating Assistant Drawer */}
+      {/* Responsive Floating Assistant Sheet (Zero Horizontal Bleed on 360px/390px Mobile) */}
       {open && (
         <div
           role="dialog"
           aria-modal="false"
           aria-label={t("BCEA Family & Admissions Assistant", "مساعد الأكاديمية المصرية")}
-          className="no-print fixed bottom-20 end-3 z-50 flex max-h-[78vh] w-[calc(100vw-1.5rem)] max-w-[410px] flex-col overflow-hidden rounded-[22px] border border-sand bg-surface shadow-[var(--shadow-lift)] md:bottom-6 md:end-6"
+          style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+          className="no-print fixed end-4 z-50 flex max-h-[80dvh] w-[calc(100vw-2rem)] max-w-md flex-col overflow-hidden rounded-[22px] border border-sand bg-surface shadow-[var(--shadow-lift)] md:bottom-6 md:end-6"
         >
           {/* Midnight Navy Header */}
           <div className="geo-pattern-dark flex items-center justify-between gap-2 px-4 py-3.5 text-white">
-            <div className="flex items-center gap-2.5">
-              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white p-1">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={brand.logos.crest} alt="BCEA Crest" className="size-6 object-contain" />
+            <div className="flex min-w-0 items-center gap-2.5">
+              <span className="grid size-9 shrink-0 place-items-center rounded-full border border-gold/50 bg-white/10 text-gold">
+                <Bot aria-hidden className="size-5 text-white" />
               </span>
-              <div>
-                <h2 className="font-display text-sm font-extrabold leading-tight text-white">
+              <div className="min-w-0">
+                <h2 className="truncate font-display text-sm font-extrabold leading-tight text-white">
                   {t("BCEA Family & Admissions Assistant", "مساعد الأكاديمية المصرية")}
                 </h2>
-                <p className="mt-0.5 flex items-center gap-1 text-[0.66rem] text-white/80">
-                  <ShieldCheck aria-hidden className="size-3 text-leaf" />
-                  {t("Public Academy Guide · Zero Tracking", "دليل عام موثّق · بلا تتبع")}
+                <p className="mt-0.5 flex items-center gap-1 truncate text-[0.66rem] text-white/80">
+                  <ShieldCheck aria-hidden className="size-3 shrink-0 text-leaf" />
+                  {liveLlmActive
+                    ? t("AI Connected · Public Info Only", "متصل بالذكاء الاصطناعي · معلومات عامة فقط")
+                    : t("Powered by BCEA Knowledge", "مدعوم بمعرفة الأكاديمية")}
                 </p>
               </div>
             </div>
@@ -314,6 +345,15 @@ export function BceaAssistantWidget() {
                 )}
               </div>
             ))}
+
+            {thinking && (
+              <div className="flex items-start">
+                <div className="inline-flex items-center gap-2 rounded-2xl border border-sand bg-surface px-3.5 py-2.5 text-xs font-semibold text-teal shadow-2xs">
+                  <Loader2 aria-hidden className="size-3.5 animate-spin" />
+                  {t("Consulting published BCEA guide…", "جاري مراجعة دليل الأكاديمية العام…")}
+                </div>
+              </div>
+            )}
 
             {/* Quick Starter Question Chips */}
             {messages.length <= 2 && !ticketMode && (

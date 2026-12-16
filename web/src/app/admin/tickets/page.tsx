@@ -122,8 +122,8 @@ export default function AdminTicketsInboxPage() {
     const bodyText =
       noteText.trim() ||
       (tk.preferredLocale === "ar"
-        ? `السلام عليكم ${tk.visitorName}،\n\nشكراً لتواصلك مع الأكاديمية المصرية في كولومبيا البريطانية بخصوص تذكرتك رقم (${tk.ticketId}).\n\n[اكتب الرد هنا]\n\nمع خالص التحية،\nإدارة الأكاديمية المصرية — سري، كولومبيا البريطانية`
-        : `As-salamu alaykum ${tk.visitorName},\n\nThank you for reaching out to BC Egyptian Academy regarding Ticket ${tk.ticketId} (${tk.topic}).\n\n[Write response here]\n\nWarm regards,\nBC Egyptian Academy Administration — Surrey, BC`);
+        ? `السلام عليكم ${tk.visitorName}،\n\nشكراً لتواصلك مع الأكاديمية المصرية في كولومبيا البريطانية بخصوص تذكرتك رقم (${tk.ticketId}).\n\n[اكتب الرد هنا]\n\nمع خالص التحية،\nإدارة الأكاديمية المصرية · سري، كولومبيا البريطانية`
+        : `As-salamu alaykum ${tk.visitorName},\n\nThank you for reaching out to BC Egyptian Academy regarding Ticket ${tk.ticketId} (${tk.topic}).\n\n[Write response here]\n\nWarm regards,\nBC Egyptian Academy Administration · Surrey, BC`);
     return bodyText;
   };
 
@@ -132,7 +132,7 @@ export default function AdminTicketsInboxPage() {
       await navigator.clipboard.writeText(buildBilingualReplyEmail(tk));
       flash(`Copied formatted ${tk.preferredLocale === "ar" ? "Arabic" : "English"} reply for ${tk.ticketId}.`);
     } catch {
-      flash("Copy failed — select text manually.");
+      flash("Copy failed. Please select text manually.");
     }
   };
 

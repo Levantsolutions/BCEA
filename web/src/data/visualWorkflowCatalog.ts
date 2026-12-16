@@ -18,7 +18,7 @@ export interface WorkflowBlockDefinition {
 
 export const WORKFLOW_BLOCK_CATALOG: WorkflowBlockDefinition[] = [
   // =========================================================================
-  // TRIGGERS, WHEN (11 BCEA school operations triggers — ZERO gaming triggers)
+  // TRIGGERS, WHEN (11 BCEA school operations triggers · ZERO gaming triggers)
   // =========================================================================
   {
     blockType: "trigger_registration_submitted",
@@ -199,7 +199,7 @@ export const WORKFLOW_BLOCK_CATALOG: WorkflowBlockDefinition[] = [
     accentTone: "navy",
     defaultConfig: {
       recipient: "administration@bcegyptianacademy.org",
-      subject: "BCEA Office: {{flow}} — {{visitor_name}}",
+      subject: "BCEA Office: {{flow}} · {{visitor_name}}",
       body: "Assalamu Alaikum,\n\nA new submission arrived via {{flow}} on {{date}} regarding {{topic}}.",
     },
   },
@@ -212,7 +212,7 @@ export const WORKFLOW_BLOCK_CATALOG: WorkflowBlockDefinition[] = [
     accentTone: "emerald",
     defaultConfig: {
       template: "Bilingual Welcome Email",
-      subject: "Welcome to BC Egyptian Academy — {{flow}}",
+      subject: "Welcome to BC Egyptian Academy · {{flow}}",
       body: "Assalamu Alaikum {{visitor_name}},\n\nThank you for connecting with BC Egyptian Academy in Surrey, BC.",
     },
   },
@@ -391,7 +391,7 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
         y: 42,
         config: {
           template: "Arabic Welcome Email (Resend/EmailJS)",
-          subject: "أهلاً بكم في الأكاديمية المصرية — تأكيد التسجيل {{flow}}",
+          subject: "أهلاً بكم في الأكاديمية المصرية · تأكيد التسجيل {{flow}}",
           body: "السلام عليكم {{visitor_name}}،\n\nتم استلام طلب التسجيل بنجاح للعام الدراسي ٢٠٢٦–٢٠٢٧.",
         },
       },
@@ -404,7 +404,7 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
         y: 224,
         config: {
           template: "English Welcome Email (Resend/EmailJS)",
-          subject: "Registration Received — BC Egyptian Academy ({{flow}})",
+          subject: "Registration Received · BC Egyptian Academy ({{flow}})",
           body: "Assalamu Alaikum {{visitor_name}},\n\nThank you for enrolling with BC Egyptian Academy in Surrey, BC.",
         },
       },
@@ -486,7 +486,7 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
         y: 224,
         config: {
           recipient: "office@bcegyptianacademy.org",
-          subject: "General Office Ticket: {{topic}} — {{visitor_name}}",
+          subject: "General Office Ticket: {{topic}} · {{visitor_name}}",
           body: "A new visitor question from the BCEA AI Assistant needs follow-up.",
         },
       },

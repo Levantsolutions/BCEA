@@ -70,7 +70,7 @@ export function DailyFamilyCompanion() {
     trackEngagement("daily_word_audio");
   };
 
-  const shareText = `${word.arabic_voweled} (${word.transliteration}) — ${word.english_meaning}\n“${word.example_sentence.ar}”\n— BC Egyptian Academy (https://bcegyptianacademy.org/learn)`;
+  const shareText = `${word.arabic_voweled} (${word.transliteration}) · ${word.english_meaning}\n“${word.example_sentence.ar}”\n· BC Egyptian Academy (https://bcegyptianacademy.org/learn)`;
 
   const copyCard = async () => {
     try {
@@ -105,14 +105,14 @@ export function DailyFamilyCompanion() {
           ar: "تعلّم العربية يومياً، اختر مسارك الأكاديمي، وتابع مواقيت الصلاة في سري",
         }}
         lead={{
-          en: "A calm everyday desk built for Surrey households — switching effortlessly between our Arabic Word Studio, 60-Second Track Matcher, and live ISNA prayer times.",
+          en: "A calm everyday desk built for Surrey households, switching effortlessly between our Arabic Word Studio, 60-Second Track Matcher, and live ISNA prayer times.",
           ar: "مساحة يومية هادئة لأسر سري تجمع بين كلمة اليوم العربية ومستشار البرامج ومواقيت الصلاة.",
         }}
       />
 
       <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
         {/* LEFT 7 COLUMNS: Interactive Tabbed Study Desk */}
-        <div className="card flex h-full flex-col overflow-hidden lg:col-span-7">
+        <div className="card flex h-full min-w-0 flex-col overflow-hidden lg:col-span-7">
           {/* Studio Tab Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand bg-canvas/85 px-4 pt-3 sm:px-6">
             <div

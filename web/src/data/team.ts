@@ -5,7 +5,7 @@ import type { BilingualText } from "@/lib/i18n/locale";
  * School Team & Governance data.
  * Board of Directors names are carried over verbatim from the academy's
  * published School Team page. Unverified individual educator profiles use
- * structured role placeholders ready for immediate CMS entry — zero fabricated names.
+ * structured role placeholders ready for immediate CMS entry · zero fabricated names.
  */
 
 export const BOARD_MEMBERS: { name: string; role: BilingualText }[] = [

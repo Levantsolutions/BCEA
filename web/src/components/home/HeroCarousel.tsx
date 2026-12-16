@@ -40,9 +40,9 @@ export function HeroCarousel() {
   }, [paused, activeSlides.length]);
 
   return (
-    <section className="geo-pattern-dark hero-mesh relative overflow-hidden text-white">
-      <div className="container-x relative grid grid-cols-1 gap-8 py-10 md:py-13 lg:grid-cols-12 lg:items-center lg:gap-10">
-        {/* Left Executive Copy Column (5 of 12 cols — complete, zero truncation) */}
+    <section className="geo-pattern-dark hero-mesh relative w-full max-w-full overflow-hidden text-white">
+      <div className="container-x relative grid grid-cols-1 gap-8 py-9 md:py-13 lg:grid-cols-12 lg:items-center lg:gap-10">
+        {/* Left Executive Copy Column (5 of 12 cols · complete, zero truncation) */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function HeroCarousel() {
             {t(heroConfig.headline)}
           </h1>
 
-          {/* Complete subheadline — zero line-clamp or ellipsis truncation */}
+          {/* Complete subheadline · zero line-clamp or ellipsis truncation */}
           <p className="mt-3.5 text-[0.98rem] leading-relaxed text-white/85">
             {t(heroConfig.subheadline)}
           </p>
@@ -94,7 +94,7 @@ export function HeroCarousel() {
             </motion.div>
           </div>
 
-          {/* Crisp Inline Newsletter Bar — generous spacing so placeholder never clips */}
+          {/* Crisp Inline Newsletter Bar · generous spacing so placeholder never clips */}
           <div className="mt-6 border-t border-white/15 pt-5">
             <p className="mb-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-gold">
               {t("Weekly Surrey Family Bulletin", "النشرة الأسبوعية لأسر سري")}
@@ -103,17 +103,17 @@ export function HeroCarousel() {
           </div>
         </motion.div>
 
-        {/* Right Photo Carousel Column (7 of 12 cols — commanding authentic photography, minimal overlay) */}
+        {/* Right Photo Carousel Column (7 of 12 cols · commanding authentic photography, minimal overlay) */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="lg:col-span-7"
+          className="min-w-0 lg:col-span-7"
         >
           {slide && (
-            <div className="relative aspect-[16/10] min-h-[300px] w-full overflow-hidden rounded-[22px] border border-white/20 bg-nile shadow-[var(--shadow-lift)] sm:min-h-[420px] lg:min-h-[470px]">
+            <div className="relative aspect-[16/10] min-h-[240px] w-full max-w-full overflow-hidden rounded-[22px] border border-white/20 bg-nile shadow-[var(--shadow-lift)] sm:min-h-[420px] lg:min-h-[470px]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={slide.id}
@@ -129,7 +129,7 @@ export function HeroCarousel() {
                     alt={locale === "ar" ? slide.badge_ar : slide.badge_en}
                     className="h-full w-full object-cover"
                   />
-                  {/* Subtle 20% bottom scrim only — unobstructed faces & certificates */}
+                  {/* Subtle 20% bottom scrim only · unobstructed faces & certificates */}
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-nile/65 via-nile/18 to-transparent" />
                 </motion.div>
               </AnimatePresence>

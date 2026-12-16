@@ -29,7 +29,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={`${tones[tone]} ${texture ? (tone === "nile" ? "mashrabiya mashrabiya-light" : "mashrabiya") : ""} py-10 md:py-14 ${className}`}
+      className={`${tones[tone]} ${texture ? (tone === "nile" ? "mashrabiya mashrabiya-light" : "mashrabiya") : ""} w-full max-w-full overflow-x-clip py-10 md:py-14 ${className}`}
     >
       <div className="container-x">{children}</div>
     </section>

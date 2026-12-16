@@ -4,7 +4,7 @@ import { EthicalCharterBadge } from "@/components/sponsors/EthicalCharterBadge";
 import { SadaqahSection } from "@/components/sponsors/SadaqahSection";
 
 export const metadata: Metadata = {
-  title: "Sadaqah Jariyah — Sponsor a Student & Library",
+  title: "Sadaqah Jariyah · Sponsor a Student & Library",
   description:
     "Support tuition bursaries, Quran Competition awards, and Arabic classroom libraries at BC Egyptian Academy in Surrey, BC.",
 };

@@ -29,7 +29,7 @@ export function HomeNewsroomBento() {
       <SectionHeader
         id="home-newsroom"
         eyebrow={{ en: "04 · Academy Newsroom & Weekly Newsletter", ar: "٠٤ · غرفة الأخبار والنشرة الأسبوعية" }}
-        title={{ en: "The Surrey Gazette — Stories, Milestones & Family Notices", ar: "أخبار الأكاديمية وإضاءات طلاب سري" }}
+        title={{ en: "The Surrey Gazette: Stories, Milestones & Family Notices", ar: "أخبار الأكاديمية وإضاءات طلاب سري" }}
         lead={{
           en: "Editorial highlights published live from our newsroom, paired with dignified Community Partner spotlights and our weekly family digest.",
           ar: "أبرز القصص التعليمية والتكريمات المنشورة مباشرة من غرفة الأخبار مع النشرة الأسبوعية للأسر.",
@@ -66,7 +66,7 @@ export function HomeNewsroomBento() {
       {/* Asymmetric Editorial Bento: Left Lead Story | Right 3 Stacked + 1 Native Partner */}
       <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
         {lead && (
-          <article className="card card-lift group flex flex-col overflow-hidden">
+          <article className="card card-lift group flex min-w-0 flex-col overflow-hidden">
             <Link href={`/news/${lead.slug}`} className="relative block aspect-[16/10] overflow-hidden bg-nile">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -98,7 +98,7 @@ export function HomeNewsroomBento() {
           </article>
         )}
 
-        <div className="grid gap-4">
+        <div className="grid min-w-0 gap-4">
           {rest.map((a) => (
             <Link
               key={a.id}

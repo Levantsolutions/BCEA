@@ -57,7 +57,7 @@ function ChromeSwitch({ children }: { children: ReactNode }) {
     <>
       <TelemetryObserver />
       <Header />
-      <main id="main-content" className="flex-1">
+      <main id="main-content" className="w-full max-w-full flex-1 overflow-x-clip">
         {children}
       </main>
       <Footer />

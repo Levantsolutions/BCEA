@@ -122,7 +122,7 @@ export default function IntegrationsAndWorkflowsPage() {
     flash(
       keyPresent
         ? `${providerName}: Connection & header validation succeeded (logged with redacted key in Audit Log).`
-        : `${providerName}: No API key entered yet — built-in zero-key fallback remains safely active.`,
+        : `${providerName}: No API key entered yet; built-in zero-key fallback remains safely active.`,
     );
   };
 
@@ -190,10 +190,185 @@ export default function IntegrationsAndWorkflowsPage() {
       </div>
 
       {/* ================================================================ */}
-      {/* TAB 1 — AI CONNECTORS (ANTHROPIC, OPENAI, GEMINI, CUSTOM API)    */}
+      {/* TAB 2 · AI CONNECTORS (ANTHROPIC, OPENAI, GEMINI, CUSTOM API)    */}
       {/* ================================================================ */}
-      {section === "ai" && (
+      {section === "ai" && (() => {
+        const providerStatus = (() => {
+          const p = cfg.activeAiProvider;
+          if (!cfg.useLiveLlmForAssistant || p === "builtin") {
+            return {
+              live: false,
+              label: "Mode: Built-in Public Knowledge Engine (Zero-API Fallback)",
+            };
+          }
+          if (p === "anthropic" && cfg.ai.anthropic.apiKey.trim()) {
+            return {
+              live: true,
+              label: `Mode: Live LLM Active · Anthropic (Claude) · ${cfg.ai.anthropic.model}`,
+            };
+          }
+          if (p === "openai" && cfg.ai.openai.apiKey.trim()) {
+            return {
+              live: true,
+              label: `Mode: Live LLM Active · OpenAI · ${cfg.ai.openai.model}`,
+            };
+          }
+          if (p === "gemini" && cfg.ai.gemini.apiKey.trim()) {
+            return {
+              live: true,
+              label: `Mode: Live LLM Active · Google Gemini · ${cfg.ai.gemini.model}`,
+            };
+          }
+          if (p === "custom" && cfg.ai.custom.baseUrl.trim() && cfg.ai.custom.apiKey.trim()) {
+            return {
+              live: true,
+              label: `Mode: Live LLM Active · ${cfg.ai.custom.providerName || "Custom AI API"} · ${cfg.ai.custom.model}`,
+            };
+          }
+          return {
+            live: false,
+            label: "Mode: Built-in Public Knowledge Engine (Add API key below to activate Live LLM)",
+          };
+        })();
+
+        return (
         <div className="space-y-5">
+          {/* Master Switch Card: Connect Public AI Assistant to Active LLM */}
+          <div className="card space-y-4 border-teal/35 p-6">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex items-start gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-nile text-gold">
+                  <Bot className="size-5" />
+                </span>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="font-display text-lg font-extrabold text-nile">
+                      Connect Public AI Assistant to Active LLM
+                    </h2>
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-[0.7rem] font-extrabold ${
+                        providerStatus.live
+                          ? "bg-emerald-50 text-emerald ring-1 ring-emerald/30"
+                          : "bg-canvas text-ink-2 ring-1 ring-sand"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className={`size-2 rounded-full ${
+                          providerStatus.live ? "bg-leaf" : "bg-ink-2/50"
+                        }`}
+                      />
+                      {providerStatus.label}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-2">
+                    When enabled, the public BCEA Family &amp; Admissions Assistant routes visitor questions to your selected LLM connector grounded strictly in published public website content, with automatic zero-key fallback if unreachable.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                role="switch"
+                aria-checked={cfg.useLiveLlmForAssistant}
+                onClick={() => {
+                  const nextVal = !cfg.useLiveLlmForAssistant;
+                  const nextProvider =
+                    nextVal && cfg.activeAiProvider === "builtin"
+                      ? "anthropic"
+                      : cfg.activeAiProvider;
+                  const nextCfg: IntegrationsConfig = {
+                    ...cfg,
+                    useLiveLlmForAssistant: nextVal,
+                    activeAiProvider: nextProvider,
+                    visualWorkflows: brand.integrations.visualWorkflows,
+                  };
+                  setCfg(nextCfg);
+                  updateIntegrations(
+                    nextCfg,
+                    `${nextVal ? "Enabled" : "Disabled"} Live LLM connection for Public AI Assistant (Provider: ${nextProvider})`,
+                  );
+                  flash(
+                    nextVal
+                      ? `Live LLM mode enabled for Public AI Assistant (${nextProvider}).`
+                      : "Switched Public AI Assistant back to Built-in Public Knowledge Engine.",
+                  );
+                }}
+                className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-extrabold transition ${
+                  cfg.useLiveLlmForAssistant
+                    ? "border-emerald/40 bg-emerald text-white hover:bg-emerald-600"
+                    : "border-sand bg-canvas text-nile hover:border-teal"
+                }`}
+              >
+                <span
+                  aria-hidden
+                  className={`size-2.5 rounded-full ${
+                    cfg.useLiveLlmForAssistant ? "bg-white" : "bg-ink-2/45"
+                  }`}
+                />
+                {cfg.useLiveLlmForAssistant ? "Live LLM: ON" : "Live LLM: OFF"}
+              </button>
+            </div>
+
+            <div className="grid gap-4 border-t border-sand pt-4 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-4">
+                <label className="block text-xs font-bold text-nile">
+                  Active LLM Provider
+                  <select
+                    value={cfg.activeAiProvider === "builtin" && cfg.useLiveLlmForAssistant ? "anthropic" : cfg.activeAiProvider}
+                    onChange={(e) => {
+                      const nextProvider = e.target.value as IntegrationsConfig["activeAiProvider"];
+                      setCfg({
+                        ...cfg,
+                        activeAiProvider: nextProvider,
+                        useLiveLlmForAssistant:
+                          nextProvider === "builtin" ? false : cfg.useLiveLlmForAssistant,
+                      });
+                    }}
+                    className="mt-1 h-10 w-full rounded-xl border border-sand bg-canvas px-3 text-xs font-bold text-nile focus:border-teal focus:outline-none"
+                  >
+                    <option value="anthropic">Anthropic (Claude)</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="gemini">Google Gemini</option>
+                    <option value="custom">Custom AI API</option>
+                    <option value="builtin">Built-In Zero-Key Public Engine</option>
+                  </select>
+                </label>
+                <p className="text-[0.68rem] text-ink-2">
+                  Configure API credentials in the matching provider card below and save.
+                </p>
+              </div>
+
+              <div className="space-y-2 lg:col-span-8">
+                <label className="block text-xs font-bold text-nile">
+                  Assistant Tone &amp; System Instructions
+                  <textarea
+                    rows={3}
+                    value={cfg.assistantSystemInstructions}
+                    onChange={(e) =>
+                      setCfg({ ...cfg, assistantSystemInstructions: e.target.value })
+                    }
+                    className="mt-1 w-full rounded-xl border border-sand bg-canvas p-3 text-xs leading-relaxed text-nile focus:border-teal focus:outline-none"
+                  />
+                </label>
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      saveAll(
+                        `Saved Public AI Assistant LLM settings (${cfg.useLiveLlmForAssistant ? `Live: ${cfg.activeAiProvider}` : "Built-in Public Engine"})`,
+                      )
+                    }
+                    className="inline-flex h-8 items-center gap-1.5 rounded-full bg-nile px-4 text-xs font-bold text-gold hover:bg-teal hover:text-white"
+                  >
+                    <Save className="size-3.5" />
+                    Save AI Assistant Settings
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Mandatory Public-Only Security Boundary Banner */}
           <div className="geo-pattern-dark flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-gold/35 p-5 text-white">
             <div className="flex items-start gap-3">
@@ -208,28 +383,6 @@ export default function IntegrationsAndWorkflowsPage() {
                   The public BCEA Family &amp; Admissions Assistant strictly indexes published frontpage &amp; website data ONLY. Private Board Minutes, RBAC accounts, unpublished drafts, analytics telemetry, and other families&apos; tickets are <strong>never</strong> transmitted to any external AI provider. All API keys are redacted from Audit Logs.
                 </p>
               </div>
-            </div>
-
-            <div className="shrink-0">
-              <label className="block text-[0.65rem] font-bold uppercase tracking-wider text-gold">
-                Active AI Provider
-                <select
-                  value={cfg.activeAiProvider}
-                  onChange={(e) =>
-                    setCfg({
-                      ...cfg,
-                      activeAiProvider: e.target.value as IntegrationsConfig["activeAiProvider"],
-                    })
-                  }
-                  className="mt-1 block h-9 rounded-xl border border-white/20 bg-white/10 px-3 text-xs font-bold text-white focus:border-gold focus:outline-none"
-                >
-                  <option value="builtin" className="text-nile">Built-In Zero-Key Public Engine (Default)</option>
-                  <option value="anthropic" className="text-nile">Anthropic (Claude)</option>
-                  <option value="openai" className="text-nile">OpenAI</option>
-                  <option value="gemini" className="text-nile">Google Gemini</option>
-                  <option value="custom" className="text-nile">Custom AI API</option>
-                </select>
-              </label>
             </div>
           </div>
 
@@ -614,10 +767,11 @@ export default function IntegrationsAndWorkflowsPage() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* ================================================================ */}
-      {/* TAB 2 — EMAIL PLATFORM CONNECTORS (RESEND & EMAILJS)             */}
+      {/* TAB 2 · EMAIL PLATFORM CONNECTORS (RESEND & EMAILJS)             */}
       {/* ================================================================ */}
       {section === "email" && (
         <div className="space-y-5">
@@ -843,7 +997,7 @@ export default function IntegrationsAndWorkflowsPage() {
       )}
 
       {/* ================================================================ */}
-      {/* TAB 1 — VISUAL 3-PANE WORKFLOW BUILDER & DIRECTORY               */}
+      {/* TAB 1 · VISUAL 3-PANE WORKFLOW BUILDER & DIRECTORY               */}
       {/* ================================================================ */}
       {section === "workflows" && (
         <VisualWorkflowsWorkspace
@@ -857,7 +1011,7 @@ export default function IntegrationsAndWorkflowsPage() {
       )}
 
       {/* ================================================================ */}
-      {/* TAB 4 — CONSOLIDATED EXTERNAL APIS (ALADHAN, STRIPE, WEBMAIL)    */}
+      {/* TAB 4 · CONSOLIDATED EXTERNAL APIS (ALADHAN, STRIPE, WEBMAIL)    */}
       {/* ================================================================ */}
       {section === "apis" && (
         <div className="space-y-6">
@@ -910,7 +1064,7 @@ export default function IntegrationsAndWorkflowsPage() {
                     onChange={(e) => setAdhan({ ...adhan, method: Number(e.target.value) })}
                     className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3"
                   >
-                    <option value={2}>2 · ISNA (Islamic Society of North America — Default)</option>
+                    <option value={2}>2 · ISNA (Islamic Society of North America · Default)</option>
                     <option value={3}>3 · Muslim World League (MWL)</option>
                     <option value={4}>4 · Umm al-Qura University, Makkah</option>
                     <option value={5}>5 · Egyptian General Authority of Survey</option>

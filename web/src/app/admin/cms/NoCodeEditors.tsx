@@ -332,7 +332,7 @@ export function SponsorPlansEditor({ author, onSaved }: { author: Author; onSave
       <div className="space-y-4 border-t border-sand pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-bold text-nile">Sadaqah Jariyah — Bursary &amp; Library Giving Tiers (/support &amp; /sponsors)</h2>
+            <h2 className="font-display text-lg font-bold text-nile">Sadaqah Jariyah · Bursary &amp; Library Giving Tiers (/support &amp; /sponsors)</h2>
             <p className="text-xs text-ink-2">Configure suggested CAD amounts and Stripe / Interac / payment links.</p>
           </div>
           <button

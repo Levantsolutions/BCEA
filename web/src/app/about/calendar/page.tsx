@@ -8,7 +8,7 @@ import { CalendarClient } from "./CalendarClient";
 export const metadata: Metadata = {
   title: "Academic Calendar",
   description:
-    "2026–2027 academic calendar for BC Egyptian Academy in Surrey, BC — term dates, BC Credit exams, Eid & holidays, and 1-click calendar sync.",
+    "2026–2027 academic calendar for BC Egyptian Academy in Surrey, BC: term dates, BC Credit exams, Eid & holidays, and 1-click calendar sync.",
 };
 
 export default function CalendarPage() {

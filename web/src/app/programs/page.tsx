@@ -33,7 +33,7 @@ export default function ProgramsPage() {
         eyebrow={{ en: "Programs Hub", ar: "دليل البرامج" }}
         title={{ en: "Programs built around every learner.", ar: "برامج مصممة لكل متعلّم." }}
         lead={{
-          en: "Compare all four tracks side by side — including schedule, focus areas, accreditation and tuition tokens — then match your learner in 60 seconds.",
+          en: "Compare all four tracks side by side (including schedule, focus areas, accreditation, and tuition tokens), then match your learner in 60 seconds.",
           ar: "قارن جميع المسارات الأربعة جنباً إلى جنب، ثم استخدم مستشار اختيار البرنامج خلال ٦٠ ثانية.",
         }}
         crumbs={[{ label: { en: "Programs", ar: "البرامج" } }]}

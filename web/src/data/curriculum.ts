@@ -163,15 +163,15 @@ export const SCHOOL_POLICIES: { id: string; title: BilingualText; body: Bilingua
     id: "resolution",
     title: { en: "Parent / Teacher Resolution Procedure", ar: "آلية حل الخلافات بين ولي الأمر والمعلم" },
     body: {
-      en: "Step 1 — Direct Conversation: address the teacher directly; a meeting occurs within 7 calendar days. Step 2 — Facilitated Meeting: if unresolved, an informal meeting with the teacher, administrator and parent is arranged within 7 days. Step 3 — Formal Written Process: unresolved or repeat concerns may be submitted in writing to the School Supervisor, with a meeting within 10 calendar days and documentation shared with the Board.",
-      ar: "الخطوة ١ — الحوار المباشر مع المعلم خلال ٧ أيام. الخطوة ٢ — اجتماع ودي بحضور الإدارة والمعلم وولي الأمر خلال ٧ أيام أخرى. الخطوة ٣ — الإجراء الرسمي الكتابي للمشرف المدرسي مع اجتماع خلال ١٠ أيام ومشاركة الوثائق مع مجلس الإدارة.",
+      en: "Step 1 (Direct Conversation): address the teacher directly; a meeting occurs within 7 calendar days. Step 2 (Facilitated Meeting): if unresolved, an informal meeting with the teacher, administrator and parent is arranged within 7 days. Step 3 (Formal Written Process): unresolved or repeat concerns may be submitted in writing to the School Supervisor, with a meeting within 10 calendar days and documentation shared with the Board.",
+      ar: "الخطوة ١: الحوار المباشر مع المعلم خلال ٧ أيام. الخطوة ٢: اجتماع ودي بحضور الإدارة والمعلم وولي الأمر خلال ٧ أيام أخرى. الخطوة ٣: الإجراء الرسمي الكتابي للمشرف المدرسي مع اجتماع خلال ١٠ أيام ومشاركة الوثائق مع مجلس الإدارة.",
     },
   },
   {
     id: "values",
     title: { en: "Core Character Values", ar: "القيم الأساسية للشخصية" },
     body: {
-      en: "Integrity, Excellence, Leadership, Responsiveness, Lifelong Learning and Fairness guide every classroom decision — helping students thrive as proud, ethical Canadian citizens.",
+      en: "Integrity, Excellence, Leadership, Responsiveness, Lifelong Learning and Fairness guide every classroom decision, helping students thrive as proud, ethical Canadian citizens.",
       ar: "النزاهة والتميز والقيادة والاستجابة والتعلّم المستمر والإنصاف؛ قيم تقود كل قرار في الفصل لمساعدة طلابنا على التميز كمواطنين كنديين فاعلين وأخلاقيين.",
     },
   },

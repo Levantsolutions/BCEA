@@ -245,7 +245,7 @@ export default function BrandLibraryPage() {
         </div>
       )}
 
-      {/* Unified 7-Tab Studio Switcher — Responsive 7-Col Grid (Zero Horizontal Clipping) */}
+      {/* Unified 7-Tab Studio Switcher · Responsive 7-Col Grid (Zero Horizontal Clipping) */}
       <div
         role="tablist"
         aria-label="Brand Studio workspaces"
@@ -277,7 +277,7 @@ export default function BrandLibraryPage() {
         })}
       </div>
 
-      {/* TAB 1 — LOGOS, 9-COLOR PALETTE, MARQUEE CONTROLS & SITE TOKENS */}
+      {/* TAB 1 · LOGOS, 9-COLOR PALETTE, MARQUEE CONTROLS & SITE TOKENS */}
       {activeTab === "identity" && (
         <div role="tabpanel" aria-labelledby="brand-tab-identity" className="space-y-6">
           {/* 4 Official BCEA Logo Slots */}
@@ -477,7 +477,7 @@ export default function BrandLibraryPage() {
         </div>
       )}
 
-      {/* TAB 2 — IMAGE & MEDIA LIBRARY (FULL CRUD) */}
+      {/* TAB 2 · IMAGE & MEDIA LIBRARY (FULL CRUD) */}
       {activeTab === "media" && (
         <div role="tabpanel" aria-labelledby="brand-tab-media" className="space-y-6">
           {/* Upload + Add by URL Bar */}
@@ -502,7 +502,7 @@ export default function BrandLibraryPage() {
                 Drag &amp; Drop Images Here (Multi-File Upload)
               </p>
               <p className="mt-1 text-xs text-ink-2">
-                PNG, JPG, WebP, or SVG — tagged into selected folder automatically.
+                PNG, JPG, WebP, or SVG, tagged into the selected folder automatically.
               </p>
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 <select
@@ -644,35 +644,35 @@ export default function BrandLibraryPage() {
         </div>
       )}
 
-      {/* TAB 3 — 6-SLIDE INTERACTIVE BRAND DECK */}
+      {/* TAB 3 · 6-SLIDE INTERACTIVE BRAND DECK */}
       {activeTab === "deck" && (
         <div role="tabpanel" aria-labelledby="brand-tab-deck">
           <BrandDeck6Slides onToast={flash} />
         </div>
       )}
 
-      {/* TAB 4 — CANVA BRAND HUB SETUP */}
+      {/* TAB 4 · CANVA BRAND HUB SETUP */}
       {activeTab === "canva" && (
         <div role="tabpanel" aria-labelledby="brand-tab-canva">
           <CanvaBrandHubTab onToast={flash} />
         </div>
       )}
 
-      {/* TAB 5 — BRANDED STARTER TEMPLATES */}
+      {/* TAB 5 · BRANDED STARTER TEMPLATES */}
       {activeTab === "templates" && (
         <div role="tabpanel" aria-labelledby="brand-tab-templates">
           <StarterTemplatesTab />
         </div>
       )}
 
-      {/* TAB 6 — 8-PLATFORM SOCIAL MEDIA BRAND GUIDE */}
+      {/* TAB 6 · 8-PLATFORM SOCIAL MEDIA BRAND GUIDE */}
       {activeTab === "social" && (
         <div role="tabpanel" aria-labelledby="brand-tab-social">
           <SocialMediaBrandGuideTab onToast={flash} />
         </div>
       )}
 
-      {/* TAB 7 — SEO, OPENGRAPH & SCHEMA.ORG STUDIO */}
+      {/* TAB 7 · SEO, OPENGRAPH & SCHEMA.ORG STUDIO */}
       {activeTab === "seo" && (
         <div role="tabpanel" aria-labelledby="brand-tab-seo">
           <SeoMetaTab onToast={flash} />
@@ -754,7 +754,7 @@ export default function BrandLibraryPage() {
                 </h3>
                 {deleteTarget.usages.length > 0 ? (
                   <div className="mt-2 rounded-xl border border-danger/25 bg-danger-50 p-3 text-xs text-danger">
-                    <p className="font-bold">Warning — Currently referenced in {deleteTarget.usages.length} location(s):</p>
+                    <p className="font-bold">Warning: Currently referenced in {deleteTarget.usages.length} location(s):</p>
                     <ul className="mt-1 list-disc ps-4">
                       {deleteTarget.usages.map((u) => (
                         <li key={u}>{u}</li>

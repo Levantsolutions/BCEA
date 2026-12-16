@@ -332,7 +332,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
       {
         id: "m-101-2",
         sender: "assistant",
-        text: "BCEA offers accredited BC Ministry High School Credit Arabic pathways (Grade 11 equivalency) taught Sundays at Invergarry Adult Education Centre. Mid-year placement evaluations are handled directly by our academic office — would you like to create a follow-up ticket?",
+        text: "BCEA offers accredited BC Ministry High School Credit Arabic pathways (Grade 11 equivalency) taught Sundays at Invergarry Adult Education Centre. Mid-year placement evaluations are handled directly by our academic office. Would you like to create a follow-up ticket?",
         links: [{ label: "View Curriculum Framework", href: "/about/curriculum" }],
         timestamp: "2026-12-15T18:10:02Z",
       },
@@ -379,7 +379,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
   },
   {
     ticketId: "BCEA-2027-0103",
-    visitorName: "Dr. Karim Haddad — Fraser Valley Family Dental",
+    visitorName: "Dr. Karim Haddad · Fraser Valley Family Dental",
     visitorEmail: "karim@fvfamilydental.example.ca",
     visitorPhone: "+1 604-555-0174",
     preferredLocale: "en",
@@ -398,7 +398,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
       {
         id: "m-103-2",
         sender: "assistant",
-        text: "Our Ethical Community Patronage tiers include Bronze, Silver, and Gold options — Gold includes homepage marquee placement, newsletter header credit, and Eid Bazaar table priority.",
+        text: "Our Ethical Community Patronage tiers include Bronze, Silver, and Gold options. Gold includes homepage marquee placement, newsletter header credit, and Eid Bazaar table priority.",
         links: [{ label: "View Sponsorship Tiers", href: "/sponsors" }],
         timestamp: "2026-12-13T16:40:02Z",
       },

@@ -65,7 +65,7 @@ const FAQS = [
     id: "f5",
     q: { en: "What if my child has never learned Arabic before?", ar: "ماذا لو لم يتعلم طفلي العربية من قبل؟" },
     a: {
-      en: "Beginners are warmly welcomed at every age — including KG1, elementary Second-Language classes and our Adult Arabic track.",
+      en: "Beginners are warmly welcomed at every age, including KG1, elementary Second-Language classes and our Adult Arabic track.",
       ar: "نرحّب بالمبتدئين في جميع الأعمار بما في ذلك الروضة ومسار اللغة الثانية وبرنامج الكبار.",
     },
   },
@@ -134,7 +134,7 @@ export function ContactClient() {
             <div className="card p-8 text-center">
               <CheckCircle2 aria-hidden className="mx-auto size-12 text-emerald" />
               <h2 className="mt-4 font-display text-2xl font-bold text-nile">
-                {t("Message Sent — Thank You!", "تم إرسال رسالتك — شكراً لك!")}
+                {t("Message Sent. Thank You!", "تم إرسال رسالتك. شكراً لك!")}
               </h2>
               <p className="mt-2 text-sm text-ink-2">
                 {t(

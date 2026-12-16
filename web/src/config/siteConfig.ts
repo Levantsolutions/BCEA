@@ -1,5 +1,5 @@
 /**
- * BC Egyptian Academy — Centralized Site Configuration
+ * BC Egyptian Academy · Centralized Site Configuration
  * -----------------------------------------------------
  * Every customizable, real-world institutional fact lives here so that no
  * page ever hard-codes (or fabricates) a value.
@@ -7,7 +7,7 @@
  * Values marked `source: "legacy"` were carried over verbatim from the
  * existing bcegyptianacademy.org website (2025–2026 school year snapshot).
  * Values marked `source: "token"` are placeholders that the academy office
- * must confirm before launch — they render as clearly-labelled
+ * must confirm before launch · they render as clearly-labelled
  * "To be confirmed" text in the UI via `resolveToken()`.
  *
  * Every field can be overridden at deploy time with NEXT_PUBLIC_* env vars.
@@ -45,7 +45,7 @@ export const siteConfig = {
   foundedYear: 1976, // legacy: "Part of the family since 1976"
 
   campus: {
-    name: { en: "Invergarry Adult Education Centre — Surrey Schools", ar: "مركز إنفرغاري لتعليم الكبار — مدارس سري" },
+    name: { en: "Invergarry Adult Education Centre · Surrey Schools", ar: "مركز إنفرغاري لتعليم الكبار · مدارس سري" },
     streetAddress: "12772 88 Ave",
     locality: "Surrey",
     region: "BC",

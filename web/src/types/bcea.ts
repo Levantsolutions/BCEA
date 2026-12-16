@@ -252,7 +252,7 @@ export type WorkflowNodeCategory = "trigger" | "condition" | "action";
 export type WorkflowPort = "out" | "yes" | "no";
 
 export type WorkflowBlockType =
-  // 11 TRIGGERS (WHEN) — 100% BCEA school operations, zero game triggers
+  // 11 TRIGGERS (WHEN) · 100% BCEA school operations, zero game triggers
   | "trigger_registration_submitted"
   | "trigger_ai_ticket_created"
   | "trigger_newsletter_subscribed"
@@ -309,6 +309,8 @@ export interface VisualWorkflow {
 }
 
 export interface IntegrationsConfig {
+  useLiveLlmForAssistant: boolean;
+  assistantSystemInstructions: string;
   activeAiProvider: "builtin" | "anthropic" | "openai" | "gemini" | "custom";
   ai: {
     anthropic: {
@@ -413,7 +415,7 @@ export interface BrandLibraryConfig {
     voice_tagline_en: string;
     voice_tagline_ar: string;
   };
-  /** Editable site tokens — never fabricated, editable live in Control Panel */
+  /** Editable site tokens · never fabricated, editable live in Control Panel */
   siteTokens: {
     PRINCIPAL_NAME: string;
     TERM_DATES: string;

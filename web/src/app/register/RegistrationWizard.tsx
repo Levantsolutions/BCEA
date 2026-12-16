@@ -205,7 +205,7 @@ export function RegistrationWizard() {
   const downloadReceipt = () => {
     if (!receipt) return;
     const txt = [
-      "BC Egyptian Academy — Registration Confirmation",
+      "BC Egyptian Academy · Registration Confirmation",
       `Reference ID: ${receipt.application_id}`,
       `Submitted: ${new Date(receipt.submitted_at).toLocaleString("en-CA")}`,
       `Program Track: ${form.program_track}`,
@@ -311,7 +311,7 @@ export function RegistrationWizard() {
       <div className="bg-nile px-6 py-5 text-white md:px-8">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
           <span className="text-gold">
-            {t(`Step ${step + 1} of ${STEPS.length}`, `الخطوة ${step + 1} من ${STEPS.length}`)} — {t(STEPS[step])}
+            {t(`Step ${step + 1} of ${STEPS.length}`, `الخطوة ${step + 1} من ${STEPS.length}`)} · {t(STEPS[step])}
           </span>
           <span className="text-white/70">{t("Auto-saved locally", "حفظ تلقائي محلي")}</span>
         </div>

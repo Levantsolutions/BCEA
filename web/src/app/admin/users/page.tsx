@@ -312,7 +312,7 @@ export default function UsersAccessAndAuditPage() {
       {/* ================================================================ */}
       {view === "users" && (
         <div className="space-y-6">
-          {/* Card 1 — Invite a Collaborator */}
+          {/* Card 1 · Invite a Collaborator */}
           <form onSubmit={handleCreateAccount} className="card space-y-5 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand pb-4">
               <div>
@@ -455,7 +455,7 @@ export default function UsersAccessAndAuditPage() {
             </div>
           </form>
 
-          {/* Card 2 — Accounts List & Primary Admin Lock */}
+          {/* Card 2 · Accounts List & Primary Admin Lock */}
           <div className="card space-y-4 p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-display text-lg font-extrabold text-nile">
@@ -535,7 +535,7 @@ export default function UsersAccessAndAuditPage() {
                           onClick={() => {
                             const pw = generateStrongPassword();
                             resetUserPassword(u.id, pw);
-                            flash(`Issued temporary password (${pw}) for ${u.full_name} — first-login change required.`);
+                            flash(`Issued temporary password (${pw}) for ${u.full_name} (first-login change required).`);
                           }}
                           className="inline-flex h-8 items-center gap-1 rounded-full border border-sand bg-canvas px-3 text-xs font-semibold text-nile hover:border-gold"
                         >
@@ -689,13 +689,13 @@ export default function UsersAccessAndAuditPage() {
                         <div>
                           <p className="mb-1 font-sans text-[0.65rem] font-bold uppercase text-ink-2">Before</p>
                           <pre className="overflow-x-auto text-ink-2">
-                            {ev.before ? JSON.stringify(ev.before, null, 2) : "—"}
+                            {ev.before ? JSON.stringify(ev.before, null, 2) : "None"}
                           </pre>
                         </div>
                         <div>
                           <p className="mb-1 font-sans text-[0.65rem] font-bold uppercase text-emerald">After (Keys Redacted)</p>
                           <pre className="overflow-x-auto text-nile">
-                            {ev.after ? JSON.stringify(ev.after, null, 2) : "—"}
+                            {ev.after ? JSON.stringify(ev.after, null, 2) : "None"}
                           </pre>
                         </div>
                       </div>
@@ -714,7 +714,7 @@ export default function UsersAccessAndAuditPage() {
           <div className="card max-h-[88vh] w-full max-w-2xl overflow-y-auto space-y-4 p-6">
             <div>
               <h3 className="font-display text-lg font-extrabold text-nile">
-                Edit Permissions — {editingUser.full_name}
+                Edit Permissions · {editingUser.full_name}
               </h3>
               <p className="font-mono text-xs text-ink-2">{editingUser.email}</p>
             </div>

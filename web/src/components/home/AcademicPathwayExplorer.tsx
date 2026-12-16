@@ -91,7 +91,7 @@ export function AcademicPathwayExplorer() {
           ar: "مسار تعليمي متكامل من الروضة إلى ساعات الثانوية المعتمدة وبرنامج الكبار",
         }}
         lead={{
-          en: "Explore each stage's learning milestones, authentic Surrey campus life, and four core academic pillars — then jump directly into pre-filled registration.",
+          en: "Explore each stage's learning milestones, authentic Surrey campus life, and four core academic pillars, then jump directly into pre-filled registration.",
           ar: "استكشف مهارات كل مرحلة دراسية وركائزنا الأكاديمية الأربع، ثم انتقل مباشرة إلى التسجيل المعبّأ مسبقاً.",
         }}
         action={
@@ -237,7 +237,7 @@ export function AcademicPathwayExplorer() {
         </div>
       </div>
 
-      {/* Four Official Academic Pillars Strip (Equal-Height Uniform Cards — Replaces Duplicate Bento) */}
+      {/* Four Official Academic Pillars Strip (Equal-Height Uniform Cards · Replaces Duplicate Bento) */}
       <div className="mt-5 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {publishedPrograms.map((p, i) => (
           <Link

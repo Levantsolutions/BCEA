@@ -66,12 +66,12 @@ export function Footer() {
   return (
     <footer
       data-site-footer
-      className="mashrabiya mashrabiya-light bg-nile pb-20 text-white md:pb-0"
+      className="mashrabiya mashrabiya-light w-full max-w-full overflow-x-clip bg-nile text-white"
     >
       <div className="container-x py-12 md:py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.15fr]">
           {/* Col 1: Official Inverse Logo, Campus & Editable Social Media Bar */}
-          <div>
+          <div className="min-w-0">
             <Link href="/" className="inline-block py-1">
               <BrandLogo tone="light" />
             </Link>
@@ -81,7 +81,7 @@ export function Footer() {
             <div className="mt-4 space-y-2 text-sm text-white/80">
               <p className="flex items-start gap-2.5">
                 <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
-                <span>{locale === "ar" ? fc.addressAr : fc.addressEn}</span>
+                <span className="break-words">{locale === "ar" ? fc.addressAr : fc.addressEn}</span>
               </p>
               {fc.contactEmail && (
                 <a

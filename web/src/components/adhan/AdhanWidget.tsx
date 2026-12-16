@@ -63,7 +63,7 @@ function format12h(hhmm: string): string {
   return `${h12}:${String(m).padStart(2, "0")} ${period}`;
 }
 
-/** Gentle, respectful harmonic chime via Web Audio API — strictly opt-in! */
+/** Gentle, respectful harmonic chime via Web Audio API · strictly opt-in! */
 function playRespectfulChime() {
   try {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;

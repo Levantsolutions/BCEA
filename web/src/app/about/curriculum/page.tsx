@@ -17,8 +17,8 @@ export default function CurriculumPage() {
         eyebrow={{ en: "Academics", ar: "المناهج الأكاديمية" }}
         title={{ en: "Curriculum Framework", ar: "الإطار المنهجي" }}
         lead={{
-          en: "Structured learning outcomes designed for the whole child — uniting literacy, cultural pride, ethics and BC Ministry-aligned proficiency.",
-          ar: "نواتج تعلّم منظمة تنمّي شخصية الطالب بالكامل — وتجمع بين إتقان اللغة والفخر بالتراث والأخلاق ومعايير الوزارة.",
+          en: "Structured learning outcomes designed for the whole child, uniting literacy, cultural pride, ethics and BC Ministry-aligned proficiency.",
+          ar: "نواتج تعلّم منظمة تنمّي شخصية الطالب بالكامل، وتجمع بين إتقان اللغة والفخر بالتراث والأخلاق ومعايير الوزارة.",
         }}
         crumbs={[
           { href: "/about", label: { en: "About", ar: "عن الأكاديمية" } },

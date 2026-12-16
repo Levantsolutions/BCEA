@@ -5,7 +5,7 @@ import { ResourcesClient } from "./ResourcesClient";
 export const metadata: Metadata = {
   title: "Digital Study Packs Store",
   description:
-    "Free parent printables and $7–$25 CAD digital Arabic study packs — BC Credit exam prep, vocabulary flashcards, Ramadan workbooks and adult phrasebooks.",
+    "Free parent printables and $7–$25 CAD digital Arabic study packs: BC Credit exam prep, vocabulary flashcards, Ramadan workbooks and adult phrasebooks.",
 };
 
 export default function ResourcesPage() {

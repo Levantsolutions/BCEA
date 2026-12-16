@@ -110,6 +110,13 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
             integrations: {
               ...DEFAULT_BRAND_LIBRARY.integrations,
               ...parsed.integrations,
+              useLiveLlmForAssistant:
+                typeof parsed.integrations?.useLiveLlmForAssistant === "boolean"
+                  ? parsed.integrations.useLiveLlmForAssistant
+                  : DEFAULT_BRAND_LIBRARY.integrations.useLiveLlmForAssistant,
+              assistantSystemInstructions:
+                parsed.integrations?.assistantSystemInstructions ||
+                DEFAULT_BRAND_LIBRARY.integrations.assistantSystemInstructions,
               ai: {
                 anthropic: { ...DEFAULT_BRAND_LIBRARY.integrations.ai.anthropic, ...parsed.integrations?.ai?.anthropic },
                 openai: { ...DEFAULT_BRAND_LIBRARY.integrations.ai.openai, ...parsed.integrations?.ai?.openai },

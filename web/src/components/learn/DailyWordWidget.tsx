@@ -39,7 +39,7 @@ export function DailyWordWidget({ compact = false }: { compact?: boolean }) {
     trackEngagement("daily_word_audio");
   };
 
-  const shareText = `${word.arabic_voweled} (${word.transliteration}) — ${word.english_meaning}\n“${word.example_sentence.ar}”\n— BC Egyptian Academy (https://bcegyptianacademy.org/learn)`;
+  const shareText = `${word.arabic_voweled} (${word.transliteration}) · ${word.english_meaning}\n“${word.example_sentence.ar}”\n· BC Egyptian Academy (https://bcegyptianacademy.org/learn)`;
 
   const copyCard = async () => {
     try {

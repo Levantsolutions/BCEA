@@ -184,7 +184,7 @@ export function AdminGlobalSearchBar() {
         items.push({
           id: `tkt-${tk.ticketId}`,
           category: "Tickets",
-          title: `${tk.ticketId} — ${tk.visitorName}`,
+          title: `${tk.ticketId} · ${tk.visitorName}`,
           subtitle: `${tk.topic} · ${tk.question.slice(0, 65)}`,
           href: "/admin/tickets",
           perm: "tickets:manage",

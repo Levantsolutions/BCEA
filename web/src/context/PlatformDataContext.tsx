@@ -174,7 +174,7 @@ function makeAudit(
   recordAuditEvent({
     module: status === "event_synced" ? "events" : "cms",
     action: globalActionMap[status],
-    summary: `[${collection}] ${item_title}${note ? ` — ${note}` : ""}`,
+    summary: `[${collection}] ${item_title}${note ? ` · ${note}` : ""}`,
     actorName: author.name,
     actorRole: author.role,
     after: { collection, item_id, status },

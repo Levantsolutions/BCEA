@@ -16,7 +16,7 @@ export default function GamesPage() {
         title={{ en: "Games", ar: "الألعاب" }}
         lead={{
           en: "Curated, 100% ad-free and chat-free Arabic, Islamic knowledge and math challenges designed to keep young learners engaged all week long.",
-          ar: "ألعاب تعليمية منتقاة في اللغة العربية والدراسات الإسلامية والرياضيات — خالية تماماً من الإعلانات والدردشة.",
+          ar: "ألعاب تعليمية منتقاة في اللغة العربية والدراسات الإسلامية والرياضيات، خالية تماماً من الإعلانات والدردشة.",
         }}
         crumbs={[{ label: { en: "Games", ar: "الألعاب" } }]}
       />

@@ -504,7 +504,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 1 — 5 Executive Sparkline KPI Cards */}
+      {/* ROW 1 · 5 Executive Sparkline KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {/* 1. Total pageviews */}
         <div className="card flex flex-col justify-between p-4">
@@ -611,7 +611,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 2 — Primary Dual-Series Smooth Area Chart */}
+      {/* ROW 2 · Primary Dual-Series Smooth Area Chart */}
       <div className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -771,7 +771,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 3 — Busiest hours (Pacific time, PST/PDT) */}
+      {/* ROW 3 · Busiest hours (Pacific time, PST/PDT) */}
       <div className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -970,7 +970,7 @@ export default function GranularAnalyticsPage() {
                       : hoveredCell.hour === 12
                         ? "12 PM"
                         : `${hoveredCell.hour - 12} PM`}{" "}
-                  PST — {hoveredCell.views.toLocaleString()} pageviews
+                  PST · {hoveredCell.views.toLocaleString()} pageviews
                 </strong>
               ) : (
                 "Hover any cell to view exact day & hour traffic."
@@ -981,7 +981,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 4 — Where visitors are (Interactive Natural Earth Choropleth World Map) */}
+      {/* ROW 4 · Where visitors are (Interactive Natural Earth Choropleth World Map) */}
       <div className="card p-5">
         <div className="mb-3 space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -1012,7 +1012,7 @@ export default function GranularAnalyticsPage() {
         />
       </div>
 
-      {/* ROW 5 — Live visitors Panel */}
+      {/* ROW 5 · Live visitors Panel */}
       <div className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
@@ -1069,7 +1069,7 @@ export default function GranularAnalyticsPage() {
         </p>
       </div>
 
-      {/* ROW 6 — Top countries 2-Column Proportional Bar Grid */}
+      {/* ROW 6 · Top countries 2-Column Proportional Bar Grid */}
       <div className="card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -1132,7 +1132,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 7 — 2-Column Split: Devices + Time spent per game */}
+      {/* ROW 7 · 2-Column Split: Devices + Time spent per game */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Devices */}
         <div className="card p-5">
@@ -1243,7 +1243,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 8 — 2-Column Split: Top sources (Referral) + Most visited pages */}
+      {/* ROW 8 · 2-Column Split: Top sources (Referral) + Most visited pages */}
       <div className="grid gap-5 lg:grid-cols-2">
         {/* Top sources (Referral) */}
         <div className="card p-5">
@@ -1344,7 +1344,7 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 9 — BCEA Sponsorship ROI, Newsletter & Adhan Engagement Band */}
+      {/* ROW 9 · BCEA Sponsorship ROI, Newsletter & Adhan Engagement Band */}
       <div className="grid gap-5 lg:grid-cols-3">
         {/* Ethical Sponsorship ROI */}
         <div className="card p-5 lg:col-span-2">

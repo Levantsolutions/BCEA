@@ -5,7 +5,7 @@ import { CheckSquare, Copy, FolderTree, Image as ImageIcon } from "lucide-react"
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 
 /**
- * Tab 4 — Canva Brand Hub Setup (Phase 2 ported natively from official Brand Studio)
+ * Tab 4 · Canva Brand Hub Setup (Phase 2 ported natively from official Brand Studio)
  */
 export function CanvaBrandHubTab({ onToast }: { onToast: (msg: string) => void }) {
   const { brand } = useBrandLibrary();
@@ -153,13 +153,13 @@ export function CanvaBrandHubTab({ onToast }: { onToast: (msg: string) => void }
           </div>
           <div className="space-y-1.5 rounded-xl border border-sand bg-canvas p-4 font-mono text-xs text-nile">
             <div className="font-bold text-teal">BCEA 2027 Brand Kit/</div>
-            <div className="ps-4">├── 01 — Official Logos (Do Not Alter)/</div>
+            <div className="ps-4">├── 01: Official Logos (Do Not Alter)/</div>
             <div className="ps-8 text-ink-2">├── bcea-logo-main.png (Primary Horizontal)</div>
             <div className="ps-8 text-ink-2">├── bcea-logo-light.png (Dark Surfaces)</div>
             <div className="ps-8 text-ink-2">└── bcea-crest.png (Avatar / Favicon)</div>
-            <div className="ps-4">├── 02 — Approved Campus Photography/</div>
-            <div className="ps-4">├── 03 — Brand Guidelines Deck/</div>
-            <div className="ps-4">└── 04 — Branded Starter Templates/</div>
+            <div className="ps-4">├── 02: Approved Campus Photography/</div>
+            <div className="ps-4">├── 03: Brand Guidelines Deck/</div>
+            <div className="ps-4">└── 04: Branded Starter Templates/</div>
           </div>
         </div>
 
@@ -190,7 +190,7 @@ export function CanvaBrandHubTab({ onToast }: { onToast: (msg: string) => void }
 }
 
 /**
- * Tab 5 — Core Branded Starter Templates Live Preview (Phase 3 ported natively)
+ * Tab 5 · Core Branded Starter Templates Live Preview (Phase 3 ported natively)
  */
 export function StarterTemplatesTab() {
   const { brand } = useBrandLibrary();

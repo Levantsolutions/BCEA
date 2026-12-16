@@ -15,7 +15,7 @@ export function NewsletterClient() {
         eyebrow={{ en: "Surrey Family Bulletin", ar: "النشرة الأسبوعية لأسر سري" }}
         title={{ en: "Newsletter Hub & Archive", ar: "مركز النشرة البريدية والأرشيف" }}
         lead={{
-          en: "Receive the exact updates relevant to you — term dates, BC Credit exam alerts, daily Arabic words and community workshops.",
+          en: "Receive the exact updates relevant to you: term dates, BC Credit exam alerts, daily Arabic words and community workshops.",
           ar: "استقبل التحديثات التي تهمك فقط: مواعيد الفصول وتنبيهات الساعات المعتمدة وكلمة اليوم والورش المجتمعية.",
         }}
         crumbs={[

@@ -4,7 +4,7 @@ import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 
 /**
- * Official BC Egyptian Academy logo — dynamically sourced from `BrandLibraryContext`.
+ * Official BC Egyptian Academy logo · dynamically sourced from `BrandLibraryContext`.
  * NEVER replaces the official logo with a generic SVG emblem.
  */
 export function BrandLogo({
@@ -37,8 +37,8 @@ export function BrandLogo({
         }
         className={
           compact
-            ? "size-10 rounded-lg object-contain"
-            : "h-10 w-auto max-w-[215px] object-contain sm:h-11 sm:max-w-[245px]"
+            ? "size-9 rounded-lg object-contain sm:size-10"
+            : "h-7.5 w-auto max-w-[118px] object-contain min-[375px]:h-8 min-[375px]:max-w-[132px] sm:h-11 sm:max-w-[245px]"
         }
       />
     </span>

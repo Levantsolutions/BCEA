@@ -53,8 +53,8 @@ export default function TeamPage() {
             </p>
             <h2 className="font-display text-2xl font-bold text-nile md:text-3xl">
               <T
-                en="Assalamu alaykum — Welcome to The Place To Be."
-                ar="السلام عليكم ورحمة الله وبركاته — أهلاً بكم في بيتكم الثاني."
+                en="Assalamu alaykum, and welcome to The Place To Be."
+                ar="السلام عليكم ورحمة الله وبركاته، أهلاً بكم في بيتكم الثاني."
               />
             </h2>
             <p className="leading-relaxed text-ink-2">
@@ -102,7 +102,7 @@ export default function TeamPage() {
           eyebrow={{ en: "Faculty & Departments", ar: "الهيئة التعليمية والأقسام" }}
           title={{ en: "Explore our teaching departments", ar: "تصفّح أقسامنا التعليمية" }}
           lead={{
-            en: "Individual faculty cards are structured for immediate CMS updates — zero fabricated names.",
+            en: "Individual faculty cards are structured for immediate CMS updates, with zero fabricated names.",
             ar: "بطاقات المعلمين جاهزة للتحديث المباشر من إدارة المحتوى دون أسماء مختلقة.",
           }}
         />

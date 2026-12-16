@@ -338,7 +338,7 @@ export function SeoMetaTab({ onToast }: { onToast: (msg: string) => void }) {
           <div className="space-y-3 pt-1">
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-nile">Page Title — EN ({selectedRoute})</label>
+                <label className="text-xs font-bold text-nile">Page Title · EN ({selectedRoute})</label>
                 <CharMeter len={activeOverride.titleEn.length} idealMin={50} idealMax={60} />
               </div>
               <input
@@ -350,7 +350,7 @@ export function SeoMetaTab({ onToast }: { onToast: (msg: string) => void }) {
 
             <div dir="rtl">
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-nile">عنوان الصفحة — العربية</label>
+                <label className="text-xs font-bold text-nile">عنوان الصفحة · العربية</label>
                 <CharMeter len={activeOverride.titleAr.length} idealMin={45} idealMax={60} />
               </div>
               <input
@@ -362,7 +362,7 @@ export function SeoMetaTab({ onToast }: { onToast: (msg: string) => void }) {
 
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-nile">Meta Description — EN</label>
+                <label className="text-xs font-bold text-nile">Meta Description · EN</label>
                 <CharMeter len={activeOverride.descriptionEn.length} idealMin={145} idealMax={160} />
               </div>
               <textarea
@@ -375,7 +375,7 @@ export function SeoMetaTab({ onToast }: { onToast: (msg: string) => void }) {
 
             <div dir="rtl">
               <div className="mb-1 flex items-center justify-between">
-                <label className="text-xs font-bold text-nile">الوصف التعريفي — العربية</label>
+                <label className="text-xs font-bold text-nile">الوصف التعريفي · العربية</label>
                 <CharMeter len={activeOverride.descriptionAr.length} idealMin={120} idealMax={160} />
               </div>
               <textarea

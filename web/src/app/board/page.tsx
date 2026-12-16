@@ -241,7 +241,7 @@ export default function BoardPortalPage() {
               >
                 <p className="text-[0.68rem] font-bold uppercase tracking-wider">Quorum Status</p>
                 <p className="font-display text-sm font-extrabold">
-                  {presentCount} of {totalCount} Present — {quorumMet ? "Quorum Met" : "No Quorum"}
+                  {presentCount} of {totalCount} Present · {quorumMet ? "Quorum Met" : "No Quorum"}
                 </p>
               </div>
             </div>

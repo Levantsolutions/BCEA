@@ -103,8 +103,8 @@ export default function AboutPage() {
             </p>
             <p className="leading-relaxed text-ink-2">
               <T
-                en="We welcome families from every cultural background across Surrey, Delta, Langley, Burnaby and Greater Vancouver — fostering mutual respect, pride in heritage, and strong character."
-                ar="نرحّب بالأسر من جميع الخلفيات الثقافية في سري ودلتا ولانغلي وبرنابي وفانكوفر الكبرى — لتعزيز الاحترام المتبادل والفخر بالتراث والشخصية المتزنة."
+                en="We welcome families from every cultural background across Surrey, Delta, Langley, Burnaby and Greater Vancouver, fostering mutual respect, pride in heritage, and strong character."
+                ar="نرحّب بالأسر من جميع الخلفيات الثقافية في سري ودلتا ولانغلي وبرنابي وفانكوفر الكبرى، لتعزيز الاحترام المتبادل والفخر بالتراث والشخصية المتزنة."
               />
             </p>
           </div>
@@ -152,7 +152,7 @@ export default function AboutPage() {
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-white/80">
               <T
-                en="Approved by the BC Ministry of Education, our Arabic-as-a-Second-Language course prepares high school students for a final examination whose certificate is accepted by BC school boards as equivalent to Grade 11 second language — required by many post-secondary institutions."
+                en="Approved by the BC Ministry of Education, our Arabic-as-a-Second-Language course prepares high school students for a final examination whose certificate is accepted by BC school boards as equivalent to Grade 11 second language, required by many post-secondary institutions."
                 ar="دورتنا المعتمدة من وزارة التعليم في كولومبيا البريطانية تؤهل طلاب الثانوية لاختبار نهائي يمنح شهادة معادلة للصف الحادي عشر للغة الثانية المطلوبة للقبول في كثير من الجامعات."
               />
             </p>

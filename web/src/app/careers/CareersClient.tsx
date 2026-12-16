@@ -151,7 +151,7 @@ export function CareersClient() {
           <div className="card mx-auto max-w-2xl p-8 text-center">
             <CheckCircle2 aria-hidden className="mx-auto size-12 text-emerald" />
             <h3 className="mt-4 font-display text-2xl font-bold text-nile">
-              {t("Application Received — Thank You!", "تم استلام طلبك — شكراً لك!")}
+              {t("Application Received. Thank You!", "تم استلام طلبك. شكراً لك!")}
             </h3>
             <p className="mt-2 text-sm text-ink-2">
               {t(

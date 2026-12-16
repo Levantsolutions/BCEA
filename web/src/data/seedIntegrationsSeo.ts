@@ -93,9 +93,9 @@ export const DEFAULT_HEADER_CONFIG: SiteHeaderConfig = {
 
 export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
   missionEn:
-    "A multicultural weekend academy in Surrey, BC dedicated to Arabic language, Quranic & Islamic studies, and accredited BC High School Credit — part of the family since 1976.",
+    "A multicultural weekend academy in Surrey, BC dedicated to Arabic language, Quranic & Islamic studies, and accredited BC High School Credit, serving families since 1976.",
   missionAr:
-    "أكاديمية أسبوعية متعددة الثقافات في سري، كولومبيا البريطانية، متخصصة في اللغة العربية والقرآن والدراسات الإسلامية وساعات الثانوية المعتمدة — منذ ١٩٧٦.",
+    "أكاديمية أسبوعية متعددة الثقافات في سري، كولومبيا البريطانية، متخصصة في اللغة العربية والقرآن والدراسات الإسلامية وساعات الثانوية المعتمدة، نخدم الأسر منذ ١٩٧٦.",
   addressEn: "Invergarry Adult Education Centre, 12772 88 Ave, Surrey, BC V3W 3J9, Canada",
   addressAr: "مركز إنفرغاري لتعليم الكبار، ١٢٧٧٢ شارع ٨٨، سري، كولومبيا البريطانية V3W 3J9، كندا",
   contactEmail: "administration@bcegyptianacademy.org",
@@ -159,7 +159,7 @@ export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
 };
 
 export const DEFAULT_SEO_META: SeoMetaConfig = {
-  titleTemplateEn: "%s | BC Egyptian Academy — Surrey, BC",
+  titleTemplateEn: "%s | BC Egyptian Academy · Surrey, BC",
   titleTemplateAr: "%s | الأكاديمية المصرية في كولومبيا البريطانية",
   defaultDescriptionEn:
     "BC Egyptian Academy in Surrey, BC (Est. 1976): Accredited K–12 Arabic, BC High School Credit Arabic, Quran & Islamic Studies, and Adult Program.",
@@ -186,15 +186,15 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
       noindex: false,
     },
     "/about": {
-      titleEn: "About BC Egyptian Academy — Heritage Since 1976",
-      titleAr: "عن الأكاديمية المصرية — إرث تعليمي منذ ١٩٧٦",
+      titleEn: "About BC Egyptian Academy · Heritage Since 1976",
+      titleAr: "عن الأكاديمية المصرية · إرث تعليمي منذ ١٩٧٦",
       descriptionEn: "Discover our Surrey campus at Invergarry Adult Education Centre, governance, and 50-year educational legacy.",
       descriptionAr: "تعرّف على حرمنا الدراسي في مركز إنفرغاري بسري وإرثنا التعليمي منذ ١٩٧٦.",
       noindex: false,
     },
     "/programs": {
-      titleEn: "Academic Programs — K–12 Arabic, BC Credit, Quran & Adult Program",
-      titleAr: "البرامج الأكاديمية — العربية وساعات الثانوية والقرآن وبرنامج الكبار",
+      titleEn: "Academic Programs · K–12 Arabic, BC Credit, Quran & Adult Program",
+      titleAr: "البرامج الأكاديمية · العربية وساعات الثانوية والقرآن وبرنامج الكبار",
       descriptionEn: "Explore BCEA's four core academic pillars taught Sundays in Surrey, BC.",
       descriptionAr: "استكشف ركائز الأكاديمية الأربع كل يوم أحد في سري.",
       noindex: false,
@@ -228,14 +228,14 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
       noindex: false,
     },
     "/register": {
-      titleEn: "Online Student Registration — 2026–2027 Academic Year",
-      titleAr: "التسجيل الإلكتروني للطلاب — العام الدراسي ٢٠٢٦–٢٠٢٧",
+      titleEn: "Online Student Registration · 2026–2027 Academic Year",
+      titleAr: "التسجيل الإلكتروني للطلاب · العام الدراسي ٢٠٢٦–٢٠٢٧",
       descriptionEn: "Guided 4-step enrollment for Pre-K–Grade 12 Arabic, BC High School Credit, Quran & Adult Program.",
       descriptionAr: "التسجيل الإلكتروني في ٤ خطوات سريعة لجميع المراحل وبرنامج الكبار.",
       noindex: false,
     },
     "/contact": {
-      titleEn: "Contact BC Egyptian Academy — Surrey, BC",
+      titleEn: "Contact BC Egyptian Academy · Surrey, BC",
       titleAr: "تواصل مع الأكاديمية المصرية في سري",
       descriptionEn: "Reach our Surrey administration office, campus directions at 12772 88 Ave, and family FAQs.",
       descriptionAr: "تواصل مع إدارة الأكاديمية وخريطة الموقع والأسئلة الشائعة.",
@@ -260,7 +260,12 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
   },
 };
 
+export const DEFAULT_ASSISTANT_INSTRUCTIONS =
+  "You are the official public Family & Admissions Assistant for BC Egyptian Academy (Surrey, BC, Est. 1976). Respond warmly, modestly, and authoritatively in the visitor's language (English or Arabic). Answer strictly from the provided published BCEA public knowledge context. Never fabricate tuition fees, dates, or policies. If the visitor asks something outside published facts or wishes to speak with office staff, clearly state what is published and invite them to click 'Create Follow-Up Ticket' right inside the chat.";
+
 export const DEFAULT_INTEGRATIONS: IntegrationsConfig = {
+  useLiveLlmForAssistant: false,
+  assistantSystemInstructions: DEFAULT_ASSISTANT_INSTRUCTIONS,
   activeAiProvider: "builtin",
   ai: {
     anthropic: {

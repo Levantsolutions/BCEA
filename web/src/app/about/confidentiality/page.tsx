@@ -25,7 +25,7 @@ const SECTIONS = [
     id: "bc-pipa",
     title: { en: "2. BC Personal Information Protection Act (PIPA) Alignment", ar: "٢. الالتزام بقانون حماية المعلومات الشخصية في كولومبيا البريطانية (PIPA)" },
     body: {
-      en: "As an educational institution operating in Surrey, British Columbia, we collect only the personal information reasonably required to deliver instruction, safeguard students, manage BC High School Credit eligibility and communicate essential school updates — following the core principles of purpose limitation, reasonable security safeguards and accountability.",
+      en: "As an educational institution operating in Surrey, British Columbia, we collect only the personal information reasonably required to deliver instruction, safeguard students, manage BC High School Credit eligibility and communicate essential school updates, following the core principles of purpose limitation, reasonable security safeguards and accountability.",
       ar: "كمؤسسة تعليمية تعمل في سري، كولومبيا البريطانية، نجمع فقط الحد الأدنى اللازم من المعلومات لتقديم التعليم وحماية الطلاب وإدارة الساعات المعتمدة والتواصل المدرسي، التزاماً بمبادئ تحديد الغرض والأمن المعقول والمساءلة.",
     },
   },

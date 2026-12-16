@@ -84,7 +84,7 @@ export function PartnerMarquee({
   return (
     <section
       aria-label={t("Community Partners & Accreditation", "شركاؤنا المجتمعيون والاعتماد")}
-      className={`overflow-hidden border-y border-sand bg-surface ${PRESET_HEIGHT_CLASS[cfg.heightPreset]} ${
+      className={`w-full max-w-full overflow-hidden border-y border-sand bg-surface ${PRESET_HEIGHT_CLASS[cfg.heightPreset]} ${
         !cfg.enabled && previewMode ? "opacity-50" : ""
       }`}
     >

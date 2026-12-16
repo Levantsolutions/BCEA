@@ -330,8 +330,8 @@ export const SEED_CMS_PAGES: CmsHeroPageConfig[] = [
     slug: "/",
     title: { en: "Homepage Hero & Announcement", ar: "واجهة الصفحة الرئيسية والإعلان" },
     headline: {
-      en: "Arabic, Quranic Studies & BC Accredited High School Credit — built for Surrey families.",
-      ar: "اللغة العربية والدراسات القرآنية وساعات الثانوية المعتمدة — لأسر سري منذ ١٩٧٦.",
+      en: "Arabic, Quranic Studies & BC Accredited High School Credit for Surrey Families.",
+      ar: "اللغة العربية والدراسات القرآنية وساعات الثانوية المعتمدة لأسر سري منذ ١٩٧٦.",
     },
     subheadline: {
       en: "Serving Surrey families since 1976 with accredited K–12 Arabic, BC High School Credit, Quranic Studies, and our Adult Program.",
@@ -452,7 +452,7 @@ export const SEED_BOARD_MEETINGS: BoardMeeting[] = [
   {
     id: "bm-2026-12",
     academic_year: "2026–2027",
-    title: "Q2 Regular Board Meeting — 2027 Platform Launch & Ramadan Budget",
+    title: "Q2 Regular Board Meeting · 2027 Platform Launch & Ramadan Budget",
     meeting_date: "2026-12-13",
     meeting_time: "6:30 PM – 8:15 PM PST",
     location: "Invergarry Adult Education Centre · Room 104 & Zoom",
@@ -618,7 +618,7 @@ export const SEED_EVENT_PLANS: SchoolEventPlan[] = [
       { id: "vb-1", booth_number: "A-01", vendor_name: "Nile Calligraphy & Prints", category: "Art & Calligraphy", fee_cad: 35, paid: true },
       { id: "vb-2", booth_number: "A-02", vendor_name: "Surrey Sweet Dates & Baklava", category: "Halal Sweets", fee_cad: 35, paid: true },
       { id: "vb-3", booth_number: "B-01", vendor_name: "Little Crescent Arabic Books", category: "Children's Books", fee_cad: 25, paid: true },
-      { id: "vb-4", booth_number: "B-02", vendor_name: "Reserved — Pending Approval", category: "Family Crafts", fee_cad: 35, paid: false },
+      { id: "vb-4", booth_number: "B-02", vendor_name: "Reserved (Pending Approval)", category: "Family Crafts", fee_cad: 35, paid: false },
     ],
     volunteer_shifts: [
       { id: "vs-1", volunteer_name: "Senior Credit Students Team (4)", role: "Registration Desk", shift_time: "10:30 AM – 1:30 PM", confirmed: true },

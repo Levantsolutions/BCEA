@@ -303,8 +303,8 @@ function UnifiedLoginContent() {
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/15 px-3 py-1 text-[0.68rem] font-extrabold text-gold">
                   <AlertCircle aria-hidden className="size-3.5 shrink-0" />
                   {t(
-                    "Email Account Only — Separate from Portal Login",
-                    "حساب البريد فقط — منفصل عن دخول البوابة",
+                    "Email Account Only (Separate from Portal Login)",
+                    "حساب البريد فقط (منفصل عن دخول البوابة)",
                   )}
                 </span>
               </div>

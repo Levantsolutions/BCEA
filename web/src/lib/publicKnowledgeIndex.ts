@@ -51,7 +51,7 @@ export interface AssistantReply {
 /**
  * Hard Security Wall: detects requests attempting to probe internal/admin/private records.
  */
-function isInternalRestrictedQuery(q: string): boolean {
+export function isInternalRestrictedQuery(q: string): boolean {
   const blocked = [
     /\bboard\s+(minutes|meeting|mom|quorum|resolution|vote|portal)\b/i,
     /\b(admin|staff|super\s*admin)\s+(password|login|credential|user|rbac|account|email)\b/i,
@@ -101,12 +101,12 @@ export function answerPublicQuery(
   const hours = source.publicTokens.CLASS_SCHEDULE_HOURS || "Sundays, 11:00 am – 3:00 pm";
   const term = source.publicTokens.TERM_DATES || "2026–2027";
 
-  // 1. HARD SECURITY WALL — Internal / Backend / Private Data Refusal
+  // 1. HARD SECURITY WALL · Internal / Backend / Private Data Refusal
   if (isInternalRestrictedQuery(q)) {
     return {
       text: useAr
         ? "أعتذر، أنا مساعد عام مخصص للإجابة على الاستفسارات العامة حول برامج الأكاديمية المصرية، المنهج، ساعات الثانوية المعتمدة، التقويم الدراسي، والتسجيل فقط. لا أملك صلاحية الوصول إلى السجلات الإدارية الداخلية أو محاضر مجلس الإدارة أو بيانات الأسر الأخرى. إذا كان لديك استفسار رسمي للإدارة، يسعدني إنشاء تذكرة متابعة لفريق الأكاديمية."
-        : "I can only assist with publicly published BC Egyptian Academy information—such as our programs, grades, BC High School Credit, academic calendar, registration, and community partnerships. I do not have access to internal administration records, Board minutes, unpublished drafts, analytics, or other families' inquiries. If you need direct office assistance, I can help create a follow-up ticket for the BCEA team.",
+        : "I can only assist with publicly published BC Egyptian Academy information, such as our programs, grades, BC High School Credit, academic calendar, registration, and community partnerships. I do not have access to internal administration records, Board minutes, unpublished drafts, analytics, or other families' inquiries. If you need direct office assistance, I can help create a follow-up ticket for the BCEA team.",
       links: [{ label: useAr ? "تواصل مع الإدارة" : "Contact the Office", href: "/contact" }],
       suggestTicket: true,
       suggestedTopic: "General / Principal's Office",
@@ -255,7 +255,7 @@ export function answerPublicQuery(
     return {
       text: useAr
         ? `نقدم ${livePacks.length} حزم دراسة رقمية (أدلة الساعات المعتمدة والتجويد والأنشطة الأسرية) و${liveGames.length} أنشطة وألعاب تعليمية آمنة خالية من الإعلانات عبر CleanArcade.com. كلمة اليوم العربية هي «${todayWord.arabic_voweled}» (${todayWord.english_meaning}).`
-        : `We offer ${livePacks.length} teacher-authored Digital Study Packs (BC Credit prep, Tajweed visual guides & Arabic phrasebooks) plus ${liveGames.length} modest, ad-free educational games via CleanArcade.com. Today's Arabic Word is ${todayWord.arabic_voweled} (${todayWord.transliteration} — ${todayWord.english_meaning}).`,
+        : `We offer ${livePacks.length} teacher-authored Digital Study Packs (BC Credit prep, Tajweed visual guides & Arabic phrasebooks) plus ${liveGames.length} modest, ad-free educational games via CleanArcade.com. Today's Arabic Word is ${todayWord.arabic_voweled} (${todayWord.transliteration} · ${todayWord.english_meaning}).`,
       links: [
         { label: useAr ? "حزم الدراسة الرقمية" : "Digital Study Packs", href: "/resources" },
         { label: useAr ? "أنشطة وألعاب الطلاب" : "Student Learning Games", href: "/games" },
@@ -304,7 +304,7 @@ export function answerPublicQuery(
   return {
     text: useAr
       ? `شكراً لتواصلك مع الأكاديمية المصرية في كولومبيا البريطانية! للإجابة بدقة على استفسارك المحدد، أنصح بإنشاء تذكرة متابعة قصيرة هنا ليتواصل معك فريق إدارتنا في سري مباشرة مع إرفاق ملخص محادثتنا تلقائياً.`
-      : `Thank you for reaching out to BC Egyptian Academy! Because your question may need a tailored answer from our Surrey administration office, you can create a quick follow-up ticket right inside this chat—your question and conversation context will go straight to our team.`,
+      : `Thank you for reaching out to BC Egyptian Academy! Because your question may need a tailored answer from our Surrey administration office, you can create a quick follow-up ticket right inside this chat, and your question and conversation context will go straight to our team.`,
     links: [
       { label: useAr ? "استكشف البرامج" : "Explore Programs", href: "/programs" },
       { label: useAr ? "بوابة التسجيل" : "Open Registration", href: "/register" },

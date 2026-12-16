@@ -200,7 +200,7 @@ export function CampusCalendarStudio() {
           ar: "التقويم الأكاديمي المباشر وفعاليات مجتمع سري",
         }}
         lead={{
-          en: "Select any highlighted date on the monthly calendar to inspect details, RSVP, or export directly to your family calendar — synced live with our School Event Planner.",
+          en: "Select any highlighted date on the monthly calendar to inspect details, RSVP, or export directly to your family calendar, synced live with our School Event Planner.",
           ar: "انقر على أي تاريخ مميّز في التقويم الشهري لعرض التفاصيل وإضافتها إلى تقويمك الشخصي بضغطة زر.",
         }}
         action={

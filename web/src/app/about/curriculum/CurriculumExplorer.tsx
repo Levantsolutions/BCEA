@@ -111,7 +111,7 @@ export function CurriculumExplorer() {
           </p>
           {dlState === "done" ? (
             <p role="status" className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-emerald">
-              {t("Request received — thank you! We will email you the PDF.", "تم استلام طلبك — شكراً لك! سنرسل الملف لبريدك.")}
+              {t("Request received. Thank you! We will email you the PDF.", "تم استلام طلبك. شكراً لك! سنرسل الملف لبريدك.")}
             </p>
           ) : (
             <form onSubmit={requestSyllabus} className="mt-4 flex flex-col gap-2 sm:flex-row">

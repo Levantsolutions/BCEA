@@ -114,7 +114,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </div>
 
-      {/* SLIDE 1 — COVER */}
+      {/* SLIDE 1 · COVER */}
       <section
         className={`${slide === 1 ? "flex" : "hidden print:flex"} geo-pattern-dark min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-nile p-8 text-white shadow-xl md:p-12 print:break-after-page`}
       >
@@ -140,7 +140,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
             <h2 className="font-display text-4xl font-extrabold leading-[1.06] text-white md:text-5xl">
               Official Brand Identity
               <br />
-              &amp; Style Guide <span className="text-gold">— 2027</span>
+              &amp; Style Guide <span className="text-gold">· 2027</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
               Modern Alexandrian Heritage meets 2027 Canadian Academic Excellence. A unified bilingual identity system for Surrey families, BC Ministry accreditation, and Community Partners.
@@ -156,7 +156,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
               الأكاديمية المصرية في كولومبيا البريطانية للدراسات العربية والإسلامية
             </h3>
             <p lang="ar" dir="rtl" className="font-ar mt-2 text-sm text-white/80">
-              الدليل الرسمي للهوية البصرية ومعايير التصميم والخطوط المعتمدة — إصدار ٢٠٢٧
+              الدليل الرسمي للهوية البصرية ومعايير التصميم والخطوط المعتمدة · إصدار ٢٠٢٧
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[0.7rem] text-white/70">
               <span>K–12 Arabic · BC Credit · Quran · Adult Program</span>
@@ -177,7 +177,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </section>
 
-      {/* SLIDE 2 — BRAND ESSENCE & ETHICAL CHARTER */}
+      {/* SLIDE 2 · BRAND ESSENCE & ETHICAL CHARTER */}
       <section
         className={`${slide === 2 ? "flex" : "hidden print:flex"} geo-pattern-light min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-sand p-7 text-ink shadow-xl md:p-10 print:break-after-page`}
       >
@@ -275,7 +275,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </section>
 
-      {/* SLIDE 3 — OFFICIAL LOGO ARCHITECTURE & USAGE RULES */}
+      {/* SLIDE 3 · OFFICIAL LOGO ARCHITECTURE & USAGE RULES */}
       <section
         className={`${slide === 3 ? "flex" : "hidden print:flex"} geo-pattern-light min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-sand p-7 text-ink shadow-xl md:p-10 print:break-after-page`}
       >
@@ -337,7 +337,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={brand.logos.light} alt="Inverse Dark Surface BCEA Logo" className="h-11 w-auto object-contain" />
             </div>
-            <p className="mt-2.5 text-[0.7rem] text-ink-2">Use the official inverse lockup—or frame the untouched primary PNG inside a crisp Ivory pill.</p>
+            <p className="mt-2.5 text-[0.7rem] text-ink-2">Use the official inverse lockup, or frame the untouched primary PNG inside a crisp Ivory pill.</p>
           </div>
 
           <div className="card flex flex-col justify-between p-4 md:col-span-2">
@@ -411,7 +411,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </section>
 
-      {/* SLIDE 4 — OFFICIAL 9-COLOR SYSTEM & ACCESSIBILITY */}
+      {/* SLIDE 4 · OFFICIAL 9-COLOR SYSTEM & ACCESSIBILITY */}
       <section
         className={`${slide === 4 ? "flex" : "hidden print:flex"} geo-pattern-light min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-sand p-7 text-ink shadow-xl md:p-10 print:break-after-page`}
       >
@@ -514,7 +514,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </section>
 
-      {/* SLIDE 5 — BILINGUAL TYPOGRAPHY & VISUAL MOTIFS */}
+      {/* SLIDE 5 · BILINGUAL TYPOGRAPHY & VISUAL MOTIFS */}
       <section
         className={`${slide === 5 ? "flex" : "hidden print:flex"} geo-pattern-light min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-sand p-7 text-ink shadow-xl md:p-10 print:break-after-page`}
       >
@@ -610,14 +610,14 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
         </div>
       </section>
 
-      {/* SLIDE 6 — BRAND IN ACTION */}
+      {/* SLIDE 6 · BRAND IN ACTION */}
       <section
         className={`${slide === 6 ? "flex" : "hidden print:flex"} geo-pattern-dark min-h-[560px] flex-col justify-between overflow-hidden rounded-2xl border border-nile p-7 text-white shadow-xl md:p-10`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-3.5">
           <div>
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-gold">05 · Cohesive Touchpoints</p>
-            <h2 className="font-display text-2xl font-extrabold text-white">Brand In Action — Digital, Print &amp; Community</h2>
+            <h2 className="font-display text-2xl font-extrabold text-white">Brand In Action · Digital, Print &amp; Community</h2>
           </div>
           <p lang="ar" dir="rtl" className="font-ar text-lg font-bold text-white">تطبيقات الهوية البصرية</p>
         </div>

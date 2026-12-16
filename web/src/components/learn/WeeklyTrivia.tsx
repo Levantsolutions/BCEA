@@ -131,10 +131,10 @@ export function WeeklyTrivia() {
               </p>
               <p className="mt-1 text-sm font-medium text-emerald">
                 {score === WEEKLY_TRIVIA.length
-                  ? t("Perfect score — Mubarak!", "درجة كاملة — مبارك!")
+                  ? t("Perfect score, Mubarak!", "درجة كاملة، مبارك!")
                   : score >= 3
-                    ? t("Great work — keep going!", "أداء رائع — استمر!")
-                    : t("Warm start — try again anytime!", "بداية جميلة — جرّب مرة أخرى!")}
+                    ? t("Great work, keep going!", "أداء رائع، استمر!")
+                    : t("Warm start. Try again anytime!", "بداية جميلة، جرّب مرة أخرى!")}
               </p>
             </div>
             <div className="flex flex-col items-center justify-center rounded-2xl border border-gold/30 bg-gold-100/50 p-6 text-center">

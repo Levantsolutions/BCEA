@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import {
   ArrowRight,
-  BookOpen,
   ChevronDown,
   Globe,
   Handshake,
@@ -23,7 +22,6 @@ import { DEFAULT_ROUTE_FOR_ROLE, ROLE_LABELS, useAuth } from "@/context/AuthCont
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { BrandLogo } from "./BrandMark";
 import { HeaderAdhanPill } from "@/components/adhan/AdhanWidget";
-import { HeaderSearchButton } from "@/components/search/PublicSearchBar";
 
 export function Header() {
   const { locale, toggleLocale, t } = useLocale();
@@ -102,14 +100,14 @@ export function Header() {
     <>
       <header
         data-site-header
-        className="sticky top-0 z-40 w-full border-b border-sand/90 bg-surface/92 backdrop-blur-xl transition-colors"
+        className="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-sand/90 bg-surface/92 backdrop-blur-xl transition-colors"
       >
         {/* Top Authority Utility Strip */}
-        <div className="bg-nile text-white">
-          <div className="container-x flex flex-wrap items-center justify-between gap-2 py-1.5 text-xs">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="inline-flex min-w-0 items-center gap-1.5 text-white/85">
-                <MapPin aria-hidden className="size-3.5 shrink-0 text-gold" />
+        <div className="w-full max-w-full bg-nile text-white">
+          <div className="container-x flex flex-wrap items-center justify-between gap-x-2 gap-y-1 py-1.5 text-[0.7rem] sm:text-xs">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+              <span className="inline-flex min-w-0 items-center gap-1 text-white/85">
+                <MapPin aria-hidden className="size-3 shrink-0 text-gold sm:size-3.5" />
                 <span className="truncate">
                   {locale === "ar" ? hc.campusBadgeAr : hc.campusBadgeEn}
                 </span>
@@ -165,18 +163,18 @@ export function Header() {
         {/* Main Institutional Navigation Bar */}
         <div
           ref={navRef}
-          className="container-x relative flex h-18 items-center justify-between gap-2 lg:gap-4"
+          className="container-x relative flex h-16 items-center justify-between gap-1.5 sm:h-18 sm:gap-2 lg:gap-4"
         >
           <Link
             href="/"
             onClick={closeAll}
-            className="shrink-0 focus-visible:outline-offset-4"
+            className="min-w-0 shrink focus-visible:outline-offset-4"
             aria-label={t(siteConfig.name)}
           >
             <BrandLogo />
           </Link>
 
-          {/* Desktop nav — 6 authoritative institutional sections, zero clipping */}
+          {/* Desktop nav · 6 authoritative institutional sections, zero clipping */}
           <nav
             aria-label={t("Primary", "الرئيسية")}
             className="hidden items-center gap-0.5 lg:flex 2xl:gap-1"
@@ -278,16 +276,22 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Search + CTA + Mobile Trigger */}
-          <div className="flex shrink-0 items-center gap-2">
-            <HeaderSearchButton />
+          {/* Right Primary CTA + Search + Mobile Menu Trigger (Single Clean Row on Mobile & Desktop) */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href={hc.primaryCtaUrl || "/register"}
               onClick={closeAll}
-              className="hidden h-10 items-center gap-1.5 rounded-full bg-gold px-4 text-sm font-bold whitespace-nowrap text-nile shadow-[var(--shadow-gold)] transition hover:-translate-y-0.5 hover:bg-nile hover:text-white sm:inline-flex xl:px-5"
+              className="inline-flex h-8.5 items-center gap-1 rounded-full bg-gold px-2.5 text-[0.72rem] font-bold whitespace-nowrap text-nile shadow-[var(--shadow-gold)] transition hover:-translate-y-0.5 hover:bg-nile hover:text-white min-[375px]:px-3 sm:h-10 sm:gap-1.5 sm:px-4 sm:text-sm xl:px-5"
             >
-              {locale === "ar" ? hc.primaryCtaLabelAr : hc.primaryCtaLabelEn}
-              <ArrowRight aria-hidden className="rtl-flip size-4" />
+              {locale === "ar" ? (
+                <span>{hc.primaryCtaLabelAr || "سجّل الآن"}</span>
+              ) : (
+                <>
+                  <span className="min-[375px]:hidden">Apply</span>
+                  <span className="hidden min-[375px]:inline">{hc.primaryCtaLabelEn}</span>
+                </>
+              )}
+              <ArrowRight aria-hidden className="rtl-flip hidden size-3.5 sm:inline sm:size-4" />
             </Link>
 
             <button
@@ -296,9 +300,9 @@ export function Header() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? t("Close menu", "إغلاق القائمة") : t("Open menu", "فتح القائمة")}
-              className="inline-flex size-10 items-center justify-center rounded-full border border-sand bg-surface text-nile transition hover:border-gold lg:hidden"
+              className="inline-flex size-8.5 items-center justify-center rounded-full border border-sand bg-surface text-nile transition hover:border-gold sm:size-10 lg:hidden"
             >
-              {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {mobileOpen ? <X className="size-4 sm:size-5" /> : <Menu className="size-4 sm:size-5" />}
             </button>
           </div>
         </div>
@@ -426,29 +430,6 @@ export function Header() {
           </div>
         </div>
       )}
-
-      {/* Sticky Mobile CTA Bar */}
-      <div
-        data-mobile-cta
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-sand bg-surface/95 px-4 py-2.5 backdrop-blur-md md:hidden"
-      >
-        <div className="flex items-center gap-2.5">
-          <Link
-            href="/about/curriculum"
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full border border-sand bg-canvas px-4 text-sm font-semibold whitespace-nowrap text-nile"
-          >
-            <BookOpen aria-hidden className="size-4 text-teal" />
-            {t("Curriculum", "المنهج")}
-          </Link>
-          <Link
-            href={hc.primaryCtaUrl || "/register"}
-            className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-gold px-4 text-sm font-bold whitespace-nowrap text-nile shadow-[var(--shadow-gold)]"
-          >
-            {locale === "ar" ? hc.primaryCtaLabelAr : hc.primaryCtaLabelEn}
-            <ArrowRight aria-hidden className="rtl-flip size-4" />
-          </Link>
-        </div>
-      </div>
     </>
   );
 }

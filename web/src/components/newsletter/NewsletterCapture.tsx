@@ -71,7 +71,7 @@ export function NewsletterCapture({
       >
         <MailCheck aria-hidden className="size-6 shrink-0" />
         <p className="font-semibold">
-          {t("You\u2019re subscribed — welcome to the Academy family! Check your inbox to confirm.", "تم اشتراكك — أهلاً بك في عائلة الأكاديمية! تحقّق من بريدك للتأكيد.")}
+          {t("You\u2019re subscribed. Welcome to the Academy family! Check your inbox to confirm.", "تم اشتراكك. أهلاً بك في عائلة الأكاديمية! تحقّق من بريدك للتأكيد.")}
         </p>
       </div>
     );

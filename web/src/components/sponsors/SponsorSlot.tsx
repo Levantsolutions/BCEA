@@ -189,8 +189,8 @@ export function SponsorSlot({
           {sponsor
             ? t(sponsor.tagline)
             : t(
-                "Place your business beside the stories families read every week — tasteful, clearly labelled, and community-first.",
-                "ضع علامتك التجارية بجانب القصص التي تقرأها الأسر كل أسبوع — بأسلوب راقٍ وواضح ومجتمعي.",
+                "Place your business beside the stories families read every week: tasteful, clearly labelled, and community-first.",
+                "ضع علامتك التجارية بجانب القصص التي تقرأها الأسر كل أسبوع، بأسلوب راقٍ وواضح ومجتمعي.",
               )}
         </p>
         {link(

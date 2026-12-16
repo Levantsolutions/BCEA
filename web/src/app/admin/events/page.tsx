@@ -164,8 +164,8 @@ export default function EventPlannerPage() {
       requiredPermission="events:manage"
       title={{ en: "School Event Planner", ar: "مخطط فعاليات المدرسة" }}
       subtitle={{
-        en: "Plan Ramadan Iftar, Eid Bazaar, Graduation & Open House — tasks, budgets, vendor booths, volunteer shifts, and 1-click Public Calendar sync.",
-        ar: "تخطيط إفطار رمضان وبازار العيد وحفل التخرّج — المهام والميزانية والطاولات والمتطوعون والمزامنة الفورية مع التقويم.",
+        en: "Plan Ramadan Iftar, Eid Bazaar, Graduation & Open House: tasks, budgets, vendor booths, volunteer shifts, and 1-click Public Calendar sync.",
+        ar: "تخطيط إفطار رمضان وبازار العيد وحفل التخرّج: المهام والميزانية والطاولات والمتطوعون والمزامنة الفورية مع التقويم.",
       }}
     >
       {toast && (
@@ -362,7 +362,7 @@ export default function EventPlannerPage() {
                   <tbody className="divide-y divide-sand">
                     {active.budget_items.map((b) => (
                       <tr key={b.id}>
-                        <td className="py-2.5 font-semibold text-nile">{b.category} — {b.description}</td>
+                        <td className="py-2.5 font-semibold text-nile">{b.category} · {b.description}</td>
                         <td className="py-2.5">
                           <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${b.kind === "revenue" ? "bg-emerald-50 text-emerald" : "bg-sand-50 text-ink-2"}`}>
                             {b.kind}

@@ -27,7 +27,7 @@ This year, we replaced our old disconnected forms with a unified four-step onlin
 
 Not sure which Arabic stream fits best? Our new 60-Second Program Matcher in the Interactive Hub asks five quick questions and suggests either the Arabic-immersion First-Language stream (Program #1) or our bilingual Second-Language stream (Program #2).
 
-On orientation Sunday, teachers will warmly greet every student and confirm exact classroom placement so children feel confident from day one. Please bring a pencil case, notebook and water bottle — and join fellow parents for morning tea!`,
+On orientation Sunday, teachers will warmly greet every student and confirm exact classroom placement so children feel confident from day one. Please bring a pencil case, notebook, and water bottle, and join fellow parents for morning tea!`,
       ar: `استقبال عام دراسي جديد في مركز إنفرغاري لتعليم الكبار من أحب التقاليد إلى قلوبنا. سواء كان طفلك يدخل الروضة لأول مرة أو يستعد لاكتساب ساعات معتمدة للصف الحادي عشر، صُمّمت فصولنا الأسبوعية لتجمع بين الوضوح والدفء والتطور الملموس.
 
 هذا العام استبدلنا النماذج القديمة المنفصلة بتسجيل إلكتروني موحّد من أربع خطوات، مع حفظ تلقائي للبيانات وخيار تحديد الإخوة المسجلين واختيار موافقة التصوير بوضوح تام.
@@ -55,7 +55,7 @@ On orientation Sunday, teachers will warmly greet every student and confirm exac
     body_markdown: {
       en: `For high school families in Surrey, Delta, Langley and across Greater Vancouver, completing a second language at the Grade 11 level is a key milestone toward graduation flexibility and university admissions.
 
-BC Egyptian Academy is proud to be approved by the BC Ministry of Education to offer Arabic as a second language for high school credit. Students strengthen all four skills — listening, speaking, reading and writing — using authentic texts and real-world themes.
+BC Egyptian Academy is proud to be approved by the BC Ministry of Education to offer Arabic as a second language for high school credit. Students strengthen all four skills (listening, speaking, reading, and writing) using authentic texts and real-world themes.
 
 Throughout the year, our credit specialists run diagnostic mock assessments so teens understand exact grading rubrics well before the final exam. Written feedback gives both students and parents clear next steps.
 
@@ -89,7 +89,7 @@ Students who pass the final examination receive an approved certificate equivale
 
 Rather than pitting students against unrealistic expectations, every age group from KG through Grade 12 participates at its own level. Judges look for clarity, Tajweed accuracy, confidence and heartfelt delivery.
 
-Alongside recitation, older students present Islamic Character projects and short team videos, practicing research, public speaking and slide design — lifelong skills that serve them in Canadian high schools and beyond.
+Alongside recitation, older students present Islamic Character projects and short team videos, practicing research, public speaking, and slide design, lifelong skills that serve them in Canadian high schools and beyond.
 
 Families, grandparents and local community partners gather to cheer on first-, second- and third-place winners and celebrate the courage of every single participant.`,
       ar: `في كل شتاء تمتلئ فصولنا بروح الاستعداد الهادئ لإحدى أبرز فعاليات الأكاديمية: مسابقة القرآن الكريم والشخصية الإسلامية السنوية.
@@ -119,7 +119,7 @@ Families, grandparents and local community partners gather to cheer on first-, s
     body_markdown: {
       en: `Language comes alive when children touch, plant and describe the world around them. On a bright Sunday morning at Invergarry Adult Education Centre, elementary classes stepped outside for a hands-on gardening lesson.
 
-Students learned Arabic words for soil, seed, sunlight and growth while potting seedlings to carry home to their families — linking classroom phonics directly to everyday joy.
+Students learned Arabic words for soil, seed, sunlight and growth while potting seedlings to carry home to their families, linking classroom phonics directly to everyday joy.
 
 In Islamic tradition, planting a tree or caring for the earth is an act of lasting charity and gratitude. Teachers wove short reflections on stewardship into the morning activity.
 
@@ -155,7 +155,7 @@ Every morning, families can explore a voweled Arabic word with transliteration, 
 
 On Fridays, gather the family for our 5-question Arabic & Cultural Trivia Challenge. Instant feedback, streak badges and one-click sharing make practice light-hearted and memorable.
 
-Local Surrey businesses can also sponsor these high-attention moments through our transparent Community Partner tiers — helping fund academy programs while reaching local families respectfully.`,
+Local Surrey businesses can also sponsor these high-attention moments through our transparent Community Partner tiers, helping fund academy programs while reaching local families respectfully.`,
       ar: `ينمو تعلّم اللغة الأم باللحظات الصغيرة المستمرة بين أيام الأحد؛ ولهذا أضفنا المركز التفاعلي في قلب منصتنا الجديدة.
 
 يمكن للأسر يومياً اكتشاف كلمة عربية مشكولة مع نطقها الصوتي ومعناها وملاحظة ثقافية قصيرة وبطاقة سهلة المشاركة عبر واتساب.
@@ -177,13 +177,13 @@ Local Surrey businesses can also sponsor these high-attention moments through ou
       ar: "شراكة هادفة: فتح باقات الرعاية المجتمعية لعام ٢٠٢٦–٢٠٢٧",
     },
     excerpt: {
-      en: "Our transparent Bronze, Silver and Gold tiers connect ethical local businesses with Surrey families — zero intrusive ads, cookie-free reporting.",
+      en: "Our transparent Bronze, Silver and Gold tiers connect ethical local businesses with Surrey families, with zero intrusive ads, cookie-free reporting.",
       ar: "تربط باقاتنا الشفافة البرونزية والفضية والذهبية الأعمال المحلية بأسر سري بأسلوب راقٍ وتقارير خالية من التتبع.",
     },
     body_markdown: {
       en: `For half a century, community generosity has kept BC Egyptian Academy accessible and vibrant. Our new Community Partner program replaces ad-network clutter with dignified, clearly labelled placements designed specifically for Surrey businesses.
 
-Partners choose from three transparent monthly tiers — Bronze ($75 CAD/mo), Silver ($150 CAD/mo) and Gold ($300 CAD/mo) — spanning our business directory, newsroom native cards, quiz result spotlights and weekly newsletter.
+Partners choose from three transparent monthly tiers: Bronze ($75 CAD/mo), Silver ($150 CAD/mo), and Gold ($300 CAD/mo), spanning our business directory, newsroom native cards, quiz result spotlights and weekly newsletter.
 
 Every campaign uses cookie-free aggregate counting so partners receive an honest monthly ROI summary showing impressions, clicks and CTR% without ever tracking individual parents or children.
 

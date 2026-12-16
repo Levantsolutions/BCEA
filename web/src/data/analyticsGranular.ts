@@ -176,7 +176,7 @@ const PAGE_WEIGHTS: Array<{ path: string; title: string; locale: "EN" | "AR"; we
   { path: "/news", title: "Academy News & Announcements", locale: "EN", weight: 0.056 },
   { path: "/ar/register", title: "التسجيل الإلكتروني (Arabic Registration)", locale: "AR", weight: 0.052 },
   { path: "/sponsors", title: "Ethical Partners & Sponsors", locale: "EN", weight: 0.046 },
-  { path: "/support", title: "Sadaqah Jariyah — Sponsor a Student", locale: "EN", weight: 0.041 },
+  { path: "/support", title: "Sadaqah Jariyah · Sponsor a Student", locale: "EN", weight: 0.041 },
   { path: "/community", title: "Community Hub & Study Packs", locale: "EN", weight: 0.035 },
 ];
 
@@ -221,7 +221,7 @@ export function formatMinutes(totalMinutes: number): string {
 
 export const FILTER_PAGE_OPTIONS = [
   { value: "ALL", label: "All pages and games" },
-  ...PAGE_WEIGHTS.map((p) => ({ value: p.path, label: `${p.path} — ${p.title}` })),
+  ...PAGE_WEIGHTS.map((p) => ({ value: p.path, label: `${p.path} · ${p.title}` })),
 ];
 
 export const FILTER_REFERRAL_OPTIONS = [

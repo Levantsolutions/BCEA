@@ -9,7 +9,7 @@ import type { BrandLibraryConfig } from "@/types/bcea";
 /**
  * Renders a configurable academy token.
  * Reads live edits from BrandLibraryContext first (editable in `/admin/brand-library`),
- * falling back to `siteConfig.tokens` — never fabricates unconfirmed institutional facts.
+ * falling back to `siteConfig.tokens` · never fabricates unconfirmed institutional facts.
  */
 export function TokenText({
   k,

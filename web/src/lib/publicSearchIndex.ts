@@ -76,7 +76,7 @@ const STATIC_PUBLIC_FAQS_AND_POLICIES: PublicSearchItem[] = [
   {
     id: "pub-faq-register",
     category: "FAQ",
-    titleEn: "Online Student Registration — 2026–2027 Academic Year",
+    titleEn: "Online Student Registration · 2026–2027 Academic Year",
     titleAr: "التسجيل الإلكتروني للطلاب للعام الدراسي ٢٠٢٦–٢٠٢٧",
     snippetEn: "Enroll K–12 students, BC High School Credit learners, Quran students, or Adult Arabic learners in 4 guided steps.",
     snippetAr: "سجّل أبناءك في برامج الروضة–١٢ أو ساعات الثانوية المعتمدة أو القرآن أو برنامج الكبار في ٤ خطوات.",
@@ -106,8 +106,8 @@ const STATIC_PUBLIC_FAQS_AND_POLICIES: PublicSearchItem[] = [
   {
     id: "pub-sadaqah",
     category: "Partner",
-    titleEn: "Sadaqah Jariyah — Sponsor a Student & Classroom Library",
-    titleAr: "صندوق الصدقة الجارية — اكفل طالباً وادعم مكتبة الفصل",
+    titleEn: "Sadaqah Jariyah · Sponsor a Student & Classroom Library",
+    titleAr: "صندوق الصدقة الجارية · اكفل طالباً وادعم مكتبة الفصل",
     snippetEn: "Contribute toward confidential tuition bursaries, Annual Quran Competition awards, and Arabic classroom libraries.",
     snippetAr: "ساهم في المنح الدراسية السرية وجوائز مسابقة القرآن ومكتبات الفصول العربية.",
     href: "/support",
@@ -183,8 +183,8 @@ export function buildPublicSearchIndex(sources: PublicSearchSources): PublicSear
       category: "Curriculum",
       titleEn: m.title.en,
       titleAr: m.title.ar,
-      snippetEn: `${trackLabel.en} · ${m.recommended_age_or_grade} — ${m.summary.en}`,
-      snippetAr: `${trackLabel.ar} · ${m.recommended_age_or_grade} — ${m.summary.ar}`,
+      snippetEn: `${trackLabel.en} · ${m.recommended_age_or_grade} · ${m.summary.en}`,
+      snippetAr: `${trackLabel.ar} · ${m.recommended_age_or_grade} · ${m.summary.ar}`,
       href: "/about/curriculum",
       keywords: `${m.title.en} ${m.title.ar} ${trackLabel.en} ${trackLabel.ar} ${m.recommended_age_or_grade} ${m.summary.en}`,
     });
@@ -289,8 +289,8 @@ export function buildPublicSearchIndex(sources: PublicSearchSources): PublicSear
     index.push({
       id: `team-${f.member_id}`,
       category: "FAQ",
-      titleEn: `${f.full_name} — ${f.role_title.en}`,
-      titleAr: `${f.full_name} — ${f.role_title.ar}`,
+      titleEn: `${f.full_name} · ${f.role_title.en}`,
+      titleAr: `${f.full_name} · ${f.role_title.ar}`,
       snippetEn: f.bio.en,
       snippetAr: f.bio.ar,
       href: "/about/team",

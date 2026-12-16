@@ -40,8 +40,8 @@ export const DAILY_WORDS: DailyArabicWord[] = [
       ar: "نُشَجِّعُ كُلَّ طَالِبٍ عَلَى القِرَاءَةِ وَالعَمَلِ بِإِتْقَانٍ.",
     },
     cultural_note: {
-      en: "Itqān describes doing work with care, beauty and precision — the foundation of traditional calligraphy and academic excellence alike.",
-      ar: "يعبّر الإتقان عن إنجاز العمل بدقة وجمال — أساس الخط العربي والتفوق الأكاديمي.",
+      en: "Itqān describes doing work with care, beauty, and precision, the foundation of traditional calligraphy and academic excellence alike.",
+      ar: "يعبّر الإتقان عن إنجاز العمل بدقة وجمال، وهو أساس الخط العربي والتفوق الأكاديمي.",
     },
   },
   {
@@ -202,8 +202,8 @@ export function matchProgram(answers: Record<string, string>): MatcherResult {
       track: "islamic_studies",
       trackLabel: { en: "Quranic & Islamic Studies", ar: "القرآن الكريم والدراسات الإسلامية" },
       streamNote: {
-        en: "Combines Quran reading, Tajweed rules, Seerah and character building — taught in Arabic or English.",
-        ar: "يجمع بين قراءة القرآن والتجويد والسيرة وبناء الشخصية — بالعربية أو الإنجليزية.",
+        en: "Combines Quran reading, Tajweed rules, Seerah, and character building, taught in Arabic or English.",
+        ar: "يجمع بين قراءة القرآن والتجويد والسيرة وبناء الشخصية، بالعربية أو الإنجليزية.",
       },
       nextStep: {
         en: "Choose your preferred instruction language on the registration form.",
@@ -217,12 +217,12 @@ export function matchProgram(answers: Record<string, string>): MatcherResult {
     trackLabel: { en: "Multi-Level K–12 Arabic Program", ar: "برنامج اللغة العربية (روضة – ١٢)" },
     streamNote: immersion
       ? {
-          en: "Recommended stream: Program #1 — First-Language Arabic immersion (KG1–Level 11).",
-          ar: "المسار المقترح: البرنامج ١ — العربية كلغة أولى (KG1 – المستوى ١١).",
+          en: "Recommended stream: Program #1: First-Language Arabic immersion (KG1–Level 11).",
+          ar: "المسار المقترح: البرنامج ١: العربية كلغة أولى (KG1 – المستوى ١١).",
         }
       : {
-          en: "Recommended stream: Program #2 — Second-Language bilingual Arabic/English (Levels 1–12).",
-          ar: "المسار المقترح: البرنامج ٢ — العربية كلغة ثانية بشرح ثنائي اللغة (المستويات ١–١٢).",
+          en: "Recommended stream: Program #2: Second-Language bilingual Arabic/English (Levels 1–12).",
+          ar: "المسار المقترح: البرنامج ٢: العربية كلغة ثانية بشرح ثنائي اللغة (المستويات ١–١٢).",
         },
     nextStep: {
       en: "Complete the 4-step form and our team will finalize exact level placement on orientation Sunday.",

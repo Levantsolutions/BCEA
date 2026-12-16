@@ -19,8 +19,8 @@ export default function SponsorsPage() {
         eyebrow={{ en: "Self-Serve Media Kit", ar: "الملف الإعلامي والرعاية" }}
         title={{ en: "Reach Surrey Families With Integrity", ar: "تواصل مع أسر سري بثقة ووضوح" }}
         lead={{
-          en: "Support Arabic & Islamic education while placing your business inside trusted editorial spaces — zero spam, zero third-party cookies.",
-          ar: "ادعم التعليم العربي والإسلامي واعرض نشاطك في مساحات تحريرية راقية — بلا إزعاج وبلا تتبع.",
+          en: "Support Arabic & Islamic education while placing your business inside trusted editorial spaces, with zero spam and zero third-party cookies.",
+          ar: "ادعم التعليم العربي والإسلامي واعرض نشاطك في مساحات تحريرية راقية، بلا إزعاج وبلا تتبع.",
         }}
         crumbs={[{ label: { en: "Sponsors & Media Kit", ar: "الرعاة والملف الإعلامي" } }]}
       />

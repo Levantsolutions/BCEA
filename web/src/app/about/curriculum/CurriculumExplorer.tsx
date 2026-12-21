@@ -149,24 +149,32 @@ export function CurriculumExplorer() {
 
         <div className="card flex flex-col justify-between border-gold/30 bg-gold-100/40 p-6 md:p-7">
           <div>
-            <p className="eyebrow">{t("Study Support", "دعم الدراسة")}</p>
+            <p className="eyebrow">{t("First-Day Placement", "تحديد المستوى في اليوم الأول")}</p>
             <h3 className="mt-2 font-display text-xl font-bold text-nile">
-              {t("Digital Study Packs & Printables", "حزم الدراسة الرقمية والمطبوعات")}
+              {t("Teacher Assessment & Enrollment", "تقييم المعلمين والتسجيل")}
             </h3>
             <p className="mt-2 text-sm text-ink-2">
               {t(
-                "Reinforce classroom learning at home with free alphabet packs, flashcards and BC Credit exam prep guides.",
-                "عزّز التعلّم الصفي في المنزل ببطاقات الحروف المجانية ومراجعات امتحان الساعات المعتمدة.",
+                "Not sure which level? Our teachers assess new students on the first day and place them in the right class.",
+                "هل أنت غير متأكد من المستوى المناسب؟ يقيّم معلمونا الطلاب الجدد في اليوم الأول ويضعونهم في الفصل المناسب.",
               )}
             </p>
           </div>
-          <Link
-            href="/resources"
-            className="mt-5 inline-flex h-11 w-fit items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-nile transition hover:bg-nile hover:text-white"
-          >
-            {t("Browse Study Packs", "تصفّح حزم الدراسة")}
-            <ArrowRight aria-hidden className="rtl-flip size-4" />
-          </Link>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/register"
+              className="inline-flex h-11 w-fit items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-nile transition hover:bg-nile hover:text-white"
+            >
+              {t("Start Registration", "ابدأ التسجيل")}
+              <ArrowRight aria-hidden className="rtl-flip size-4" />
+            </Link>
+            <Link
+              href="/programs"
+              className="inline-flex h-11 w-fit items-center gap-2 rounded-full border border-sand bg-surface px-5 text-sm font-semibold text-nile transition hover:border-gold"
+            >
+              {t("Compare Programs", "مقارنة البرامج")}
+            </Link>
+          </div>
         </div>
       </div>
 

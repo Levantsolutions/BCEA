@@ -19,6 +19,7 @@ import {
   Users,
 } from "lucide-react";
 import type { AdminPermission } from "@/types/bcea";
+import { LAUNCH_FLAGS } from "@/config/siteConfig";
 import { ROLE_LABELS, useAuth } from "@/context/AuthContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -31,6 +32,7 @@ type NavItem = {
   sub: { en: string; ar: string };
   perm: AdminPermission;
   icon: ReactNode;
+  parked?: boolean;
 };
 
 const SIDEBAR_ITEMS: NavItem[] = [
@@ -68,6 +70,7 @@ const SIDEBAR_ITEMS: NavItem[] = [
     sub: { en: "Meetings, Quorum & Minutes (MoM)", ar: "الاجتماعات والمحاضر الرسمية" },
     perm: "board:read",
     icon: <Landmark className="size-4" />,
+    parked: !LAUNCH_FLAGS.boardPortalEnabled,
   },
   {
     href: "/admin/brand-library",
@@ -79,7 +82,7 @@ const SIDEBAR_ITEMS: NavItem[] = [
   {
     href: "/admin/integrations",
     label: { en: "Integration & Workflows", ar: "التكاملات وسير العمل" },
-    sub: { en: "AI, Resend, EmailJS, Adhan & APIs", ar: "الذكاء الاصطناعي والبريد والربط" },
+    sub: { en: "AI, MailerLite, Sheets & Resend", ar: "الذكاء الاصطناعي والبريد والربط" },
     perm: "integrations:manage",
     icon: <Plug className="size-4" />,
   },
@@ -152,7 +155,7 @@ export function AdminShell({
   }
 
   const allowed = can(requiredPermission);
-  const visibleLinks = SIDEBAR_ITEMS.filter((item) => can(item.perm));
+  const visibleLinks = SIDEBAR_ITEMS.filter((item) => !item.parked && can(item.perm));
 
   return (
     <div className="flex min-h-screen flex-col bg-canvas">

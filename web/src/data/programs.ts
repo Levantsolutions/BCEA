@@ -45,17 +45,17 @@ export const PROGRAMS: ProgramInfo[] = [
   },
   {
     id: "bc_high_school_credit",
-    badge: { en: "Track 02 · BC Accredited", ar: "المسار ٢ · معتمد في BC" },
+    badge: { en: "Track 02 · Grade 11 BC Credit", ar: "المسار ٢ · معادلة الصف ١١ في BC" },
     title: {
-      en: "Accredited Arabic-as-a-Second-Language (BC High School Credit)",
-      ar: "العربية كلغة ثانية معتمدة لساعات الثانوية في كولومبيا البريطانية",
+      en: "Accredited Arabic-as-a-Second-Language (Grade 11 BC Ministry Credit)",
+      ar: "العربية كلغة ثانية معتمدة (معادلة الصف الحادي عشر في BC)",
     },
-    shortTitle: { en: "BC High School Credit", ar: "ساعات الثانوية المعتمدة" },
+    shortTitle: { en: "Grade 11 BC Arabic Credit", ar: "معادلة الصف ١١ في BC" },
     summary: {
-      en: "Approved by the BC Ministry of Education, our credit course satisfies the Grade 11 second-language requirement accepted by British Columbia school boards and post-secondary institutions.",
-      ar: "دورة معتمدة من وزارة التعليم في كولومبيا البريطانية؛ تمنح شهادة معادلة للصف الحادي عشر للغة الثانية المقبولة لدى المدارس والجامعات.",
+      en: "Approved by the BC Ministry of Education, our credit course prepares Grades 9–12 students for Grade 11 Arabic second-language equivalency accepted by British Columbia school boards and post-secondary institutions.",
+      ar: "دورة معتمدة من وزارة التعليم في كولومبيا البريطانية تؤهل طلاب الصفوف ٩–١٢ للحصول على معادلة اللغة الثانية للصف الحادي عشر المقبولة لدى المدارس والجامعات.",
     },
-    ageOrGrade: { en: "Grades 9 – 12", ar: "الصفوف ٩ – ١٢" },
+    ageOrGrade: { en: "Grades 9 – 12 (Grade 11 Credit)", ar: "الصفوف ٩ – ١٢ (معادلة الصف ١١)" },
     focusAreas: [
       { en: "Ministry-aligned proficiency milestones", ar: "مؤشرات كفاءة متوافقة مع الوزارة" },
       { en: "Exam readiness & oral assessments", ar: "الاستعداد للامتحان والتقييم الشفهي" },
@@ -153,10 +153,10 @@ export const STUDENT_LIFE_ITEMS: { title: BilingualText; description: BilingualT
     },
   },
   {
-    title: { en: "Weekly Hot Lunch & Bake Sales", ar: "الغداء الساخن ومبيعات المخبوزات" },
+    title: { en: "Hot Lunch & Bake Sales", ar: "الغداء الساخن ومبيعات المخبوزات" },
     description: {
       en: "Community-run lunches and seasonal bake sales fund student competitions, awards and special school events throughout the year.",
-      ar: "فعاليات مجتمعية أسبوعية وموسمية يدعم ريعها المسابقات الطلابية والجوائز والأنشطة المدرسية.",
+      ar: "فعاليات مجتمعية وموسمية يدعم ريعها المسابقات الطلابية والجوائز والأنشطة المدرسية.",
     },
   },
   {

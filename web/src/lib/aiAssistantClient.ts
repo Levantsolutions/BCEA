@@ -119,27 +119,21 @@ export function serializePublicContextForLlm(
     .map((s) => `- ${s.title_en}: $${s.suggested_cad} CAD (${s.frequency}) · ${s.description_en}`)
     .join("\n");
 
-  const packs = source.studyPacks
-    .filter((p) => p.status === "published")
-    .map((p) => `- ${p.title.en} (${p.price_cad > 0 ? `$${p.price_cad} CAD` : "Free"}): ${p.description.en}`)
-    .join("\n");
-
   return [
     `PUBLIC BCEA KNOWLEDGE CONTEXT (Preferred UI Language: ${locale === "ar" ? "Arabic" : "English"})`,
     `Academy: BC Egyptian Academy for Arabic and Islamic Studies (Surrey, BC · Est. 1976)`,
     `Campus: ${siteConfig.campus.full}`,
     `Class Schedule: ${source.publicTokens.CLASS_SCHEDULE_HOURS || "Sundays, 11:00 am – 3:00 pm"}`,
     `Term Dates: ${source.publicTokens.TERM_DATES || "Sept 2026 – May 2027"} (${source.publicTokens.NEXT_TERM_STATUS || "Registration open · 2026–27"})`,
+    `BC Credit Scope: Grade 11 Arabic second-language equivalency only (Grades 9–12 students prepare for the Grade 11 Arabic equivalency exam).`,
     `Office Contact: ${source.publicTokens.CONTACT_EMAIL || "administration@bcegyptianacademy.org"} | ${source.publicTokens.ACADEMY_PHONE || "+1 778-879-4362"}`,
-    `Privacy Policy: BC PIPA compliant, zero behavioral ad tracking cookies, photo consent verified.`,
-    `Surrey Prayer Times: Live ISNA (Method 2) Surrey, BC timings available on the homepage Daily Family Companion.`,
+    `Privacy Policy: BC PIPA aligned, cookie-free aggregate analytics, explicit Yes/No photo consent per child.`,
     `\nPUBLISHED GRADES & LEVELS:\n${grades}`,
     `\nPUBLISHED PROGRAMS:\n${programs}`,
     `\nPUBLISHED CALENDAR EVENTS:\n${events}`,
-    `\nPUBLISHED NEWSROOM HIGHLIGHTS:\n${news}`,
-    `\nETHICAL PATRONAGE TIERS:\n${plans}`,
-    `\nSADAQAH JARIYAH ENDOWMENT:\n${sadaqah}`,
-    `\nDIGITAL STUDY PACKS:\n${packs}`,
+    `\nPUBLISHED SCHOOL STORIES:\n${news}`,
+    `\nCOMMUNITY SPONSORSHIP PACKAGES:\n${plans}`,
+    `\nSUPPORT OUR SCHOOL (PAYMENT RECEIPTS ONLY, NO CHARITABLE TAX RECEIPTS):\n${sadaqah}`,
   ].join("\n");
 }
 

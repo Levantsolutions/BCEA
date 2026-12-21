@@ -8,6 +8,7 @@ import type {
   SiteHeaderConfig,
 } from "@/types/bcea";
 import { DEFAULT_VISUAL_WORKFLOWS } from "./visualWorkflowCatalog";
+import { OPEN_POSITIONS } from "./careers";
 
 export const ALL_GRANULAR_PERMISSIONS: Array<{
   key: GranularPermissionKey;
@@ -93,9 +94,9 @@ export const DEFAULT_HEADER_CONFIG: SiteHeaderConfig = {
 
 export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
   missionEn:
-    "A multicultural weekend academy in Surrey, BC dedicated to Arabic language, Quranic & Islamic studies, and accredited BC High School Credit, serving families since 1976.",
+    "A multicultural weekend academy in Surrey, BC dedicated to Arabic language, Quranic & Islamic studies, and Grade 11 BC Ministry Credit Arabic, serving families since 1976.",
   missionAr:
-    "أكاديمية أسبوعية متعددة الثقافات في سري، كولومبيا البريطانية، متخصصة في اللغة العربية والقرآن والدراسات الإسلامية وساعات الثانوية المعتمدة، نخدم الأسر منذ ١٩٧٦.",
+    "أكاديمية أسبوعية متعددة الثقافات في سري، كولومبيا البريطانية، متخصصة في اللغة العربية والقرآن والدراسات الإسلامية ومعادلة الصف الحادي عشر المعتمدة في العربية، نخدم الأسر منذ ١٩٧٦.",
   addressEn: "Invergarry Adult Education Centre, 12772 88 Ave, Surrey, BC V3W 3J9, Canada",
   addressAr: "مركز إنفرغاري لتعليم الكبار، ١٢٧٧٢ شارع ٨٨، سري، كولومبيا البريطانية V3W 3J9، كندا",
   contactEmail: "administration@bcegyptianacademy.org",
@@ -124,12 +125,9 @@ export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
       links: [
         { id: "f-prog", href: "/programs", labelEn: "Programs", labelAr: "البرامج" },
         { id: "f-games", href: "/games", labelEn: "Games", labelAr: "الألعاب" },
-        { id: "f-learn", href: "/learn", labelEn: "Interactive Learning Hub", labelAr: "المركز التفاعلي" },
         { id: "f-news", href: "/news", labelEn: "News & Newsletter", labelAr: "الأخبار والنشرة" },
-        { id: "f-res", href: "/resources", labelEn: "Digital Study Packs", labelAr: "حزم الدراسة الرقمية" },
-        { id: "f-comm", href: "/community", labelEn: "Surrey Family Bulletin", labelAr: "لوحة الأسر وورش العمل" },
-        { id: "f-spon", href: "/sponsors", labelEn: "Become a Sponsor", labelAr: "كن راعياً" },
-        { id: "f-supp", href: "/support", labelEn: "Sadaqah Jariyah Fund", labelAr: "صندوق الصدقة الجارية" },
+        { id: "f-spon", href: "/sponsors", labelEn: "Community Sponsors", labelAr: "رعاة المجتمع" },
+        { id: "f-supp", href: "/support", labelEn: "Support Our School", labelAr: "دعم الأكاديمية" },
       ],
     },
     {
@@ -137,7 +135,9 @@ export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
       titleEn: "Actions & Portals",
       titleAr: "الإجراءات والبوابات",
       links: [
-        { id: "f-car", href: "/careers", labelEn: "Careers & Teaching", labelAr: "الوظائف والتدريس" },
+        ...(OPEN_POSITIONS.length > 0
+          ? [{ id: "f-car", href: "/careers", labelEn: "Careers & Teaching", labelAr: "الوظائف والتدريس" }]
+          : []),
         { id: "f-con", href: "/contact", labelEn: "Contact Us", labelAr: "اتصل بنا" },
         {
           id: "f-login",
@@ -154,17 +154,17 @@ export const DEFAULT_FOOTER_CONFIG: SiteFooterConfig = {
   confidentialityLabelEn: "Confidentiality Policy",
   confidentialityLabelAr: "سياسة السرية",
   confidentialityUrl: "/about/confidentiality",
-  privacyNoticeEn: "Privacy-first, cookie-free analytics · No behavioral tracking",
-  privacyNoticeAr: "تحليلات بلا ملفات تعريف ارتباط · بلا تتبع سلوكي",
+  privacyNoticeEn: "Privacy-first, cookie-free analytics",
+  privacyNoticeAr: "تحليلات بلا ملفات تعريف ارتباط",
 };
 
 export const DEFAULT_SEO_META: SeoMetaConfig = {
   titleTemplateEn: "%s | BC Egyptian Academy · Surrey, BC",
   titleTemplateAr: "%s | الأكاديمية المصرية في كولومبيا البريطانية",
   defaultDescriptionEn:
-    "BC Egyptian Academy in Surrey, BC (Est. 1976): Accredited K–12 Arabic, BC High School Credit Arabic, Quran & Islamic Studies, and Adult Program.",
+    "BC Egyptian Academy in Surrey, BC (Est. 1976): Structured K–12 Arabic, Grade 11 BC Ministry Credit Arabic, Quran & Islamic Studies, and Adult Program.",
   defaultDescriptionAr:
-    "الأكاديمية المصرية في سري (منذ ١٩٧٦): برامج معتمدة للغة العربية وساعات الثانوية المعتمدة والقرآن الكريم والدراسات الإسلامية وبرنامج الكبار.",
+    "الأكاديمية المصرية في سري (منذ ١٩٧٦): برامج منظمة للغة العربية (روضة–١٢) ومعادلة الصف الحادي عشر المعتمدة والقرآن الكريم والدراسات الإسلامية وبرنامج الكبار.",
   focusKeywords: [
     "Arabic classes Surrey BC",
     "BC high school credit Arabic",
@@ -177,12 +177,12 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
   ogImageUrl: "/assets/bcea/events/community-food-drive.jpg",
   pageOverrides: {
     "/": {
-      titleEn: "BC Egyptian Academy | Arabic, Islamic Studies & BC High School Credit in Surrey",
-      titleAr: "الأكاديمية المصرية في كولومبيا البريطانية | العربية وساعات الثانوية المعتمدة",
+      titleEn: "BC Egyptian Academy | Arabic, Islamic Studies & Grade 11 BC Credit in Surrey",
+      titleAr: "الأكاديمية المصرية في كولومبيا البريطانية | العربية ومعادلة الصف الحادي عشر المعتمدة",
       descriptionEn:
-        "Serving Surrey families since 1976 with structured K–12 Arabic, accredited BC High School Credit, Quranic Studies, and our Adult Program.",
+        "Serving Surrey families since 1976 with structured K–12 Arabic, Grade 11 BC Ministry Credit Arabic, Quranic Studies, and our Adult Program.",
       descriptionAr:
-        "نخدم أسر سري منذ ١٩٧٦ ببرامج معتمدة في اللغة العربية وساعات الثانوية والقرآن الكريم وبرنامج الكبار.",
+        "نخدم أسر سري منذ ١٩٧٦ ببرامج اللغة العربية (روضة–١٢) ومعادلة الصف الحادي عشر المعتمدة والقرآن الكريم وبرنامج الكبار.",
       noindex: false,
     },
     "/about": {
@@ -200,10 +200,10 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
       noindex: false,
     },
     "/about/curriculum": {
-      titleEn: "Curriculum & BC Ministry High School Credit Equivalency",
-      titleAr: "الإطار المنهجي ومعادلة ساعات الثانوية المعتمدة",
-      descriptionEn: "Grade-by-grade learning milestones from Pre-K through Grade 12 BC Credit and Adult Arabic.",
-      descriptionAr: "معايير التعلّم المتدرجة من الروضة حتى الصف الثاني عشر وبرنامج الكبار.",
+      titleEn: "Curriculum & Grade 11 BC Ministry Arabic Credit",
+      titleAr: "الإطار المنهجي ومعادلة الصف الحادي عشر المعتمدة",
+      descriptionEn: "Grade-by-grade learning milestones from Pre-K through Grade 12, Grade 11 BC Credit preparation, and Adult Arabic.",
+      descriptionAr: "معايير التعلّم المتدرجة من الروضة حتى الصف الثاني عشر والإعداد لمعادلة الصف الحادي عشر وبرنامج الكبار.",
       noindex: false,
     },
     "/about/calendar": {
@@ -214,24 +214,24 @@ export const DEFAULT_SEO_META: SeoMetaConfig = {
       noindex: false,
     },
     "/news": {
-      titleEn: "Academy Newsroom & Weekly Surrey Family Bulletin",
-      titleAr: "غرفة الأخبار والنشرة الأسبوعية للأكاديمية",
-      descriptionEn: "Student milestones, Quran competition stories, and BC High School Credit updates.",
-      descriptionAr: "قصص الطلاب ومسابقات القرآن وتحديثات ساعات الثانوية المعتمدة.",
+      titleEn: "News & Newsletter",
+      titleAr: "الأخبار والنشرة",
+      descriptionEn: "Latest School Newsletter issues, archive, and school stories from BC Egyptian Academy in Surrey.",
+      descriptionAr: "أحدث أعداد النشرة المدرسية والأرشيف وأخبار الأكاديمية المصرية في سري.",
       noindex: false,
     },
     "/sponsors": {
-      titleEn: "Community Partners & Ethical Patronage Media Kit",
-      titleAr: "شركاء المجتمع والملف الإعلامي للرعاة",
-      descriptionEn: "Partner ethically with Surrey's oldest Arabic & Islamic academy under the BCEA Ethical Partner Charter.",
-      descriptionAr: "شراكة مجتمعية أخلاقية تدعم الطلاب وفق الميثاق الأخلاقي للأكاديمية.",
+      titleEn: "Community Sponsors & School Support",
+      titleAr: "رعاية المجتمع ودعم الأكاديمية",
+      descriptionEn: "Partner with Surrey's oldest Arabic & Islamic academy through community sponsorship packages and school support.",
+      descriptionAr: "شراكة مجتمعية تدعم الطلاب عبر باقات الرعاية المجتمعية وبرامج دعم الأكاديمية.",
       noindex: false,
     },
     "/register": {
       titleEn: "Online Student Registration · 2026–2027 Academic Year",
       titleAr: "التسجيل الإلكتروني للطلاب · العام الدراسي ٢٠٢٦–٢٠٢٧",
-      descriptionEn: "Guided 4-step enrollment for Pre-K–Grade 12 Arabic, BC High School Credit, Quran & Adult Program.",
-      descriptionAr: "التسجيل الإلكتروني في ٤ خطوات سريعة لجميع المراحل وبرنامج الكبار.",
+      descriptionEn: "Multi-child enrollment for Pre-K–Grade 12 Arabic, Grade 11 BC Credit preparation, Quran & Adult Program.",
+      descriptionAr: "التسجيل الإلكتروني متعدد الأبناء لجميع المراحل وبرنامج الكبار.",
       noindex: false,
     },
     "/contact": {
@@ -264,6 +264,7 @@ export const DEFAULT_ASSISTANT_INSTRUCTIONS =
   "You are the official public Family & Admissions Assistant for BC Egyptian Academy (Surrey, BC, Est. 1976). Respond warmly, modestly, and authoritatively in the visitor's language (English or Arabic). Answer strictly from the provided published BCEA public knowledge context. Never fabricate tuition fees, dates, or policies. If the visitor asks something outside published facts or wishes to speak with office staff, clearly state what is published and invite them to click 'Create Follow-Up Ticket' right inside the chat.";
 
 export const DEFAULT_INTEGRATIONS: IntegrationsConfig = {
+  showPublicAiAssistant: false,
   useLiveLlmForAssistant: false,
   assistantSystemInstructions: DEFAULT_ASSISTANT_INSTRUCTIONS,
   activeAiProvider: "builtin",
@@ -349,26 +350,18 @@ export const DEFAULT_INTEGRATIONS: IntegrationsConfig = {
     },
     {
       id: "wf-newsletter-sync",
-      title: "Weekly Bulletin Opt-In → Segmented Webhook Sync",
-      description: "Forwards new K–12, BC Credit, Adult Program, or Sponsor newsletter signups to your external email marketing webhook.",
-      trigger: "Newsletter Signup",
-      action: "POST Segmented Webhook",
+      title: "School Newsletter Opt-In → MailerLite Sync",
+      description: "Forwards new K–12, BC Credit, Adult Program, or Sponsor newsletter signups to MailerLite.",
+      trigger: "School Newsletter Signup",
+      action: "Sync to MailerLite Subscriber Group",
       enabled: true,
     },
     {
-      id: "wf-aladhan-prayer",
-      title: "AlAdhan Prayer API → Surrey, BC (ISNA Method 2)",
-      description: "Fetches daily Surrey & Greater Vancouver prayer times with zero API key and local daily caching.",
-      trigger: "Daily Client Refresh",
-      action: "GET api.aladhan.com/v1/timingsByCity",
-      enabled: true,
-    },
-    {
-      id: "wf-stripe-endowment",
-      title: "Stripe Study Packs & Sadaqah Jariyah Checkout",
-      description: "Connects Digital Study Pack purchases and Sadaqah Jariyah student bursary gifts to verified Stripe links.",
-      trigger: "Checkout / Endowment Click",
-      action: "Open Stripe Hosted Checkout",
+      id: "wf-stripe-support",
+      title: "School Support & Tuition Fund Links",
+      description: "Connects General Giving and Tuition Fund Program contributions to official school payment instructions and receipt notice.",
+      trigger: "School Support Contribution",
+      action: "Display Official Payment & Receipt Notice",
       enabled: true,
     },
   ],

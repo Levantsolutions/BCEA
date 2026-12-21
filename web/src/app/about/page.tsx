@@ -19,7 +19,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export const metadata: Metadata = {
   title: "About the Academy",
   description:
-    "Discover BC Egyptian Academy's mission, Egyptian-Canadian heritage since 1976, Surrey campus at Invergarry Adult Education Centre, and BC High School Credit accreditation.",
+    "Discover BC Egyptian Academy's mission, Egyptian-Canadian heritage since 1976, Surrey campus at Invergarry Adult Education Centre, and Grade 11 BC Ministry Arabic Credit equivalency.",
 };
 
 const QUICK_LINKS = [
@@ -148,12 +148,12 @@ export default function AboutPage() {
           <div className="card border-gold/40 bg-gradient-to-br from-nile to-nile-700 p-7 text-white">
             <Award aria-hidden className="size-7 text-gold" />
             <h3 className="mt-4 font-display text-2xl font-bold text-white">
-              <T en="BC High School Credit Accreditation" ar="اعتماد ساعات الثانوية في BC" />
+              <T en="Grade 11 BC Ministry Arabic Credit" ar="معادلة الصف الحادي عشر المعتمدة في BC" />
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-white/80">
               <T
-                en="Approved by the BC Ministry of Education, our Arabic-as-a-Second-Language course prepares high school students for a final examination whose certificate is accepted by BC school boards as equivalent to Grade 11 second language, required by many post-secondary institutions."
-                ar="دورتنا المعتمدة من وزارة التعليم في كولومبيا البريطانية تؤهل طلاب الثانوية لاختبار نهائي يمنح شهادة معادلة للصف الحادي عشر للغة الثانية المطلوبة للقبول في كثير من الجامعات."
+                en="Approved by the BC Ministry of Education, our Arabic-as-a-Second-Language course prepares Grades 9–12 students for a final examination whose certificate is accepted by BC school boards as equivalent to Grade 11 second-language credit, required by many post-secondary institutions."
+                ar="دورتنا المعتمدة من وزارة التعليم في كولومبيا البريطانية تؤهل طلاب الصفوف ٩–١٢ لاختبار نهائي يمنح شهادة معادلة للصف الحادي عشر للغة الثانية المطلوبة للقبول في كثير من الجامعات."
               />
             </p>
             <Link

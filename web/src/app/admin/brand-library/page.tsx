@@ -54,7 +54,7 @@ const NINE_COLOR_FIELDS: Array<{
   { key: "secondary", label: "BCEA Deep Teal", role: "10% · Wordmark & Links" },
   { key: "leaf", label: "Alexandria Leaf", role: "Micro Status Dots Only" },
   { key: "accent", label: "Burnished Gold", role: "CTAs & BC Credit Seals" },
-  { key: "emerald", label: "Oasis Emerald", role: "Open Pills & Adhan" },
+  { key: "emerald", label: "Oasis Emerald", role: "Open Pills & Verification" },
   { key: "canvas", label: "Warm Alabaster", role: "60% · Editorial Canvas" },
   { key: "surface", label: "Pure Ivory White", role: "Elevated Bento Cards" },
   { key: "sandstone", label: "Sandstone Hairline", role: "1px Card Borders" },
@@ -450,10 +450,16 @@ export default function BrandLibraryPage() {
                 [
                   { k: "CONTACT_EMAIL", label: "{{CONTACT_EMAIL}}" },
                   { k: "ACADEMY_PHONE", label: "{{ACADEMY_PHONE}}" },
+                  { k: "PRIVACY_OFFICER_NAME", label: "{{PRIVACY_OFFICER_NAME}}" },
+                  { k: "PRIVACY_OFFICER_EMAIL", label: "{{PRIVACY_OFFICER_EMAIL}}" },
                   { k: "TERM_DATES", label: "{{TERM_DATES}}" },
                   { k: "PRINCIPAL_NAME", label: "{{PRINCIPAL_NAME}}" },
                   { k: "NEXT_TERM_STATUS", label: "{{NEXT_TERM_STATUS}}" },
                   { k: "CLASS_SCHEDULE_HOURS", label: "{{CLASS_SCHEDULE_HOURS}}" },
+                  { k: "SITE_MONTHLY_VISITS", label: "{{SITE_MONTHLY_VISITS}}" },
+                  { k: "NEWSLETTER_SUBSCRIBERS", label: "{{NEWSLETTER_SUBSCRIBERS}}" },
+                  { k: "NEWSLETTER_OPEN_RATE", label: "{{NEWSLETTER_OPEN_RATE}}" },
+                  { k: "FAMILIES_REACHED", label: "{{FAMILIES_REACHED}}" },
                 ] as const
               ).map((tok) => (
                 <label key={tok.k} className="block rounded-xl border border-sand bg-canvas p-3">

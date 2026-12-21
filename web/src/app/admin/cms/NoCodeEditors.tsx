@@ -291,7 +291,7 @@ export function SponsorPlansEditor({ author, onSaved }: { author: Author; onSave
                 </label>
                 <label className="inline-flex items-center gap-1.5 font-bold text-gold-600">
                   <input type="checkbox" checked={p.highlighted} onChange={(e) => setPlans(plans.map((x) => (x.id === p.id ? { ...x, highlighted: e.target.checked } : x)))} className="size-4 accent-gold" />
-                  Popular Badge
+                  Highlighted Card
                 </label>
                 <button type="button" onClick={() => setPlans(plans.filter((x) => x.id !== p.id))} className="text-danger hover:underline">Delete</button>
               </div>
@@ -328,22 +328,22 @@ export function SponsorPlansEditor({ author, onSaved }: { author: Author; onSave
         </div>
       </div>
 
-      {/* Sadaqah Jariyah Tiers CRUD */}
+      {/* Support Our School Tiers CRUD */}
       <div className="space-y-4 border-t border-sand pt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-display text-lg font-bold text-nile">Sadaqah Jariyah · Bursary &amp; Library Giving Tiers (/support &amp; /sponsors)</h2>
-            <p className="text-xs text-ink-2">Configure suggested CAD amounts and Stripe / Interac / payment links.</p>
+            <h2 className="font-display text-lg font-bold text-nile">Support Our School · General Giving &amp; Tuition Fund (/support &amp; /sponsors)</h2>
+            <p className="text-xs text-ink-2">Configure suggested CAD amounts and payment links (official payment receipts only; no charitable tax receipts).</p>
           </div>
           <button
             type="button"
             onClick={() => {
               setSadaqahTiers(sadaqah, author);
-              onSaved("Updated Sadaqah Jariyah tiers live!");
+              onSaved("Updated Support Our School tiers live!");
             }}
             className="inline-flex h-9 items-center gap-1.5 rounded-full bg-emerald px-5 text-xs font-bold text-white"
           >
-            <Save className="size-3.5" /> Save Sadaqah Tiers
+            <Save className="size-3.5" /> Save Support Tiers
           </button>
         </div>
 

@@ -12,7 +12,6 @@ import {
 } from "react";
 import type {
   AcademicGradeLevel,
-  AdhanConfig,
   AnalyticsRange,
   AnalyticsTelemetryEvent,
   BoardMeeting,
@@ -53,7 +52,6 @@ import {
   SEED_EVENT_PLANS,
 } from "@/data/seedEnterprise";
 import {
-  SEED_ADHAN_CONFIG,
   SEED_GRADE_LEVELS,
   SEED_HERO_SLIDES,
   SEED_SADAQAH_TIERS,
@@ -62,9 +60,30 @@ import {
   SEED_SUPPORT_TICKETS,
 } from "@/data/seedNoCode";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
-import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
+import { containsLegacyCopy, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
-const STORE_KEY = "bcea_platform_data_v3";
+const STORE_KEY = "bcea_platform_data_v4";
+const LEGACY_STORE_KEY = "bcea_platform_data_v3";
+
+const LEGACY_SAMPLE_ARTICLE_IDS = new Set([
+  "art-1",
+  "art-2",
+  "art-3",
+  "art-4",
+  "art-5",
+  "art-6",
+  "art-scheduled-1",
+  "art-draft-1",
+]);
+const LEGACY_SAMPLE_SPONSOR_IDS = new Set(["sp-founding-gold", "sp-founding-silver"]);
+const SEED_EVENT_IDS = new Set(SEED_EVENT_PLANS.map((e) => e.id));
+const SEED_TICKET_IDS = new Set(SEED_SUPPORT_TICKETS.map((t) => t.ticketId));
+const STALE_BOARD_MEMBER_RE = /Mervat|Nagat|Mona Malash|Hala Ahmed|Taher Morsi|Gihad Nassar|Fatma Taha/i;
+
+function sanitizeBoardMeetings(meetings: BoardMeeting[] | undefined): BoardMeeting[] {
+  if (!Array.isArray(meetings)) return [];
+  return meetings.filter((m) => !STALE_BOARD_MEMBER_RE.test(JSON.stringify(m)));
+}
 
 type PersistedState = {
   heroSlides: HeroSlide[];
@@ -72,7 +91,6 @@ type PersistedState = {
   sponsorPlans: SponsorTierPlan[];
   sadaqahTiers: SadaqahTier[];
   socialLinks: SocialLinkItem[];
-  adhanConfig: AdhanConfig;
   articles: CmsArticle[];
   pages: CmsHeroPageConfig[];
   programs: CmsProgramItem[];
@@ -94,7 +112,6 @@ const INITIAL_STATE: PersistedState = {
   sponsorPlans: SEED_SPONSOR_PLANS,
   sadaqahTiers: SEED_SADAQAH_TIERS,
   socialLinks: SEED_SOCIAL_LINKS,
-  adhanConfig: SEED_ADHAN_CONFIG,
   articles: SEED_CMS_ARTICLES,
   pages: SEED_CMS_PAGES,
   programs: SEED_CMS_PROGRAMS,
@@ -118,7 +135,6 @@ type PlatformDataContextValue = PersistedState & {
   setSponsorPlans: (plans: SponsorTierPlan[], author?: AuthorMeta) => void;
   setSadaqahTiers: (tiers: SadaqahTier[], author?: AuthorMeta) => void;
   setSocialLinks: (links: SocialLinkItem[], author?: AuthorMeta) => void;
-  setAdhanConfig: (cfg: AdhanConfig, author?: AuthorMeta) => void;
   replaceImageUrlEverywhere: (oldUrl: string, newUrl: string) => void;
   findAssetUsages: (url: string) => string[];
   upsertArticle: (item: CmsArticle, action: PublishStatus, author: AuthorMeta, publishAt?: string | null) => void;
@@ -201,11 +217,45 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
     const id = window.setTimeout(() => {
       hydratedRef.current = true;
       try {
+        const legacyRaw = localStorage.getItem(LEGACY_STORE_KEY);
+        if (legacyRaw !== null) {
+          localStorage.removeItem(LEGACY_STORE_KEY);
+        }
         const raw = localStorage.getItem(STORE_KEY);
         const rawTickets = localStorage.getItem("bcea_support_tickets_v1");
         const savedTickets = rawTickets ? (JSON.parse(rawTickets) as VisitorSupportTicket[]) : null;
-        if (raw || savedTickets) {
-          const parsed = raw ? sanitizeEmDashesDeep(JSON.parse(raw) as Partial<PersistedState>) : {};
+
+        if (raw || legacyRaw || savedTickets) {
+          let parsed: Partial<PersistedState> = {};
+          if (raw) {
+            const cleanedParsed = sanitizeEmDashesDeep(JSON.parse(raw) as Partial<PersistedState>);
+            parsed = {
+              ...cleanedParsed,
+              boardMeetings: sanitizeBoardMeetings(cleanedParsed.boardMeetings),
+            };
+          } else if (legacyRaw) {
+            const legacy = sanitizeEmDashesDeep(JSON.parse(legacyRaw) as Partial<PersistedState>);
+            const customTickets = Array.isArray(legacy.tickets)
+              ? legacy.tickets.filter((t) => !SEED_TICKET_IDS.has(t.ticketId))
+              : [];
+            const customEvents = Array.isArray(legacy.eventPlans)
+              ? legacy.eventPlans.filter((e) => !SEED_EVENT_IDS.has(e.id))
+              : [];
+            const customArticles = Array.isArray(legacy.articles)
+              ? legacy.articles.filter((a) => !LEGACY_SAMPLE_ARTICLE_IDS.has(a.id))
+              : [];
+            const customSponsors = Array.isArray(legacy.sponsors)
+              ? legacy.sponsors.filter((s) => !LEGACY_SAMPLE_SPONSOR_IDS.has(s.id))
+              : [];
+            parsed = {
+              tickets: customTickets.length > 0 ? [...customTickets, ...SEED_SUPPORT_TICKETS] : SEED_SUPPORT_TICKETS,
+              eventPlans: customEvents.length > 0 ? [...customEvents, ...SEED_EVENT_PLANS] : SEED_EVENT_PLANS,
+              articles: customArticles,
+              sponsors: customSponsors,
+              boardMeetings: [],
+            };
+          }
+
           const cleanTickets = savedTickets ? sanitizeEmDashesDeep(savedTickets) : null;
           setState((prev) => {
             const nextState: PersistedState = {
@@ -217,7 +267,7 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
                   : parsed.tickets ?? prev.tickets,
               telemetry: [...(parsed.telemetry ?? []), ...prev.telemetry].slice(0, 600),
             };
-            if (containsLegacyEmDash(raw) || containsLegacyEmDash(rawTickets)) {
+            if (legacyRaw || containsLegacyCopy(raw) || containsLegacyCopy(rawTickets)) {
               try {
                 localStorage.setItem(STORE_KEY, JSON.stringify(nextState));
                 localStorage.setItem("bcea_support_tickets_v1", JSON.stringify(nextState.tickets));
@@ -327,7 +377,7 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
         ...prev,
         sadaqahTiers,
         auditLog: author
-          ? [makeAudit("sadaqah", "sadaqah-tiers", `Updated Sadaqah Jariyah Tiers (${sadaqahTiers.length})`, "published", author), ...prev.auditLog].slice(0, 60)
+          ? [makeAudit("sadaqah", "sadaqah-tiers", `Updated School Support Tiers (${sadaqahTiers.length})`, "published", author), ...prev.auditLog].slice(0, 60)
           : prev.auditLog,
       }));
     },
@@ -341,19 +391,6 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
         socialLinks,
         auditLog: author
           ? [makeAudit("settings", "social-links", "Updated Footer Social Media Links", "published", author), ...prev.auditLog].slice(0, 60)
-          : prev.auditLog,
-      }));
-    },
-    [commit],
-  );
-
-  const setAdhanConfig = useCallback(
-    (adhanConfig: AdhanConfig, author?: AuthorMeta) => {
-      commit((prev) => ({
-        ...prev,
-        adhanConfig,
-        auditLog: author
-          ? [makeAudit("settings", "adhan-config", `Updated Adhan City: ${adhanConfig.city}`, "published", author), ...prev.auditLog].slice(0, 60)
           : prev.auditLog,
       }));
     },
@@ -786,6 +823,7 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
     setState(INITIAL_STATE);
     try {
       localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(LEGACY_STORE_KEY);
     } catch {
       /* ignore */
     }
@@ -799,7 +837,6 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
       setSponsorPlans,
       setSadaqahTiers,
       setSocialLinks,
-      setAdhanConfig,
       replaceImageUrlEverywhere,
       findAssetUsages,
       upsertArticle,
@@ -827,7 +864,6 @@ export function PlatformDataProvider({ children }: { children: ReactNode }) {
       setSponsorPlans,
       setSadaqahTiers,
       setSocialLinks,
-      setAdhanConfig,
       replaceImageUrlEverywhere,
       findAssetUsages,
       upsertArticle,

@@ -51,8 +51,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     item_id: "gal-04",
     title: { en: "Arabic Heritage Pennants Showcase", ar: "احتفالية أعلام الحروف العربية" },
     caption: {
-      en: "Young learners waving handmade Arabic letter pennants during a weekend cultural celebration.",
-      ar: "طلابنا الصغار يرفعون رايات الحروف العربية المصنوعة يدوياً خلال الاحتفالية الأسبوعية.",
+      en: "Young learners waving handmade Arabic letter pennants during a Sunday cultural celebration.",
+      ar: "طلابنا الصغار يرفعون رايات الحروف العربية المصنوعة يدوياً خلال الاحتفالية الثقافية.",
     },
     category: "cultural_showcase",
     media_type: "image",
@@ -119,7 +119,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     item_id: "gal-09",
-    title: { en: "Outdoor Community Charity Drive", ar: "مبادرة الخير والتكافل في الهواء الطلق" },
+    title: { en: "Outdoor Community Charity Drive", ar: "مبادرة الخير والتعاون المجتمعي في الهواء الطلق" },
     caption: {
       en: "BCEA youth volunteers and teachers coordinating community donations in Surrey.",
       ar: "شباب ومعلمات الأكاديمية ينظمون التبرعات المجتمعية في سري.",

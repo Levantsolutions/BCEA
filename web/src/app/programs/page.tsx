@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, GraduationCap, Sparkles } from "lucide-react";
 import { PROGRAMS, STUDENT_LIFE_ITEMS } from "@/data/programs";
 import { courseJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { T } from "@/lib/i18n/LocaleProvider";
 import { PageHero, Section, SectionHeader } from "@/components/ui/Section";
 import { TokenText } from "@/components/ui/TokenText";
-import { ProgramMatcher } from "@/components/learn/ProgramMatcher";
 
 export const metadata: Metadata = {
-  title: "Programs & BC Credit",
+  title: "Programs & Grade 11 BC Arabic Credit",
   description:
-    "Compare BC Egyptian Academy programs: K–12 Arabic, accredited BC High School Credit Arabic, Quranic & Islamic Studies, and Adult Arabic in Surrey, BC.",
+    "Compare BC Egyptian Academy programs: K–12 Arabic, Grade 11 BC Ministry Arabic Credit equivalency, Quranic & Islamic Studies, and Adult Arabic in Surrey, BC.",
 };
 
 export default function ProgramsPage() {
@@ -33,8 +32,8 @@ export default function ProgramsPage() {
         eyebrow={{ en: "Programs Hub", ar: "دليل البرامج" }}
         title={{ en: "Programs built around every learner.", ar: "برامج مصممة لكل متعلّم." }}
         lead={{
-          en: "Compare all four tracks side by side (including schedule, focus areas, accreditation, and tuition tokens), then match your learner in 60 seconds.",
-          ar: "قارن جميع المسارات الأربعة جنباً إلى جنب، ثم استخدم مستشار اختيار البرنامج خلال ٦٠ ثانية.",
+          en: "Compare all four tracks side by side (schedule, focus areas, Grade 11 BC Arabic Credit equivalency, and tuition tokens).",
+          ar: "قارن جميع المسارات الأربعة جنباً إلى جنب (الموعد ومجالات التركيز ومعادلة اللغة العربية للصف الحادي عشر والرسوم).",
         }}
         crumbs={[{ label: { en: "Programs", ar: "البرامج" } }]}
       />
@@ -120,9 +119,50 @@ export default function ProgramsPage() {
         </div>
       </Section>
 
-      {/* Embedded 60-Second Matcher */}
+      {/* First-Day Teacher Assessment & Level Placement */}
       <Section tone="canvas" texture>
-        <ProgramMatcher />
+        <div className="card mx-auto max-w-4xl border-gold/40 bg-surface p-7 shadow-[var(--shadow-card)] md:p-10">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-teal-50 text-teal">
+                <GraduationCap aria-hidden className="size-6" />
+              </span>
+              <div className="space-y-2">
+                <p className="eyebrow">
+                  <span aria-hidden className="h-px w-5 bg-current" />
+                  <T en="First-Day Placement" ar="تحديد المستوى في اليوم الأول" />
+                </p>
+                <h2 className="font-display text-xl font-extrabold text-nile md:text-2xl">
+                  <T
+                    en="Not sure which level? Our teachers assess new students on the first day and place them in the right class."
+                    ar="هل أنت غير متأكد من المستوى المناسب؟ يقيّم معلمونا الطلاب الجدد في اليوم الأول ويضعونهم في الفصل المناسب."
+                  />
+                </h2>
+                <p className="text-sm leading-relaxed text-ink-2">
+                  <T
+                    en="Simply complete the online registration form with your child's current grade and Arabic background, and our teachers handle class placement warmly on opening day."
+                    ar="أكمل نموذج التسجيل الإلكتروني ببيانات الصف الدراسي وخلفية الطالب في العربية، وسيتولى معلمونا تحديد الفصل الأنسب في اليوم الدراسي الأول."
+                  />
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <Link
+                href="/register"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-bold text-nile shadow-[var(--shadow-gold)] transition hover:bg-nile hover:text-white"
+              >
+                <T en="Start Registration" ar="ابدأ التسجيل" />
+                <ArrowRight aria-hidden className="rtl-flip size-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-sand bg-canvas px-5 text-sm font-semibold text-nile transition hover:border-gold"
+              >
+                <T en="Ask the Office" ar="اسأل الإدارة" />
+              </Link>
+            </div>
+          </div>
+        </div>
       </Section>
 
       {/* Legacy Student Projects & School Life */}

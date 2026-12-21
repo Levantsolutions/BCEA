@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Award, Handshake, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Award, Handshake } from "lucide-react";
 import type { MarqueeDisplayConfig } from "@/types/bcea";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
@@ -56,14 +56,6 @@ export function PartnerMarquee({
       title: t("Surrey Community Hub Since 1976", "مركز مجتمع سري منذ ١٩٧٦"),
       sub: t("Invergarry Adult Education Centre", "مركز إنفرغاري للتعليم"),
       href: "/about",
-      logo: null,
-      isSponsor: false,
-    },
-    {
-      id: "acc-3",
-      title: t("BC PIPA Privacy-First Academy", "أكاديمية تحترم الخصوصية"),
-      sub: t("Zero Behavioral Tracking", "بلا تتبع سلوكي"),
-      href: "/about/confidentiality",
       logo: null,
       isSponsor: false,
     },
@@ -140,11 +132,7 @@ export function PartnerMarquee({
                   style={{ height: `${logoPx}px`, width: `${logoPx}px` }}
                   className="grid shrink-0 place-items-center rounded-xl bg-nile text-gold"
                 >
-                  {item.id === "acc-3" ? (
-                    <ShieldCheck style={{ width: `${Math.round(logoPx * 0.45)}px`, height: `${Math.round(logoPx * 0.45)}px` }} />
-                  ) : (
-                    <Award style={{ width: `${Math.round(logoPx * 0.45)}px`, height: `${Math.round(logoPx * 0.45)}px` }} />
-                  )}
+                  <Award style={{ width: `${Math.round(logoPx * 0.45)}px`, height: `${Math.round(logoPx * 0.45)}px` }} />
                 </span>
               )}
               <div>

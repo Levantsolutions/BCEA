@@ -309,6 +309,7 @@ export interface VisualWorkflow {
 }
 
 export interface IntegrationsConfig {
+  showPublicAiAssistant: boolean;
   useLiveLlmForAssistant: boolean;
   assistantSystemInstructions: string;
   activeAiProvider: "builtin" | "anthropic" | "openai" | "gemini" | "custom";
@@ -418,6 +419,8 @@ export interface BrandLibraryConfig {
   /** Editable site tokens · never fabricated, editable live in Control Panel */
   siteTokens: {
     PRINCIPAL_NAME: string;
+    PRIVACY_OFFICER_NAME: string;
+    PRIVACY_OFFICER_EMAIL: string;
     TERM_DATES: string;
     TUITION_K12_ANNUAL: string;
     TUITION_BC_CREDIT: string;
@@ -756,13 +759,6 @@ export interface SocialLinkItem {
   handle: string;
   url: string;
   active: boolean;
-}
-
-export interface AdhanConfig {
-  city: string;
-  country: string;
-  method: number; // 2 = ISNA, 3 = MWL, 4 = Umm al-Qura, 5 = Egyptian
-  show_header_pill: boolean;
 }
 
 // ---------------------------------------------------------------------------

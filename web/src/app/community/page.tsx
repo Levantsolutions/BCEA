@@ -3,22 +3,22 @@ import { PageHero, Section } from "@/components/ui/Section";
 import { CommunityClient } from "./CommunityClient";
 
 export const metadata: Metadata = {
-  title: "Surrey Family Bulletin & Workshops",
-  description:
-    "Moderated local community board for Surrey tutoring, halal catering and family services, plus calligraphy workshops and Eid Bazaar vendor tables.",
+  title: "Community Page Moved",
+  description: "Community sponsorships and school events have moved to our updated Community Sponsors and Calendar pages.",
+  robots: { index: false, follow: false },
 };
 
 export default function CommunityPage() {
   return (
     <>
       <PageHero
-        eyebrow={{ en: "Community Hub", ar: "مركز المجتمع" }}
-        title={{ en: "Surrey Family Bulletin & Workshops", ar: "لوحة أسر سري وورش العمل" }}
+        eyebrow={{ en: "Notice", ar: "تنويه" }}
+        title={{ en: "Community Sponsorships & Events Have Moved", ar: "تم نقل الرعاية المجتمعية والفعاليات" }}
         lead={{
-          en: "Connect with vetted local services and reserve seats for family calligraphy mornings, parent workshops and our Eid Bazaar.",
-          ar: "تواصل مع الخدمات المحلية المعتمدة واحجز مقعدك في ورش الخط العربي ولقاءات الأسر وبازار العيد.",
+          en: "The former community listing board has been retired. Visit our Community Sponsors page for local partnerships or our Academic Calendar for school events.",
+          ar: "تم إيقاف لوحة الإعلانات السابقة. يمكنكم زيارة صفحة رعاة المجتمع للشراكات أو صفحة التقويم الدراسي لمتابعة الفعاليات.",
         }}
-        crumbs={[{ label: { en: "Community Bulletin", ar: "لوحة المجتمع" } }]}
+        crumbs={[{ label: { en: "Community Notice", ar: "تنويه مجتمعي" } }]}
       />
       <Section tone="surface">
         <CommunityClient />

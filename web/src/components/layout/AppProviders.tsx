@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import { LocaleProvider } from "@/lib/i18n/LocaleProvider";
-import { BrandLibraryProvider } from "@/context/BrandLibraryContext";
+import { BrandLibraryProvider, useBrandLibrary } from "@/context/BrandLibraryContext";
 import { AuthProvider } from "@/context/AuthContext";
 import { AdminSearchProvider } from "@/context/AdminSearchContext";
 import { PlatformDataProvider, usePlatformData } from "@/context/PlatformDataContext";
@@ -42,6 +42,7 @@ function TelemetryObserver() {
 
 function ChromeSwitch({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const { brand } = useBrandLibrary();
   const isPortal = pathname.startsWith("/admin") || pathname.startsWith("/board");
 
   if (isPortal) {
@@ -61,7 +62,7 @@ function ChromeSwitch({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
-      <BceaAssistantWidget />
+      {brand.integrations.showPublicAiAssistant === true && <BceaAssistantWidget />}
     </>
   );
 }

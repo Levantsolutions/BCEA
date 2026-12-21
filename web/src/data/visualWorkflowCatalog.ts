@@ -247,7 +247,7 @@ export const WORKFLOW_BLOCK_CATALOG: WorkflowBlockDefinition[] = [
     roleSubtitle: "Action, runs automatically.",
     accentTone: "navy",
     defaultConfig: {
-      listTag: "weekly-surrey-bulletin",
+      listTag: "school-newsletter",
       doubleOptIn: "Enabled",
     },
   },
@@ -294,7 +294,7 @@ export function summarizeWorkflowNode(node: VisualWorkflowNode): string {
     case "trigger_ai_ticket_created":
       return c.topic ? `Topic: ${c.topic}` : "Public AI Assistant ticket";
     case "trigger_newsletter_subscribed":
-      return c.segment ? `Segment: ${c.segment}` : "Weekly family bulletin";
+      return c.segment ? `Segment: ${c.segment}` : "School Newsletter";
     case "trigger_contact_submitted":
       return c.subjectFilter || "Any contact inquiry";
     case "trigger_career_submitted":
@@ -334,7 +334,7 @@ export function summarizeWorkflowNode(node: VisualWorkflowNode): string {
     case "action_summarize_ai":
       return "Active AI Connector summary";
     case "action_newsletter_webhook":
-      return `List: ${c.listTag || "weekly-bulletin"}`;
+      return `List: ${c.listTag || "school-newsletter"}`;
     case "action_publish_notice":
       return `${c.destination || "Calendar"} (${c.publishMode || "Draft"})`;
     case "action_custom_webhook":
@@ -547,9 +547,9 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
   },
   {
     id: "vwf-newsletter-welcome",
-    name: "Weekly Family Newsletter Welcome",
+    name: "School Newsletter Welcome",
     description:
-      "Syncs every new Surrey family bulletin signup to the configured newsletter webhook and sends an immediate welcome email.",
+      "Syncs every new School Newsletter signup to MailerLite and sends an immediate welcome email.",
     enabled: true,
     updatedAt: "2026-12-13T19:05:00Z",
     nodes: [
@@ -569,7 +569,7 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
         label: "Sync to newsletter webhook",
         x: 356,
         y: 138,
-        config: { listTag: "weekly-surrey-bulletin", doubleOptIn: "Enabled" },
+        config: { listTag: "school-newsletter", doubleOptIn: "Enabled" },
       },
       {
         id: "n-nws-3",
@@ -579,9 +579,9 @@ export const DEFAULT_VISUAL_WORKFLOWS: VisualWorkflow[] = [
         x: 668,
         y: 138,
         config: {
-          template: "Weekly Surrey Bulletin Welcome",
-          subject: "Welcome to the BCEA Weekly Surrey Family Bulletin",
-          body: "Assalamu Alaikum {{visitor_name}},\n\nYou are now subscribed to Sunday class updates, Ramadan & Eid notices, and BC Credit reminders.",
+          template: "School Newsletter Welcome",
+          subject: "Welcome to the BCEA School Newsletter",
+          body: "Assalamu Alaikum {{visitor_name}},\n\nYou are now subscribed to Sunday class updates, Ramadan & Eid notices, and Grade 11 BC Credit reminders.",
         },
       },
     ],

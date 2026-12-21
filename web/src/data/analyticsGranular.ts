@@ -129,16 +129,10 @@ export interface GranularAnalyticsReport {
   referrals: ReferralRow[];
   pages: PageRow[];
 
-  // Row 9: BCEA Sponsorship ROI, Newsletter & Adhan
+  // Row 9: BCEA Sponsorship ROI & School Newsletter
   sponsorRoi: SponsorRoiRow[];
   totalSponsorRevenueCad: number;
   newsletterSources: Array<{ source: string; signups: number; convPct: number }>;
-  adhanCheckins: {
-    dailyAvg: number;
-    chimeOptInPct: number;
-    topCity: string;
-    totalPeriodViews: number;
-  };
 }
 
 const COUNTRY_SHARES: Array<{ code: string; name: string; weight: number }> = [
@@ -173,11 +167,11 @@ const PAGE_WEIGHTS: Array<{ path: string; title: string; locale: "EN" | "AR"; we
   { path: "/programs", title: "Arabic & Islamic Programs", locale: "EN", weight: 0.10 },
   { path: "/ar/", title: "الصفحة الرئيسية (Arabic Home)", locale: "AR", weight: 0.088 },
   { path: "/about/curriculum", title: "Grades & Curriculum Pathway", locale: "EN", weight: 0.072 },
-  { path: "/news", title: "Academy News & Announcements", locale: "EN", weight: 0.056 },
+  { path: "/news", title: "News & Newsletter", locale: "EN", weight: 0.056 },
   { path: "/ar/register", title: "التسجيل الإلكتروني (Arabic Registration)", locale: "AR", weight: 0.052 },
-  { path: "/sponsors", title: "Ethical Partners & Sponsors", locale: "EN", weight: 0.046 },
-  { path: "/support", title: "Sadaqah Jariyah · Sponsor a Student", locale: "EN", weight: 0.041 },
-  { path: "/community", title: "Community Hub & Study Packs", locale: "EN", weight: 0.035 },
+  { path: "/sponsors", title: "Community Sponsors & Tiers", locale: "EN", weight: 0.046 },
+  { path: "/support", title: "Support Our School", locale: "EN", weight: 0.041 },
+  { path: "/contact", title: "Contact the Office", locale: "EN", weight: 0.035 },
 ];
 
 const REFERRAL_WEIGHTS: Array<{ source: string; tag: string; weight: number }> = [
@@ -425,7 +419,7 @@ export function computeGranularAnalytics(
     return true;
   });
 
-  // Row 9: Live BCEA Sponsor ROI, Newsletter & Adhan engagement
+  // Row 9: Live BCEA Sponsor ROI & School Newsletter engagement
   const planPriceMap = new Map(
     context.sponsorPlans.map((p) => [
       p.tier_key.toLowerCase(),
@@ -454,18 +448,11 @@ export function computeGranularAnalytics(
 
   const newsletterBase = Math.max(12, Math.round(dayCount * 4.5 * countryMult) + context.newsletterCount);
   const newsletterSources = [
-    { source: "Homepage Bento & Footer", signups: Math.round(newsletterBase * 0.42), convPct: 4.8 },
+    { source: "Homepage & Footer", signups: Math.round(newsletterBase * 0.42), convPct: 4.8 },
     { source: "Registration Confirmation", signups: Math.round(newsletterBase * 0.31), convPct: 38.4 },
-    { source: "Ramadan & Eid Bazaar Hub", signups: Math.round(newsletterBase * 0.17), convPct: 7.2 },
-    { source: "Games & Study Packs", signups: Math.max(1, Math.round(newsletterBase * 0.1)), convPct: 3.1 },
+    { source: "School Events Hub", signups: Math.round(newsletterBase * 0.17), convPct: 7.2 },
+    { source: "News & Newsletter Page", signups: Math.max(1, Math.round(newsletterBase * 0.1)), convPct: 3.1 },
   ];
-
-  const adhanCheckins = {
-    dailyAvg: Math.max(14, Math.round(avgDailyUniques * 0.62)),
-    chimeOptInPct: 24.6,
-    topCity: "Surrey, BC (ISNA)",
-    totalPeriodViews: Math.max(14, Math.round(totalPageviews * 0.34)),
-  };
 
   return {
     periodLabel,
@@ -510,6 +497,5 @@ export function computeGranularAnalytics(
     sponsorRoi,
     totalSponsorRevenueCad,
     newsletterSources,
-    adhanCheckins,
   };
 }

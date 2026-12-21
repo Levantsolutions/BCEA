@@ -3,11 +3,7 @@ import type { BilingualText } from "@/lib/i18n/locale";
 
 /**
  * LIVE sponsor campaigns.
- * ---------------------------------------------------------------------------
- * Add signed partners here (or load from the Python CMS via BACKEND_API_URL).
- * Empty by design: the academy has not signed partners yet, and we never
- * invent businesses. Every sponsor surface gracefully renders an elegant
- * "Community Partner slot available" house card while this list is empty.
+ * Empty by design: we never invent businesses.
  */
 export const SPONSORS: SponsorCampaign[] = [];
 
@@ -27,7 +23,6 @@ export function sponsorById(id: string | null | undefined): SponsorCampaign | un
   return id ? SPONSORS.find((s) => s.sponsor_id === id && isLive(s)) : undefined;
 }
 
-/** Deterministic rotation so a zone fairly cycles partners per day. */
 export function rotateSponsor(zone: AdZone, seed: number): SponsorCampaign | undefined {
   const list = sponsorsForZone(zone);
   return list.length ? list[seed % list.length] : undefined;
@@ -36,6 +31,7 @@ export function rotateSponsor(zone: AdZone, seed: number): SponsorCampaign | und
 export type SponsorPackage = {
   tier: SponsorTier;
   priceCad: number;
+  maxSlots: number;
   name: BilingualText;
   zones: AdZone[];
   features: BilingualText[];
@@ -46,31 +42,34 @@ export const SPONSOR_PACKAGES: SponsorPackage[] = [
   {
     tier: "bronze",
     priceCad: 75,
-    name: { en: "Bronze Partner", ar: "شريك برونزي" },
+    maxSlots: 12,
+    name: { en: "Bronze Community Sponsor", ar: "راعٍ مجتمعي برونزي" },
     zones: ["partner_directory"],
     features: [
-      { en: "Surrey Community Business Directory listing", ar: "إدراج في دليل أعمال مجتمع سري" },
-      { en: "1 monthly newsletter mention", ar: "إشارة واحدة شهرياً في النشرة البريدية" },
-      { en: "\u201CCommunity Partner\u201D badge for your storefront", ar: "شارة «شريك مجتمعي» لواجهة متجرك" },
+      { en: "Logo & link in the Our Sponsors section", ar: "إدراج الشعار والرابط في قسم رعاتنا" },
+      { en: "Monthly School Newsletter mention (labelled Sponsored)", ar: "ذكر شهري في النشرة المدرسية (بعبارة برعاية)" },
+      { en: "Aligned with BCEA Community Sponsor Guidelines", ar: "متوافق مع إرشادات الرعاية المجتمعية للأكاديمية" },
     ],
   },
   {
     tier: "silver",
     priceCad: 150,
-    name: { en: "Silver Partner", ar: "شريك فضي" },
-    zones: ["partner_directory", "newsroom_native_card", "interactive_result_spotlight", "calendar_event_spotlight"],
+    maxSlots: 6,
+    name: { en: "Silver Community Sponsor", ar: "راعٍ مجتمعي فضي" },
+    zones: ["partner_directory", "newsroom_native_card", "calendar_event_spotlight"],
     features: [
-      { en: "Everything in Bronze", ar: "كل مزايا الباقة البرونزية" },
-      { en: "Native Newsroom partner spotlight card", ar: "بطاقة شريك مدمجة في غرفة الأخبار" },
-      { en: "Weekly Quiz result spotlight (peak attention)", ar: "ظهور في نتيجة المسابقة الأسبوعية (ذروة الانتباه)" },
-      { en: "Bi-weekly newsletter placement", ar: "ظهور في النشرة كل أسبوعين" },
+      { en: "Everything in Bronze Community Sponsor", ar: "كل مزايا الباقة البرونزية" },
+      { en: "Featured placement on the News & Newsletter page", ar: "ظهور مميز في صفحة الأخبار والنشرة" },
+      { en: "School Calendar event spotlight recognition", ar: "ظهور تعريفي في بطاقة فعاليات التقويم" },
+      { en: "School Newsletter card placement (labelled Sponsored)", ar: "بطاقة في النشرة المدرسية (بعبارة برعاية)" },
     ],
-    highlight: true,
+    highlight: false,
   },
   {
     tier: "gold",
     priceCad: 300,
-    name: { en: "Gold Partner", ar: "شريك ذهبي" },
+    maxSlots: 3,
+    name: { en: "Gold Community Sponsor", ar: "راعٍ مجتمعي ذهبي" },
     zones: [
       "partner_directory",
       "newsroom_native_card",
@@ -80,19 +79,19 @@ export const SPONSOR_PACKAGES: SponsorPackage[] = [
       "newsletter_presented_by",
     ],
     features: [
-      { en: "Everything in Silver", ar: "كل مزايا الباقة الفضية" },
-      { en: "Homepage \u201CProud Community Partners\u201D ribbon", ar: "شريط «شركاؤنا المجتمعيون» في الصفحة الرئيسية" },
-      { en: "\u201CPresented by\u201D newsletter header", ar: "ترويسة «برعاية» في النشرة البريدية" },
-      { en: "1 quarterly featured partner article", ar: "مقال شريك مميز كل ربع سنة" },
+      { en: "Everything in Silver Community Sponsor", ar: "كل مزايا الباقة الفضية" },
+      { en: "Homepage Partner Ribbon & Games Hub top Gold slot", ar: "شريط الشركاء في الرئيسية وأعلى ركن الألعاب" },
+      { en: "\u201CPresented by\u201D School Newsletter header (labelled Sponsored)", ar: "ترويسة «برعاية» في النشرة المدرسية" },
+      { en: "Priority recognition at annual school showcases", ar: "تقدير أولوي في الفعاليات المدرسية السنوية" },
     ],
   },
 ];
 
 export const ZONE_LABELS: Record<AdZone, BilingualText> = {
   homepage_partner_ribbon: { en: "Homepage Partner Ribbon", ar: "شريط الشركاء في الرئيسية" },
-  newsroom_native_card: { en: "Newsroom Native Card", ar: "بطاقة غرفة الأخبار" },
-  interactive_result_spotlight: { en: "Quiz Result Spotlight", ar: "ظهور في نتيجة المسابقة" },
-  newsletter_presented_by: { en: "Newsletter \u201CPresented by\u201D", ar: "«برعاية» في النشرة" },
+  newsroom_native_card: { en: "News & Newsletter Card", ar: "بطاقة الأخبار والنشرة" },
+  interactive_result_spotlight: { en: "Games Hub Top Gold Slot", ar: "الموضع الذهبي بأعلى الألعاب" },
+  newsletter_presented_by: { en: "School Newsletter \u201CPresented by\u201D", ar: "«برعاية» في النشرة المدرسية" },
   calendar_event_spotlight: { en: "Calendar Event Spotlight", ar: "ظهور في فعاليات التقويم" },
-  partner_directory: { en: "Partner Directory", ar: "دليل الشركاء" },
+  partner_directory: { en: "Our Sponsors Showcase", ar: "قسم رعاتنا" },
 };

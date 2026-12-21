@@ -44,15 +44,16 @@ const amiriQuran = Amiri_Quran({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "BC Egyptian Academy | Arabic, Islamic Studies & BC High School Credit in Surrey",
+    default: "BC Egyptian Academy | Arabic, Islamic Studies & Grade 11 BC Credit in Surrey",
     template: "%s | BC Egyptian Academy",
   },
   description:
-    "BC Egyptian Academy for Arabic and Islamic Studies at Invergarry Adult Education Centre, Surrey, BC. Multi-level K–12 Arabic, Quranic & Islamic Studies, Adult Program, and accredited BC High School Credit.",
+    "BC Egyptian Academy for Arabic and Islamic Studies at Invergarry Adult Education Centre, Surrey, BC. Multi-level K–12 Arabic, Quranic & Islamic Studies, Adult Program, and Grade 11 BC Ministry Arabic second-language equivalency.",
   keywords: [
     "BC Egyptian Academy",
     "Arabic school Surrey BC",
     "BC High School Credit Arabic",
+    "Grade 11 Arabic equivalency BC",
     "Islamic weekend school Surrey",
     "Quran classes Surrey",
     "Adult Arabic Greater Vancouver",
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     siteName: siteConfig.name.en,
     title: "BC Egyptian Academy for Arabic and Islamic Studies",
     description:
-      "Multi-level Arabic instruction, Quranic & Islamic Studies, and accredited BC High School Credit Arabic in Surrey, BC.",
+      "Multi-level Arabic instruction, Quranic & Islamic Studies, Adult Program, and Grade 11 BC Ministry Credit Arabic equivalency in Surrey, BC.",
     images: [
       {
         url: "/assets/bcea/events/community-food-drive.jpg",

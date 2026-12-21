@@ -4,7 +4,7 @@ import type { BilingualText } from "@/lib/i18n/locale";
 export const CURRICULUM_TRACK_LABELS: Record<CurriculumModule["track"], BilingualText> = {
   k12_elementary: { en: "Kindergarten & Elementary", ar: "الروضة والابتدائي" },
   k12_middle: { en: "Middle Grades", ar: "المرحلة المتوسطة" },
-  bc_high_school_credit: { en: "BC High School Credit", ar: "ساعات الثانوية المعتمدة" },
+  bc_high_school_credit: { en: "Grade 11 BC Arabic Credit", ar: "معادلة الصف ١١ في BC" },
   islamic_studies: { en: "Quran & Islamic Studies", ar: "القرآن والدراسات الإسلامية" },
   adult_arabic: { en: "Adult Arabic", ar: "العربية للكبار" },
 };
@@ -95,7 +95,7 @@ export const CURRICULUM_MODULES: CurriculumModule[] = [
       { en: "Complete timed reading, writing and oral mock examinations", ar: "إتمام اختبارات تجريبية موقتة في القراءة والكتابة والشفهي" },
       { en: "Understand transcript submission steps with your home high school counsellor", ar: "معرفة خطوات تسليم الشهادة لمستشار المدرسة الثانوية" },
     ],
-    recommended_age_or_grade: "Grades 10 – 12",
+    recommended_age_or_grade: "Grades 9 – 12 (Grade 11 Equivalency)",
   },
   {
     module_id: "cur-isl-1",

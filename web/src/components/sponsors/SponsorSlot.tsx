@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowUpRight, Handshake, Sparkles } from "lucide-react";
-import type { AdZone } from "@/lib/schemas";
+import type { AdZone, SponsorTier } from "@/lib/schemas";
 import type { CmsSponsorCampaign } from "@/types/bcea";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { trackClick, trackImpression } from "@/lib/analytics";
@@ -59,18 +59,20 @@ export function SponsorSlot({
   zone,
   variant = "card",
   sponsorId,
+  tier,
   className = "",
 }: {
   zone: AdZone;
   variant?: Variant;
   sponsorId?: string | null;
+  tier?: SponsorTier;
   className?: string;
 }) {
   const { t } = useLocale();
   const { sponsors, recordTelemetry } = usePlatformData();
 
   const liveSponsors = sponsors.filter(
-    (s) => s.status === "published" && s.allowed_zones.includes(zone),
+    (s) => s.status === "published" && s.allowed_zones.includes(zone) && (!tier || s.tier === tier),
   );
   const sponsor =
     (sponsorId ? liveSponsors.find((s) => s.id === sponsorId) : undefined) ?? liveSponsors[0];
@@ -189,8 +191,8 @@ export function SponsorSlot({
           {sponsor
             ? t(sponsor.tagline)
             : t(
-                "Place your business beside the stories families read every week: tasteful, clearly labelled, and community-first.",
-                "ضع علامتك التجارية بجانب القصص التي تقرأها الأسر كل أسبوع، بأسلوب راقٍ وواضح ومجتمعي.",
+                "Place your business beside the stories families read regularly: tasteful, clearly labelled, and community-first.",
+                "ضع علامتك التجارية بجانب أخبار المدرسة التي تقرأها الأسر بانتظام، بأسلوب راقٍ وواضح ومجتمعي.",
               )}
         </p>
         {link(

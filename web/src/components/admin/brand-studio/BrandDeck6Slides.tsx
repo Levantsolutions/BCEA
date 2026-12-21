@@ -37,7 +37,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
     { name: "BCEA Deep Teal", hex: brand.colors.secondary, role: "Official Logo Teal · Primary brand accent, links & subheads (10%)", darkText: false },
     { name: "Alexandria Leaf", hex: brand.colors.leaf, role: "Official Crest Green · Micro-accents, live dots & verified badges", darkText: true },
     { name: "Burnished Gold", hex: brand.colors.accent, role: "Academic Gold · Primary CTAs, BC Credit seals & Gold Sponsors", darkText: false },
-    { name: "Oasis Emerald", hex: brand.colors.emerald, role: "Active Emerald · Enrollment-open pills & prayer highlights (5.77:1 AA)", darkText: false },
+    { name: "Oasis Emerald", hex: brand.colors.emerald, role: "Active Emerald · Enrollment-open pills & verification (5.77:1 AA)", darkText: false },
     { name: "Warm Alabaster", hex: brand.colors.canvas, role: "Editorial Canvas · Primary light slide & paper surface (60%)", darkText: true },
     { name: "Pure Ivory White", hex: brand.colors.surface, role: "Elevated Surface · Bento cards, forms & typography panels", darkText: true },
     { name: "Sandstone Hairline", hex: brand.colors.sandstone, role: "Structural Divider · 1px subtle Bento borders & table dividers", darkText: true },
@@ -217,7 +217,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   { dot: "bg-teal", title: "K–12 Arabic Language", desc: "Structured reading, writing, grammar, and confident bilingual fluency." },
-                  { dot: "bg-gold", title: "BC High School Credit", desc: "Accredited high school language pathways recognized toward BC graduation." },
+                  { dot: "bg-gold", title: "BC High School Credit", desc: "Grade 11 Arabic second-language equivalency pathway recognized by BC schools." },
                   { dot: "bg-emerald", title: "Quran & Islamic Studies", desc: "Tajweed mastery, authentic Islamic knowledge, and prophetic character." },
                   { dot: "bg-leaf", title: "Adult Program", desc: "Dedicated Arabic & Quranic courses tailored for Adult Learners." },
                 ].map((p) => (
@@ -660,7 +660,7 @@ export function BrandDeck6Slides({ onToast }: { onToast: (msg: string) => void }
             <div className="flex items-center justify-between border-b border-sand bg-canvas px-4 py-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={brand.logos.main} alt="BCEA" className="h-5 w-auto object-contain" />
-              <span className="text-[0.65rem] font-bold uppercase tracking-wider text-teal">Weekly Family Update</span>
+              <span className="text-[0.65rem] font-bold uppercase tracking-wider text-teal">School Newsletter</span>
             </div>
             <div className="grid flex-1 items-center gap-3 p-4 sm:grid-cols-2">
               <div>

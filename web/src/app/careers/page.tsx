@@ -10,7 +10,8 @@ import { CareersClient } from "./CareersClient";
 export const metadata: Metadata = {
   title: "Careers & Teaching Opportunities",
   description:
-    "Join the teaching and volunteer team at BC Egyptian Academy in Surrey, BC. Sunday Arabic, BC Credit and Quranic Studies positions.",
+    "Teaching and volunteer opportunities at BC Egyptian Academy in Surrey, BC. Sunday Arabic, Grade 11 BC Credit and Quranic Studies.",
+  robots: OPEN_POSITIONS.length === 0 ? { index: false, follow: false } : undefined,
 };
 
 export default function CareersPage() {
@@ -25,7 +26,7 @@ export default function CareersPage() {
 
   return (
     <>
-      <JsonLd data={schema} />
+      {schema.length > 0 && <JsonLd data={schema} />}
       <PageHero
         eyebrow={{ en: "Join Our Mission", ar: "انضم إلى رسالتنا" }}
         title={{ en: "Careers & Teaching Opportunities", ar: "الوظائف وفرص التدريس" }}

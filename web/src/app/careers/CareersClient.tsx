@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { CheckCircle2, FileText, Loader2, UploadCloud } from "lucide-react";
+import { Briefcase, CheckCircle2, FileText, Loader2, Mail, UploadCloud } from "lucide-react";
 import { OPEN_POSITIONS } from "@/data/careers";
 import { CareerSubmissionSchema, RESUME_MAX_BYTES } from "@/lib/schemas";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -24,7 +25,7 @@ export function CareersClient() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [position, setPosition] = useState(OPEN_POSITIONS[0].title.en);
+  const [position, setPosition] = useState(OPEN_POSITIONS[0]?.title.en ?? "");
   const [years, setYears] = useState("2");
   const [certified, setCertified] = useState(false);
   const [cover, setCover] = useState("");
@@ -86,6 +87,37 @@ export function CareersClient() {
     setAppId(res.data.reference_id);
     setStatus("done");
   };
+
+  if (OPEN_POSITIONS.length === 0) {
+    return (
+      <div className="card mx-auto max-w-2xl p-8 text-center md:p-10">
+        <span className="mx-auto grid size-14 place-items-center rounded-full bg-canvas text-teal ring-1 ring-sand">
+          <Briefcase aria-hidden className="size-7" />
+        </span>
+        <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-teal">
+          {t("Faculty & Volunteer Opportunities", "فرص التدريس والتطوع")}
+        </p>
+        <h2 className="mt-2 font-display text-2xl font-bold text-nile">
+          {t("No open positions at this time", "لا توجد وظائف شاغرة في الوقت الحالي")}
+        </h2>
+        <p className="mt-3 text-sm leading-relaxed text-ink-2">
+          {t(
+            "All Sunday teaching and volunteer roles are currently filled. Please check back before the next term or reach out to our administration office if you would like to introduce yourself.",
+            "جميع وظائف التدريس والتطوع مكتملة حالياً. يرجى المتابعة قبل بداية الفصل القادم أو التواصل مع إدارة الأكاديمية للتعريف بخبرتكم.",
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/contact?topic=careers_volunteering"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-semibold text-nile transition hover:bg-nile hover:text-white"
+          >
+            <Mail aria-hidden className="size-4" />
+            {t("Contact the School Office", "تواصل مع إدارة المدرسة")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-14">

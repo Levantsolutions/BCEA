@@ -9,6 +9,8 @@ import type {
   SadaqahTier,
 } from "@/types/bcea";
 import { CURRICULUM_MODULES, CURRICULUM_TRACK_LABELS } from "@/data/curriculum";
+import { OPEN_POSITIONS } from "@/data/careers";
+import { LAUNCH_FLAGS } from "@/config/siteConfig";
 import { BOARD_MEMBERS, FACULTY_MEMBERS } from "@/data/team";
 
 export type PublicSearchCategory =
@@ -66,72 +68,66 @@ const STATIC_PUBLIC_FAQS_AND_POLICIES: PublicSearchItem[] = [
   {
     id: "pub-faq-bc-credit",
     category: "Curriculum",
-    titleEn: "BC Ministry Accredited High School Credit Arabic (Grades 10–12)",
-    titleAr: "ساعات الثانوية المعتمدة للغة العربية في كولومبيا البريطانية",
-    snippetEn: "Earn official BC Ministry of Education external language credits (Arabic 10, 11, and 12) recognized on high school transcripts and university admissions.",
-    snippetAr: "احصل على ساعات معتمدة رسمياً من وزارة التعليم في كولومبيا البريطانية للغة العربية للصفوف ١٠–١٢.",
+    titleEn: "Grade 11 BC Ministry Accredited Arabic Credit",
+    titleAr: "معادلة الصف الحادي عشر المعتمدة للغة العربية في كولومبيا البريطانية",
+    snippetEn: "Students in Grades 9–12 prepare for official BC Ministry of Education Grade 11 Arabic second-language equivalency credit recognized by BC school boards and universities.",
+    snippetAr: "يستعد طلاب الصفوف ٩–١٢ لاجتياز معادلة اللغة الثانية للصف الحادي عشر المعتمدة من وزارة التعليم في كولومبيا البريطانية.",
     href: "/about/curriculum",
-    keywords: "bc credit high school ministry transcript grade 10 11 12 university equivalency accreditation",
+    keywords: "bc credit high school ministry transcript grade 11 equivalency accreditation arabic",
   },
   {
     id: "pub-faq-register",
     category: "FAQ",
     titleEn: "Online Student Registration · 2026–2027 Academic Year",
     titleAr: "التسجيل الإلكتروني للطلاب للعام الدراسي ٢٠٢٦–٢٠٢٧",
-    snippetEn: "Enroll K–12 students, BC High School Credit learners, Quran students, or Adult Arabic learners in 4 guided steps.",
-    snippetAr: "سجّل أبناءك في برامج الروضة–١٢ أو ساعات الثانوية المعتمدة أو القرآن أو برنامج الكبار في ٤ خطوات.",
+    snippetEn: "Enroll multiple children in K–12 Arabic, Grade 11 BC Credit preparation, Quran & Islamic Studies, or our Adult Program with explicit photo consent and emergency contacts.",
+    snippetAr: "سجّل أبناءك في برامج اللغة العربية أو مسار الساعات المعتمدة أو القرآن أو برنامج الكبار مع موافقة التصوير وبيانات الطوارئ.",
     href: "/register",
-    keywords: "register apply enrollment registration tuition fee sibling placement 2026 2027",
+    keywords: "register apply enrollment registration tuition fee sibling placement 2026 2027 multi child",
   },
   {
     id: "pub-policy-conf",
     category: "FAQ",
     titleEn: "Confidentiality, BC PIPA Privacy & Media Consent Policy",
     titleAr: "سياسة السرية والخصوصية وموافقة التصوير",
-    snippetEn: "BC PIPA compliant family privacy, zero behavioral tracking cookies, and strict student photo consent standards.",
-    snippetAr: "الامتثال لقانون الخصوصية في كولومبيا البريطانية وحماية بيانات الأسر وموافقة التصوير.",
+    snippetEn: "BC PIPA aligned family privacy, explicit Yes/No student photo consent, and Privacy Officer contact details.",
+    snippetAr: "الالتزام بقانون الخصوصية في كولومبيا البريطانية وموافقة التصوير وبيانات مسؤول الخصوصية.",
     href: "/about/confidentiality",
-    keywords: "privacy confidentiality pipa consent policy cookies attendance code of conduct",
+    keywords: "privacy confidentiality pipa consent policy officer attendance code of conduct",
   },
+  ...(OPEN_POSITIONS.length > 0
+    ? [
+        {
+          id: "pub-careers",
+          category: "FAQ" as const,
+          titleEn: "Careers, Sunday Faculty & Volunteer Teaching",
+          titleAr: "الوظائف والتدريس والتطوع في الأكاديمية",
+          snippetEn: "Apply to teach Arabic, Quran & Tajweed, or Islamic Studies on Sundays in Surrey, BC.",
+          snippetAr: "تقدّم للتدريس أو التطوع في اللغة العربية والقرآن والدراسات الإسلامية في سري.",
+          href: "/careers",
+          keywords: "careers jobs teacher educator volunteer hiring apply teach arabic quran",
+        },
+      ]
+    : []),
   {
-    id: "pub-careers",
-    category: "FAQ",
-    titleEn: "Careers, Sunday Faculty & Volunteer Teaching",
-    titleAr: "الوظائف والتدريس والتطوع في الأكاديمية",
-    snippetEn: "Apply to teach Arabic, Quran & Tajweed, or Islamic Studies on Sundays in Surrey, BC.",
-    snippetAr: "تقدّم للتدريس أو التطوع في اللغة العربية والقرآن والدراسات الإسلامية في سري.",
-    href: "/careers",
-    keywords: "careers jobs teacher educator volunteer hiring apply teach arabic quran",
-  },
-  {
-    id: "pub-sadaqah",
+    id: "pub-support-school",
     category: "Partner",
-    titleEn: "Sadaqah Jariyah · Sponsor a Student & Classroom Library",
-    titleAr: "صندوق الصدقة الجارية · اكفل طالباً وادعم مكتبة الفصل",
-    snippetEn: "Contribute toward confidential tuition bursaries, Annual Quran Competition awards, and Arabic classroom libraries.",
-    snippetAr: "ساهم في المنح الدراسية السرية وجوائز مسابقة القرآن ومكتبات الفصول العربية.",
+    titleEn: "Support Our School · General Giving & Tuition Fund Program",
+    titleAr: "دعم الأكاديمية · الدعم العام وبرنامج دعم الرسوم",
+    snippetEn: "Contribute toward General Giving or the confidential Tuition Fund Program. Official payment receipts are issued; BCEA does not issue charitable tax receipts.",
+    snippetAr: "ساهم في الدعم العام للأكاديمية أو برنامج دعم الرسوم الطلابية. يُصدر إيصال دفع رسمي فقط ولا تصدر إيصالات ضريبية.",
     href: "/support",
-    keywords: "sadaqah jariyah donate charity bursary scholarship endowment takaful sponsor student",
+    keywords: "support school donate general giving tuition fund bursary scholarship sponsor student",
   },
   {
-    id: "pub-bazaar",
-    category: "Event",
-    titleEn: "Surrey Family Bulletin, Ramadan & Eid Bazaar Vendor Stalls",
-    titleAr: "لوحة الأسر وورش العمل وبازار رمضان والعيد",
-    snippetEn: "Book a vetted local vendor booth for our community bazaar, explore family workshops, and browse trusted halal services.",
-    snippetAr: "احجز طاولة عارض في بازار رمضان والعيد واستكشف ورش العمل ودليل الخدمات المحلية.",
-    href: "/community",
-    keywords: "bazaar ramadan eid vendor stall booth workshop calligraphy halal directory surrey",
-  },
-  {
-    id: "pub-learn-hub",
-    category: "Resource",
-    titleEn: "Daily Arabic Word, 60-Second Program Matcher & Trivia",
-    titleAr: "كلمة اليوم العربية ومستشار البرامج والمسابقة الثقافية",
-    snippetEn: "Practice voweled Arabic vocabulary, match your child to the right BCEA track in 60 seconds, and test your knowledge.",
-    snippetAr: "تعلّم كلمة عربية يومية بالتشكيل واكتشف المسار الأنسب لطالبك خلال ٦٠ ثانية.",
-    href: "/learn",
-    keywords: "daily word matcher diagnostic quiz trivia interactive arabic vocabulary audio",
+    id: "pub-news-newsletter",
+    category: "News",
+    titleEn: "News & Newsletter · School Newsletter Archive",
+    titleAr: "الأخبار والنشرة · أرشيف النشرة المدرسية",
+    snippetEn: "Read the latest School Newsletter, browse past issues, and read optional school stories from BC Egyptian Academy.",
+    snippetAr: "اقرأ أحدث أعداد النشرة المدرسية وتصفح الأرشيف وأخبار الأكاديمية المصرية.",
+    href: "/news",
+    keywords: "news newsletter school newsletter archive stories updates subscribe",
   },
 ];
 
@@ -221,21 +217,23 @@ export function buildPublicSearchIndex(sources: PublicSearchSources): PublicSear
       });
     });
 
-  // Published Digital Study Packs ONLY
-  sources.studyPacks
-    .filter((pk) => pk.status === "published")
-    .forEach((pk) => {
-      index.push({
-        id: `pack-${pk.id}`,
-        category: "Resource",
-        titleEn: pk.title.en,
-        titleAr: pk.title.ar,
-        snippetEn: `${pk.price_cad > 0 ? `$${pk.price_cad} CAD` : "Free Printable"} · ${pk.description.en}`,
-        snippetAr: `${pk.price_cad > 0 ? `$${pk.price_cad} كندي` : "مجاني"} · ${pk.description.ar}`,
-        href: "/resources",
-        keywords: `${pk.title.en} ${pk.title.ar} ${pk.description.en} study pack pdf tajweed exam`,
+  // Published Digital Study Packs ONLY (when enabled)
+  if (LAUNCH_FLAGS.studyPacksEnabled) {
+    sources.studyPacks
+      .filter((pk) => pk.status === "published")
+      .forEach((pk) => {
+        index.push({
+          id: `pack-${pk.id}`,
+          category: "Resource",
+          titleEn: pk.title.en,
+          titleAr: pk.title.ar,
+          snippetEn: `${pk.price_cad > 0 ? `$${pk.price_cad} CAD` : "Free Printable"} · ${pk.description.en}`,
+          snippetAr: `${pk.price_cad > 0 ? `$${pk.price_cad} كندي` : "مجاني"} · ${pk.description.ar}`,
+          href: "/resources",
+          keywords: `${pk.title.en} ${pk.title.ar} ${pk.description.en} study pack pdf tajweed exam`,
+        });
       });
-    });
+  }
 
   // Published Student Learning Activities / Games ONLY
   sources.arcadeGames
@@ -280,7 +278,7 @@ export function buildPublicSearchIndex(sources: PublicSearchSources): PublicSear
         snippetEn: `$${t.suggested_cad} CAD · ${t.description_en}`,
         snippetAr: `$${t.suggested_cad} كندي · ${t.description_ar}`,
         href: "/support",
-        keywords: `${t.title_en} ${t.title_ar} ${t.description_en} sadaqah endowment`,
+        keywords: `${t.title_en} ${t.title_ar} ${t.description_en} support school general giving tuition fund`,
       });
     });
 

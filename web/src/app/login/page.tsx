@@ -46,8 +46,8 @@ const DEMO_ROLES: Array<{
     role: "website_manager",
     email: "webmanager@bcegyptianacademy.org",
     desc: {
-      en: "Granular Analytics, CMS Studio, Sponsors, Newsletter & Study Packs.",
-      ar: "التحليلات واستوديو المحتوى والرعاة والنشرة وحزم الدراسة.",
+      en: "Granular Analytics, CMS Studio, Sponsors & School Newsletter.",
+      ar: "التحليلات واستوديو المحتوى والرعاة والنشرة المدرسية.",
     },
     icon: <FileEdit className="size-4 text-emerald" />,
   },

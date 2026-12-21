@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/siteConfig";
 import { T } from "@/lib/i18n/LocaleProvider";
 import { PageHero, Section } from "@/components/ui/Section";
+import { PrivacyOfficerCard } from "@/components/about/PrivacyOfficerCard";
 import { PrintButton } from "./PrintButton";
 
 export const metadata: Metadata = {
@@ -33,16 +32,16 @@ const SECTIONS = [
     id: "media-consent",
     title: { en: "3. Photo, Video & Gallery Media Consent Policy", ar: "٣. سياسة موافقة الصور والفيديو ومعرض المدرسة" },
     body: {
-      en: "Every parent or guardian selects an explicit photo/media consent preference during registration. We never publish identifying student photos without consent verification. If you see a photo in our campus gallery that you would like blurred or removed, contact our Privacy Officer and it will be addressed promptly.",
-      ar: "يختار كل ولي أمر تفضيله بشأن التصوير بوضوح أثناء التسجيل. لا ننشر صوراً تعريفية للطلاب دون تحقق من الموافقة. وفي حال رغبتم في طمس أو إزالة أي صورة من المعرض، يرجى مراسلة مسؤول الخصوصية ليتم ذلك فوراً.",
+      en: "Every parent or guardian selects an explicit Yes or No photo consent choice per child during registration. Teachers maintain a classroom 'No photos' list, and we review older campus and event photos before publication. If you see a photo you would like blurred or removed, contact our Privacy Officer and it will be addressed promptly.",
+      ar: "يختار كل ولي أمر خياراً صريحاً (نعم أو لا) لموافقة التصوير لكل طالب أثناء التسجيل، ويحتفظ المعلمون بقائمة عدم التصوير لكل فصل مع مراجعة الصور القديمة قبل النشر. وفي حال رغبتم في طمس أو إزالة أي صورة، يرجى مراسلة مسؤول الخصوصية ليتم ذلك فوراً.",
     },
   },
   {
     id: "analytics-privacy",
-    title: { en: "4. Website, Newsletter & Sponsor Analytics Privacy", ar: "٤. خصوصية الموقع والنشرة وتحليلات الرعاة" },
+    title: { en: "4. Cookie-Free Website & Newsletter Privacy", ar: "٤. خصوصية الموقع الخالي من ملفات التتبع والنشرة المدرسية" },
     body: {
-      en: "We do NOT use third-party behavioral ad trackers, tracking pixels or cross-site cookies. Community Partner impressions and clicks are counted as anonymous aggregate totals only. Newsletter subscriptions are strictly opt-in, segmented by your chosen interests, and offer one-click unsubscription at any time.",
-      ar: "لا نستخدم أدوات تتبع إعلانية سلوكية أو ملفات تعريف ارتباط خارجية. تُحسب مشاهدات ونقرات شركاء المجتمع كإجماليات مجهولة تماماً. الاشتراك في النشرة البريدية اختياري بالكامل مع إمكانية الإلغاء بنقرة واحدة.",
+      en: "We use privacy-first, cookie-free aggregate analytics and do NOT use third-party behavioral ad trackers, tracking pixels, or cross-site cookies. School Newsletter subscriptions are strictly opt-in and offer one-click unsubscription at any time.",
+      ar: "نستخدم قياسات إجمالية خالية من ملفات التتبع دون أي أدوات تتبع إعلانية سلوكية أو ملفات تعريف ارتباط خارجية. الاشتراك في النشرة المدرسية اختياري بالكامل مع إمكانية الإلغاء بنقرة واحدة في أي وقت.",
     },
   },
   {
@@ -56,8 +55,6 @@ const SECTIONS = [
 ];
 
 export default function ConfidentialityPage() {
-  const privacyEmail = siteConfig.tokens.PRIVACY_OFFICER_EMAIL.value ?? "administration@bcegyptianacademy.org";
-
   return (
     <>
       <PageHero
@@ -109,31 +106,7 @@ export default function ConfidentialityPage() {
               </section>
             ))}
 
-            <div className="card border-gold/40 bg-sand-50 p-6">
-              <h3 className="font-display text-lg font-bold text-nile">
-                <T en="Privacy Officer Contact" ar="التواصل مع مسؤول الخصوصية" />
-              </h3>
-              <p className="mt-2 text-sm text-ink-2">
-                <T
-                  en="For record inquiries, photo removal requests, or privacy questions, email:"
-                  ar="لاستفسارات السجلات أو طلبات إزالة الصور أو أسئلة الخصوصية، راسلنا على:"
-                />{" "}
-                <a
-                  href={`mailto:${privacyEmail}`}
-                  className="font-semibold text-emerald underline-offset-4 hover:underline"
-                >
-                  {privacyEmail}
-                </a>
-              </p>
-              <div className="mt-4">
-                <Link
-                  href="/contact?topic=general_office"
-                  className="text-sm font-semibold text-gold-600 hover:text-nile"
-                >
-                  <T en="Or send a message via Contact Us →" ar="أو أرسل رسالة عبر صفحة اتصل بنا ←" />
-                </Link>
-              </div>
-            </div>
+            <PrivacyOfficerCard />
           </article>
         </div>
       </Section>

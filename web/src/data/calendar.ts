@@ -34,8 +34,8 @@ export const CALENDAR_EVENTS: CalendarEvent[] = [
     event_id: "evt-2026-bc-mock",
     title: { en: "BC Credit Arabic Diagnostic Mock Exam", ar: "الاختبار التجريبي الأول لساعات الثانوية المعتمدة" },
     description: {
-      en: "Mid-term reading, writing and listening readiness check for Grade 9–12 credit-track students.",
-      ar: "تقييم نصفي في القراءة والكتابة والاستماع لطلاب مسار ساعات الثانوية المعتمدة.",
+      en: "Mid-term reading, writing and listening readiness check for students preparing for the Grade 11 Arabic equivalency exam.",
+      ar: "تقييم نصفي في القراءة والكتابة والاستماع للطلاب المستعدين لامتحان معادلة الصف الحادي عشر في BC.",
     },
     category: "bc_credit_exam",
     start_datetime: "2026-11-29T11:00:00-08:00",

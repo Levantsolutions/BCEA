@@ -867,7 +867,7 @@ export function HeaderFooterEditor({
 
           <div className="card flex flex-wrap items-center justify-between gap-3 bg-canvas/70 p-4 text-xs">
             <p className="text-ink-2">
-              Looking for AlAdhan Prayer API, AI Connectors, Resend/EmailJS, or Visual Workflows?
+              Looking for MailerLite, Google Sheets, Resend, AI Connectors, or Visual Workflows?
             </p>
             <Link
               href="/admin/integrations"

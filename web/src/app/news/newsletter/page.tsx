@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { NewsletterClient } from "./NewsletterClient";
 
 export const metadata: Metadata = {
-  title: "Newsletter Hub & Archive",
+  title: "School Newsletter & Archive",
   description:
-    "Subscribe to the BC Egyptian Academy weekly Surrey Family Bulletin, segmented for K–12 parents, high school credit students, adult learners and community sponsors.",
+    "Subscribe to the monthly BC Egyptian Academy School Newsletter and browse past issues for Surrey families, Grade 11 BC Arabic Credit students, adult learners, and community sponsors.",
 };
 
 export default function NewsletterPage() {

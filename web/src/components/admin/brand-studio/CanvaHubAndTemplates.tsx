@@ -16,7 +16,7 @@ export function CanvaBrandHubTab({ onToast }: { onToast: (msg: string) => void }
     { name: "BCEA Deep Teal", hex: brand.colors.secondary, role: "Official Logo Teal · Primary brand accent & links (10%)" },
     { name: "Alexandria Leaf", hex: brand.colors.leaf, role: "Official Crest Green · Micro-accents & live status dots" },
     { name: "Burnished Gold", hex: brand.colors.accent, role: "Academic Gold · Primary CTAs, BC Credit seals & Gold Sponsors" },
-    { name: "Oasis Emerald", hex: brand.colors.emerald, role: "Active Emerald · Enrollment-open pills & prayer highlights" },
+    { name: "Oasis Emerald", hex: brand.colors.emerald, role: "Active Emerald · Enrollment-open pills & verification" },
     { name: "Warm Alabaster", hex: brand.colors.canvas, role: "Editorial Canvas · Primary light paper surface (60%)" },
     { name: "Pure Ivory White", hex: brand.colors.surface, role: "Elevated Surface · Bento cards & forms" },
     { name: "Sandstone Hairline", hex: brand.colors.sandstone, role: "Structural Divider · 1px subtle card borders & rules" },
@@ -289,8 +289,8 @@ export function StarterTemplatesTab() {
                   <img src={brand.logos.main} alt="BCEA" className="h-6 w-auto object-contain" />
                 </span>
                 <div className="text-end">
-                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.15em] text-gold">Weekly Family Newsletter</p>
-                  <p lang="ar" dir="rtl" className="font-ar text-xs text-white">النشرة الأسبوعية للأكاديمية</p>
+                  <p className="text-[0.62rem] font-bold uppercase tracking-[0.15em] text-gold">School Newsletter</p>
+                  <p lang="ar" dir="rtl" className="font-ar text-xs text-white">النشرة المدرسية للأكاديمية</p>
                 </div>
               </div>
               <div className="flex items-center justify-between border-t border-sand bg-white px-5 py-2.5 text-[0.7rem] text-ink-2">

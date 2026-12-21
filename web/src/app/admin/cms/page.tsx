@@ -28,6 +28,7 @@ import type {
   PublishStatus,
 } from "@/types/bcea";
 import { useAuth } from "@/context/AuthContext";
+import { LAUNCH_FLAGS } from "@/config/siteConfig";
 import { useAdminSearch } from "@/context/AdminSearchContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
@@ -46,14 +47,14 @@ const COLLECTIONS: Array<{ key: CmsCollectionKey; label: string }> = [
   { key: "hero_slides", label: "Hero Slides" },
   { key: "marquee", label: "Partners & Marquee" },
   { key: "grades", label: "Grades & Levels" },
-  { key: "sponsor_plans", label: "Sponsor & Sadaqah Plans" },
-  { key: "news", label: "News Articles" },
+  { key: "sponsor_plans", label: "Sponsor & Support Plans" },
+  { key: "news", label: "School Stories (Optional · /news)" },
   { key: "pages", label: "Hero Copy" },
   { key: "programs", label: "Programs" },
   { key: "arcade_games", label: "Games" },
   { key: "gallery", label: "Gallery" },
   { key: "sponsors", label: "Active Sponsors" },
-  { key: "study_packs", label: "Study Packs" },
+  ...(LAUNCH_FLAGS.studyPacksEnabled ? [{ key: "study_packs" as const, label: "Study Packs" }] : []),
   { key: "settings", label: "Header & Footer" },
 ];
 
@@ -362,8 +363,8 @@ export default function CmsStudioPage() {
       requiredPermission="cms:manage"
       title={{ en: "100% No-Code Site & Content Studio", ar: "استوديو إدارة الموقع والمحتوى بدون كود" }}
       subtitle={{
-        en: "Edit Hero Carousel Slides, Grades, Sponsor Pricing Plans, Sadaqah Jariyah, News, Games, Social Links & Adhan settings without touching code.",
-        ar: "تحكم كامل في صور الواجهة، الصفوف، باقات الرعاية، الصدقة الجارية، الأخبار، الألعاب، الروابط الاجتماعية وإعدادات الأذان.",
+        en: "Edit Hero Carousel Slides, Grades, Sponsor & Support Plans, School Stories, Games, Header & Footer without touching code.",
+        ar: "تحكم كامل في صور الواجهة، الصفوف، باقات الرعاية والدعم، أخبار المدرسة، الألعاب، والقوائم والتذييل.",
       }}
     >
       {toast && (
@@ -467,9 +468,19 @@ export default function CmsStudioPage() {
                 <p className="mt-3 font-display text-lg font-bold text-nile">
                   {t("Select an item on the left or click + to create", "اختر عنصراً من القائمة أو اضغط + للإضافة")}
                 </p>
+                {collection === "news" && (
+                  <p className="mt-2 max-w-md text-xs leading-relaxed text-ink-2">
+                    Tip: Publish a School Story here whenever you want a &ldquo;Read more&rdquo; link from the MailerLite School Newsletter (`https://bcegyptianacademy.org/news?story=your-slug`).
+                  </p>
+                )}
               </div>
             ) : (
               <div className="space-y-5">
+                {collection === "news" && (
+                  <div className="rounded-xl border border-teal/25 bg-teal-50/50 px-4 py-2.5 text-xs text-nile">
+                    <strong>School Stories (Optional · /news):</strong> Published stories appear below the MailerLite School Newsletter archive and can be linked directly with <code className="font-mono text-teal">/news?story={slug || "your-slug"}</code>.
+                  </div>
+                )}
                 {/* 3-State Workflow Toolbar */}
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-sand bg-canvas p-3">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-nile">

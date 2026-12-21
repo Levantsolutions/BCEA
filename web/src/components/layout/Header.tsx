@@ -21,7 +21,6 @@ import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { DEFAULT_ROUTE_FOR_ROLE, ROLE_LABELS, useAuth } from "@/context/AuthContext";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { BrandLogo } from "./BrandMark";
-import { HeaderAdhanPill } from "@/components/adhan/AdhanWidget";
 
 export function Header() {
   const { locale, toggleLocale, t } = useLocale();
@@ -116,7 +115,6 @@ export function Header() {
                 <span aria-hidden className="size-1.5 rounded-full bg-leaf" />
                 <span>{locale === "ar" ? hc.termStatusAr : hc.termStatusEn}</span>
               </span>
-              <HeaderAdhanPill />
             </div>
 
             <div className="flex shrink-0 items-center gap-2">

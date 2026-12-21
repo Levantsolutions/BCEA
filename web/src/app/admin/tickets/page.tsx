@@ -8,9 +8,11 @@ import {
   Copy,
   ExternalLink,
   Inbox,
+  KeyRound,
   Mail,
   MessageSquareText,
   Phone,
+  RefreshCw,
   Search,
   Send,
   ShieldAlert,
@@ -62,11 +64,112 @@ export default function AdminTicketsInboxPage() {
   const [noteType, setNoteType] = useState<"reply" | "internal_note">("reply");
   const [noteText, setNoteText] = useState("");
   const [toast, setToast] = useState<string | null>(null);
+  const [adminKey, setAdminKey] = useState("");
+  const [remoteTickets, setRemoteTickets] = useState<VisitorSupportTicket[]>([]);
+  const [syncing, setSyncing] = useState(false);
+  const [syncMode, setSyncMode] = useState<"local" | "live" | "preview">("local");
 
   const flash = (msg: string) => {
     setToast(msg);
-    window.setTimeout(() => setToast(null), 3000);
+    window.setTimeout(() => setToast(null), 3500);
   };
+
+  const syncRemoteTickets = async () => {
+    if (!adminKey.trim()) {
+      flash("Enter TICKETS_ADMIN_KEY to sync live Supabase tickets.");
+      return;
+    }
+    setSyncing(true);
+    try {
+      const res = await fetch("/.netlify/functions/tickets?limit=100", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${adminKey.trim()}`,
+          Accept: "application/json",
+        },
+      });
+      if (res.status === 401) {
+        flash("Unauthorized: Invalid TICKETS_ADMIN_KEY.");
+        setSyncing(false);
+        return;
+      }
+      if (res.status === 404) {
+        setSyncMode("preview");
+        flash("Local preview active: Netlify Functions are not mounted here.");
+        setSyncing(false);
+        return;
+      }
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        mode?: "live" | "preview";
+        tickets?: Array<Record<string, unknown>>;
+        error?: string;
+      } | null;
+      if (!res.ok || !data?.ok) {
+        flash(data?.error || "Could not sync remote tickets.");
+        setSyncing(false);
+        return;
+      }
+      const mapped: VisitorSupportTicket[] = (data.tickets ?? []).map((row) => ({
+        ticketId: String(row.id ?? row.ticketId ?? ""),
+        visitorName: String(row.requester_name ?? row.visitorName ?? "Visitor"),
+        visitorEmail: String(row.requester_email ?? row.visitorEmail ?? ""),
+        visitorPhone: row.requester_phone ? String(row.requester_phone) : undefined,
+        preferredLocale: row.preferred_locale === "ar" ? "ar" : "en",
+        topic: String(row.category ?? row.topic ?? "General / Principal's Office"),
+        subject: String(row.subject ?? ""),
+        question: String(row.message ?? row.question ?? ""),
+        sourcePage: String(row.source ?? row.sourcePage ?? "/contact"),
+        chatTranscript: [],
+        status: (["open", "in_progress", "waiting_on_family", "resolved"].includes(
+          String(row.status),
+        )
+          ? row.status
+          : "open") as TicketStatus,
+        priority: row.priority === "high" ? "high" : "normal",
+        assignedTo: row.assigned_to ? String(row.assigned_to) : undefined,
+        staffNotes: Array.isArray(row.staff_notes) ? (row.staff_notes as VisitorSupportTicket["staffNotes"]) : [],
+        createdAt: String(row.created_at ?? new Date().toISOString()),
+        updatedAt: String(row.updated_at ?? new Date().toISOString()),
+      }));
+      setRemoteTickets(mapped);
+      setSyncMode(data.mode === "live" ? "live" : "preview");
+      flash(
+        data.mode === "live"
+          ? `Synced ${mapped.length} live ticket(s) from Netlify / Supabase.`
+          : "Connected cleanly (preview mode: SUPABASE_URL not yet set on server).",
+      );
+    } catch {
+      flash("Unable to reach /.netlify/functions/tickets in local static mode.");
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const patchRemoteTicket = async (
+    ticketId: string,
+    patch: Partial<{ status: TicketStatus; priority: TicketPriority; assignedTo?: string }>,
+  ) => {
+    if (!adminKey.trim()) return;
+    try {
+      await fetch("/.netlify/functions/tickets", {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${adminKey.trim()}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ id: ticketId, ...patch }),
+      });
+    } catch {
+      /* ignore in static preview */
+    }
+  };
+
+  const mergedTickets = useMemo(() => {
+    if (remoteTickets.length === 0) return tickets;
+    const seen = new Set(remoteTickets.map((r) => r.ticketId));
+    return [...remoteTickets, ...tickets.filter((t) => !seen.has(t.ticketId))];
+  }, [remoteTickets, tickets]);
 
   // Top summary KPI counts
   const counts = useMemo(() => {
@@ -74,18 +177,18 @@ export default function AdminTicketsInboxPage() {
     let inProgress = 0;
     let waiting = 0;
     let resolved = 0;
-    for (const tk of tickets) {
+    for (const tk of mergedTickets) {
       if (tk.status === "open") open++;
       else if (tk.status === "in_progress") inProgress++;
       else if (tk.status === "waiting_on_family") waiting++;
       else resolved++;
     }
     return { open, inProgress, waiting, resolved };
-  }, [tickets]);
+  }, [mergedTickets]);
 
   const filtered = useMemo(() => {
     const q = (search || adminQuery).trim().toLowerCase();
-    return tickets.filter((tk) => {
+    return mergedTickets.filter((tk) => {
       if (statusFilter !== "all" && tk.status !== statusFilter) return false;
       if (topicFilter !== "All topics" && tk.topic !== topicFilter) return false;
       if (priorityFilter !== "all" && tk.priority !== priorityFilter) return false;
@@ -96,10 +199,10 @@ export default function AdminTicketsInboxPage() {
       }
       return true;
     });
-  }, [tickets, statusFilter, topicFilter, priorityFilter, langFilter, search, adminQuery]);
+  }, [mergedTickets, statusFilter, topicFilter, priorityFilter, langFilter, search, adminQuery]);
 
   const activeTicket: VisitorSupportTicket | undefined =
-    filtered.find((t) => t.ticketId === selectedId) ?? filtered[0] ?? tickets[0];
+    filtered.find((t) => t.ticketId === selectedId) ?? filtered[0] ?? mergedTickets[0];
 
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
@@ -141,8 +244,8 @@ export default function AdminTicketsInboxPage() {
       requiredPermission="tickets:manage"
       title={{ en: "Visitor Questions & Tickets Inbox", ar: "صندوق استفسارات وتذاكر الزوار" }}
       subtitle={{
-        en: "Manage follow-up inquiries submitted live from the public BCEA AI Assistant, inspect full chat transcripts, assign staff, and log replies.",
-        ar: "إدارة تذاكر المتابعة الواردة مباشرة من مساعد الأكاديمية العام ومراجعة سجل المحادثات وتعيين الموظفين.",
+        en: "Manage family inquiries from /contact and the assistant, receive instant admin email alerts via Resend, and optionally sync live Supabase tickets.",
+        ar: "إدارة استفسارات الأسر الواردة من صفحة التواصل والمساعد مع تنبيهات البريد الفوري وإمكانية المزامنة.",
       }}
     >
       {toast && (
@@ -151,6 +254,41 @@ export default function AdminTicketsInboxPage() {
           {toast}
         </div>
       )}
+
+      {/* Email Alert Status & Optional Remote Supabase/Netlify Sync Bar */}
+      <div className="card flex flex-wrap items-center justify-between gap-3 p-4 text-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-bold text-emerald">
+            <Mail className="size-3.5" />
+            Admin Email Alerts: Wired via Resend (POST /.netlify/functions/tickets)
+          </span>
+          <span className="rounded-full bg-canvas px-3 py-1 font-semibold text-ink-2 ring-1 ring-sand">
+            Inbox Mode: {syncMode === "live" ? "Live + Local" : "Local Preview + /contact"}
+          </span>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative">
+            <KeyRound className="pointer-events-none absolute start-2.5 top-1/2 size-3.5 -translate-y-1/2 text-ink-2" />
+            <input
+              type="password"
+              value={adminKey}
+              onChange={(e) => setAdminKey(e.target.value)}
+              placeholder="Optional TICKETS_ADMIN_KEY"
+              aria-label="Optional TICKETS_ADMIN_KEY for remote sync"
+              className="h-8 rounded-full border border-sand bg-canvas pe-3 ps-8 font-mono text-[0.72rem] text-nile"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => void syncRemoteTickets()}
+            disabled={syncing}
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-nile px-3.5 font-bold text-gold hover:bg-teal hover:text-white disabled:opacity-60"
+          >
+            <RefreshCw className={`size-3.5 ${syncing ? "animate-spin" : ""}`} />
+            Sync Remote
+          </button>
+        </div>
+      </div>
 
       {/* Top Executive Summary Strip */}
       <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
@@ -337,7 +475,9 @@ export default function AdminTicketsInboxPage() {
                     aria-label="Update ticket status"
                     value={activeTicket.status}
                     onChange={(e) => {
-                      updateTicket(activeTicket.ticketId, { status: e.target.value as TicketStatus });
+                      const nextStatus = e.target.value as TicketStatus;
+                      updateTicket(activeTicket.ticketId, { status: nextStatus });
+                      void patchRemoteTicket(activeTicket.ticketId, { status: nextStatus });
                       flash(`Updated ${activeTicket.ticketId} status.`);
                     }}
                     className="h-8 rounded-lg border border-sand bg-canvas px-2.5 text-xs font-bold text-nile"
@@ -353,6 +493,7 @@ export default function AdminTicketsInboxPage() {
                     onClick={() => {
                       const nextP: TicketPriority = activeTicket.priority === "high" ? "normal" : "high";
                       updateTicket(activeTicket.ticketId, { priority: nextP });
+                      void patchRemoteTicket(activeTicket.ticketId, { priority: nextP });
                       flash(`Set priority to ${nextP.toUpperCase()}.`);
                     }}
                     className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-bold ${
@@ -372,6 +513,7 @@ export default function AdminTicketsInboxPage() {
                       value={activeTicket.assignedTo ?? ""}
                       onChange={(e) => {
                         updateTicket(activeTicket.ticketId, { assignedTo: e.target.value });
+                        void patchRemoteTicket(activeTicket.ticketId, { assignedTo: e.target.value });
                         flash(`Assigned ticket to ${e.target.value}.`);
                       }}
                       className="bg-transparent text-xs font-semibold text-nile focus:outline-none"

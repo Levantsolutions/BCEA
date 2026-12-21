@@ -6,6 +6,7 @@ import { CheckCircle2, Clock, Loader2, Mail, MapPin, Phone } from "lucide-react"
 import { siteConfig, telHref } from "@/config/siteConfig";
 import { ContactSubmissionSchema, type ContactTopic } from "@/lib/schemas";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
+import { usePlatformData } from "@/context/PlatformDataContext";
 import { Accordion } from "@/components/ui/Accordion";
 import {
   FormAlert,
@@ -14,7 +15,6 @@ import {
   SelectField,
   TextArea,
   TextField,
-  postJson,
   validate,
   type FieldErrors,
 } from "@/components/ui/Form";
@@ -49,16 +49,16 @@ const FAQS = [
     id: "f3",
     q: { en: "Which Arabic stream should my child join?", ar: "أي مسار لغة عربية يناسب طفلي؟" },
     a: {
-      en: "Choose Program #1 (Arabic-only immersion) for fluent speakers or Program #2 (bilingual Arabic/English support) for learners building vocabulary. You can also try our 60-Second Matcher in the Interactive Hub.",
-      ar: "اختر البرنامج ١ (انغماس كامل) للمتحدثين بطلاقة أو البرنامج ٢ (ثنائي اللغة) لبناء المفردات. كما يمكنك تجربة مستشار الاختيار خلال ٦٠ ثانية.",
+      en: "Choose Program #1 (Arabic-only immersion) for fluent speakers or Program #2 (bilingual Arabic/English support) for learners building vocabulary. Not sure which level? Our teachers assess new students on the first day and place them in the right class.",
+      ar: "اختر البرنامج ١ (انغماس كامل) للمتحدثين بطلاقة أو البرنامج ٢ (ثنائي اللغة) لبناء المفردات. هل أنت غير متأكد من المستوى المناسب؟ يقيّم معلمونا الطلاب الجدد في اليوم الأول ويضعونهم في الفصل المناسب.",
     },
   },
   {
     id: "f4",
-    q: { en: "Do you offer a sibling discount?", ar: "هل يتوفر خصم للإخوة؟" },
+    q: { en: "How do I register multiple children?", ar: "كيف أسجّل أكثر من طفل؟" },
     a: {
-      en: "Yes, indicate enrolled siblings on Step 3 of the registration form so the school office can confirm sibling discount eligibility.",
-      ar: "نعم، حدّد خيار الإخوة في الخطوة الثالثة من نموذج التسجيل ليؤكد المكتب قيمة الخصم.",
+      en: "Use the '+ Add Another Child' button on Step 2 of our online registration form to include every child in one family submission.",
+      ar: "استخدم زر '+ إضافة طالب آخر' في الخطوة الثانية من نموذج التسجيل لإدراج جميع الأبناء في طلب واحد.",
     },
   },
   {
@@ -81,6 +81,7 @@ const FAQS = [
 
 export function ContactClient() {
   const { t, locale } = useLocale();
+  const { createTicket } = usePlatformData();
   const params = useSearchParams();
   const initialTopic = params.get("topic") ?? undefined;
   const validTopic = TOPIC_OPTIONS.some((o) => o.value === initialTopic)
@@ -95,10 +96,20 @@ export function ContactClient() {
   const [hp, setHp] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [refId, setRefId] = useState("");
+
+  const topicLabelMap: Record<ContactTopic, string> = {
+    admissions: "Admissions & Grades",
+    bc_high_school_credit: "BC High School Credit",
+    sponsorship_advertising: "Sponsorship & Partners",
+    careers_volunteering: "General / Principal's Office",
+    general_office: "General / Principal's Office",
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMsg(null);
     const v = validate(ContactSubmissionSchema, {
       topic,
       full_name: name,
@@ -113,15 +124,60 @@ export function ContactClient() {
     }
     setErrors({});
     setStatus("sending");
-    const r = await postJson<{ inquiry_id: string }>("/api/contact", {
-      ...v.data,
-      company_website: hp,
-    });
-    if (!r.ok) {
-      setStatus("error");
-      return;
+
+    const trimmedMsg = v.data.message.trim();
+    const subjectLine = trimmedMsg.length > 70 ? `${trimmedMsg.slice(0, 67)}...` : trimmedMsg;
+    let ticketRef = "";
+
+    try {
+      const res = await fetch("/.netlify/functions/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: topicLabelMap[v.data.topic],
+          full_name: v.data.full_name,
+          email: v.data.email,
+          phone_number: v.data.phone_number ?? null,
+          subject: subjectLine,
+          message: trimmedMsg,
+          preferred_locale: v.data.preferred_locale,
+          source_page: "/contact",
+          company_website: hp,
+        }),
+      });
+
+      if (res.status !== 404) {
+        const payload = (await res.json().catch(() => null)) as {
+          ok?: boolean;
+          ticketId?: string;
+          inquiry_id?: string;
+          error?: string;
+        } | null;
+
+        if (!res.ok || !payload?.ok) {
+          setErrorMsg(payload?.error || t(NETWORK_ERROR));
+          setStatus("error");
+          return;
+        }
+        ticketRef = payload.ticketId || payload.inquiry_id || "";
+      }
+    } catch {
+      // Static preview fallback when Netlify Functions are not mounted
     }
-    setRefId(r.data.inquiry_id);
+
+    const localTicket = createTicket({
+      visitorName: v.data.full_name,
+      visitorEmail: v.data.email,
+      visitorPhone: v.data.phone_number ?? undefined,
+      preferredLocale: v.data.preferred_locale,
+      topic: topicLabelMap[v.data.topic],
+      subject: subjectLine,
+      question: trimmedMsg,
+      sourcePage: "/contact",
+      chatTranscript: [],
+    });
+
+    setRefId(ticketRef || localTicket.ticketId);
     setStatus("done");
   };
 
@@ -159,7 +215,7 @@ export function ContactClient() {
                 </h2>
               </div>
 
-              {status === "error" && <FormAlert tone="error">{t(NETWORK_ERROR)}</FormAlert>}
+              {status === "error" && <FormAlert tone="error">{errorMsg || t(NETWORK_ERROR)}</FormAlert>}
 
               <SelectField
                 required

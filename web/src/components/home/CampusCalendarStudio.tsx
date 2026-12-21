@@ -67,20 +67,31 @@ function eventPhoto(evt: CalendarEvent): string {
 const WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const WEEKDAYS_AR = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
 
+const TZ = "America/Vancouver";
+
 function parseYMD(iso: string) {
   const d = new Date(iso);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: TZ,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(d);
+  const getNum = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find((p) => p.type === type)?.value ?? 0);
+
   return {
-    year: d.getFullYear(),
-    month: d.getMonth(), // 0-11
-    day: d.getDate(),
-    weekdayShort: d.toLocaleDateString("en-CA", { weekday: "short" }).toUpperCase(),
-    monthShort: d.toLocaleDateString("en-CA", { month: "short" }).toUpperCase(),
-    timeStr: d.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" }),
+    year: getNum("year"),
+    month: Math.max(0, getNum("month") - 1), // 0-11
+    day: getNum("day"),
+    weekdayShort: d.toLocaleDateString("en-CA", { timeZone: TZ, weekday: "short" }).toUpperCase(),
+    monthShort: d.toLocaleDateString("en-CA", { timeZone: TZ, month: "short" }).toUpperCase(),
+    timeStr: d.toLocaleTimeString("en-CA", { timeZone: TZ, hour: "numeric", minute: "2-digit" }),
   };
 }
 
 /**
- * 03 · CAMPUS CALENDAR & SCHOOL EVENTS
+ * 02 · CAMPUS CALENDAR & SCHOOL EVENTS
  * Purpose-built 12-Col Split Calendar Studio:
  *  - Left (5 cols): Interactive Mini Monthly Calendar with color-coded event dots, month navigation & category filters
  *  - Right (7 cols): Featured Event Spotlight + Tactile Date-Tear Event Timeline synced live with Event Planner
@@ -117,10 +128,10 @@ export function CampusCalendarStudio() {
     initialFocus?.event_id ?? sortedEvents[0]?.event_id ?? "",
   );
   const [viewYear, setViewYear] = useState<number>(() =>
-    initialFocus ? new Date(initialFocus.start_datetime).getFullYear() : 2027,
+    initialFocus ? parseYMD(initialFocus.start_datetime).year : 2027,
   );
   const [viewMonth, setViewMonth] = useState<number>(() =>
-    initialFocus ? new Date(initialFocus.start_datetime).getMonth() : 0,
+    initialFocus ? parseYMD(initialFocus.start_datetime).month : 0,
   );
 
   const filteredEvents = useMemo(
@@ -138,12 +149,12 @@ export function CampusCalendarStudio() {
     [filteredEvents, featuredEvent],
   );
 
-  // Calendar grid calculation for viewYear / viewMonth
-  const firstDayOfMonth = new Date(viewYear, viewMonth, 1).getDay();
-  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-  const monthLabel = new Date(viewYear, viewMonth, 1).toLocaleDateString(
+  // Calendar grid calculation for viewYear / viewMonth (UTC-stable across SSR & client TZ)
+  const firstDayOfMonth = new Date(Date.UTC(viewYear, viewMonth, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(viewYear, viewMonth + 1, 0)).getUTCDate();
+  const monthLabel = new Date(Date.UTC(viewYear, viewMonth, 15, 12, 0, 0)).toLocaleDateString(
     locale === "ar" ? "ar-EG" : "en-CA",
-    { month: "long", year: "numeric" },
+    { timeZone: TZ, month: "long", year: "numeric" },
   );
 
   const eventsByDay = useMemo(() => {
@@ -160,9 +171,9 @@ export function CampusCalendarStudio() {
   }, [filteredEvents, viewYear, viewMonth]);
 
   const shiftMonth = (delta: number) => {
-    const next = new Date(viewYear, viewMonth + delta, 1);
-    setViewYear(next.getFullYear());
-    setViewMonth(next.getMonth());
+    const next = new Date(Date.UTC(viewYear, viewMonth + delta, 1));
+    setViewYear(next.getUTCFullYear());
+    setViewMonth(next.getUTCMonth());
   };
 
   const focusEvent = (evt: CalendarEvent) => {
@@ -194,7 +205,7 @@ export function CampusCalendarStudio() {
     <Section id="campus-calendar" tone="canvas" texture labelledBy="campus-calendar-heading">
       <SectionHeader
         id="campus-calendar-heading"
-        eyebrow={{ en: "03 · Campus Calendar & School Events", ar: "٠٣ · التقويم المدرسي والفعاليات" }}
+        eyebrow={{ en: "02 · Campus Calendar & School Events", ar: "٠٢ · التقويم المدرسي والفعاليات" }}
         title={{
           en: "Live Academic Calendar & Surrey Community Gatherings",
           ar: "التقويم الأكاديمي المباشر وفعاليات مجتمع سري",

@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowRight, MessageSquareText, Search, X } from "lucide-react";
+import { ArrowRight, Mail, MessageSquareText, Search, X } from "lucide-react";
+import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import {
@@ -87,6 +89,8 @@ function PublicSearchInputCore({
 }) {
   const router = useRouter();
   const { locale, t } = useLocale();
+  const { brand } = useBrandLibrary();
+  const showAiAssistant = brand.integrations.showPublicAiAssistant === true;
   const index = usePublicIndex();
 
   const [query, setQuery] = useState("");
@@ -257,27 +261,46 @@ function PublicSearchInputCore({
                 )}
               </p>
               <p className="text-xs text-ink-2">
-                {t(
-                  "Try searching for BC Credit, Adult Program, Calendar, Quran, Tuition, or ask our Admissions Assistant directly.",
-                  "جرّب البحث عن ساعات الثانوية، برنامج الكبار، التقويم، القرآن، أو اسأل المساعد الذكي مباشرة.",
-                )}
+                {showAiAssistant
+                  ? t(
+                      "Try searching for BC Credit, Adult Program, Calendar, Quran, Tuition, or ask our Admissions Assistant directly.",
+                      "جرّب البحث عن ساعات الثانوية، برنامج الكبار، التقويم، القرآن، أو اسأل المساعد الذكي مباشرة.",
+                    )
+                  : t(
+                      "Try searching for BC Credit, Adult Program, Calendar, Quran, or reach our Surrey school office directly.",
+                      "جرّب البحث عن ساعات الثانوية، برنامج الكبار، التقويم، القرآن، أو تواصل مع إدارة المدرسة مباشرة.",
+                    )}
               </p>
-              <button
-                type="button"
-                onClick={() => {
-                  const q = query.trim();
-                  setOpen(false);
-                  onSelectDone?.();
-                  triggerAssistantWithQuery(q);
-                }}
-                className="inline-flex h-9 items-center gap-2 rounded-full bg-nile px-4 text-xs font-bold text-gold transition hover:bg-teal hover:text-white"
-              >
-                <MessageSquareText className="size-3.5" />
-                {t(
-                  "Ask the BCEA AI Assistant instead",
-                  "اسأل مساعد الأكاديمية الذكي بدلاً من ذلك",
-                )}
-              </button>
+              {showAiAssistant ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const q = query.trim();
+                    setOpen(false);
+                    onSelectDone?.();
+                    triggerAssistantWithQuery(q);
+                  }}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-nile px-4 text-xs font-bold text-gold transition hover:bg-teal hover:text-white"
+                >
+                  <MessageSquareText className="size-3.5" />
+                  {t(
+                    "Ask the BCEA AI Assistant instead",
+                    "اسأل مساعد الأكاديمية الذكي بدلاً من ذلك",
+                  )}
+                </button>
+              ) : (
+                <Link
+                  href="/contact"
+                  onClick={() => {
+                    setOpen(false);
+                    onSelectDone?.();
+                  }}
+                  className="inline-flex h-9 items-center gap-2 rounded-full bg-nile px-4 text-xs font-bold text-gold transition hover:bg-teal hover:text-white"
+                >
+                  <Mail className="size-3.5" />
+                  {t("Contact the School Office", "تواصل مع إدارة المدرسة")}
+                </Link>
+              )}
             </div>
           )}
         </div>
@@ -294,7 +317,7 @@ export function HomepageSearchStrip() {
     { en: "BC High School Credit", ar: "ساعات الثانوية المعتمدة" },
     { en: "Adult Program", ar: "برنامج الكبار" },
     { en: "Quran", ar: "القرآن" },
-    { en: "Sadaqah Jariyah", ar: "الصدقة الجارية" },
+    { en: "Support Our School", ar: "دعم الأكاديمية" },
   ];
 
   return (
@@ -308,8 +331,8 @@ export function HomepageSearchStrip() {
             externalValue={chipQuery}
             onExternalValueConsumed={() => setChipQuery("")}
             placeholder={t(
-              "Search grades, BC High School Credit, events, curriculum, study packs, or FAQs…",
-              "ابحث عن الصفوف، ساعات الثانوية المعتمدة، الفعاليات، المنهج، أو الأسئلة الشائعة…",
+              "Search grades, Grade 11 BC Credit, events, curriculum, sponsors, or FAQs…",
+              "ابحث عن الصفوف، معادلة الصف ١١، الفعاليات، المنهج، الرعاة، أو الأسئلة الشائعة…",
             )}
           />
         </div>

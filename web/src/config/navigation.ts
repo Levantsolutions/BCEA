@@ -1,4 +1,5 @@
 import type { BilingualText } from "@/lib/i18n/locale";
+import { OPEN_POSITIONS } from "@/data/careers";
 
 export type NavLink = {
   href: string;
@@ -14,6 +15,23 @@ export type NavGroup = {
   children?: NavLink[];
   mega?: boolean;
 };
+
+const contactChildren: NavLink[] = [
+  {
+    href: "/contact",
+    label: { en: "Contact the Office", ar: "اتصل بالإدارة" },
+    description: { en: "Inquiry form, Surrey campus map & FAQs.", ar: "نموذج التواصل وخريطة سري والأسئلة الشائعة." },
+  },
+  ...(OPEN_POSITIONS.length > 0
+    ? [
+        {
+          href: "/careers",
+          label: { en: "Careers & Teaching", ar: "الوظائف والتدريس" },
+          description: { en: "Join our Sunday faculty & volunteer educators.", ar: "انضم إلى فريق المعلمين والمتطوعين." },
+        },
+      ]
+    : []),
+];
 
 export const mainNav: NavGroup[] = [
   { id: "home", label: { en: "Home", ar: "الرئيسية" }, href: "/" },
@@ -35,7 +53,7 @@ export const mainNav: NavGroup[] = [
       {
         href: "/about/curriculum",
         label: { en: "Curriculum & BC Credit", ar: "المنهج وساعات الثانوية" },
-        description: { en: "Milestones from Pre-K to Grade 12 & Adult Program.", ar: "معايير التعلّم من الروضة حتى الصف ١٢ وبرنامج الكبار." },
+        description: { en: "Milestones from Pre-K to Grade 12 & Grade 11 BC Arabic Credit.", ar: "معايير التعلّم من الروضة حتى الصف ١٢ ومعادلة الصف ١١." },
       },
       {
         href: "/about/gallery",
@@ -61,17 +79,12 @@ export const mainNav: NavGroup[] = [
       {
         href: "/programs",
         label: { en: "All Academic Programs", ar: "جميع البرامج الأكاديمية" },
-        description: { en: "K–12 Arabic, BC High School Credit, Quran & Adult Program.", ar: "العربية للروضة–١٢ وساعات الثانوية والقرآن وبرنامج الكبار." },
+        description: { en: "K–12 Arabic, Grade 11 BC Credit, Quran & Adult Program.", ar: "العربية للروضة–١٢ ومعادلة الصف ١١ والقرآن وبرنامج الكبار." },
       },
       {
         href: "/about/curriculum",
-        label: { en: "Grades & BC Ministry Credit", ar: "الصفوف وساعات الثانوية المعتمدة" },
-        description: { en: "Detailed grade-by-grade milestones & equivalency.", ar: "معايير كل صف دراسي ومعادلة الوزارة." },
-      },
-      {
-        href: "/resources",
-        label: { en: "Digital Study Packs", ar: "حزم الدراسة الرقمية" },
-        description: { en: "BC Credit prep, Tajweed guides & Arabic phrasebooks.", ar: "التحضير للامتحانات وأدلة التجويد والكتيبات." },
+        label: { en: "Grades & BC Ministry Credit", ar: "الصفوف ومعادلة وزارة التعليم" },
+        description: { en: "Detailed grade-by-grade milestones & Grade 11 equivalency.", ar: "معايير كل صف دراسي ومعادلة اللغة الثانية للصف ١١." },
       },
       {
         href: "/games",
@@ -83,23 +96,7 @@ export const mainNav: NavGroup[] = [
   {
     id: "news",
     label: { en: "News & Newsletter", ar: "الأخبار والنشرة" },
-    children: [
-      {
-        href: "/news",
-        label: { en: "Academy Newsroom", ar: "غرفة الأخبار" },
-        description: { en: "Stories, student spotlights & BC Credit updates.", ar: "أخبار الأكاديمية وإضاءات الطلاب." },
-      },
-      {
-        href: "/news/newsletter",
-        label: { en: "Weekly Newsletter & Archive", ar: "النشرة الأسبوعية والأرشيف" },
-        description: { en: "Segmented family digest & past issues.", ar: "النشرة الأسبوعية والأعداد السابقة." },
-      },
-      {
-        href: "/learn",
-        label: { en: "Daily Arabic & Track Matcher", ar: "كلمة اليوم ومستشار البرامج" },
-        description: { en: "Daily Arabic Word, 60-Second Matcher & Trivia.", ar: "كلمة اليوم ومستشار المسار والمسابقة." },
-      },
-    ],
+    href: "/news",
   },
   {
     id: "sponsors",
@@ -107,36 +104,20 @@ export const mainNav: NavGroup[] = [
     children: [
       {
         href: "/sponsors",
-        label: { en: "Community Partners & Tiers", ar: "شركاء المجتمع والباقات" },
-        description: { en: "Ethical Partner Charter, Bronze/Silver/Gold tiers.", ar: "الميثاق الأخلاقي وباقات الرعاية المجتمعية." },
+        label: { en: "Community Sponsors & Tiers", ar: "رعاة المجتمع والباقات" },
+        description: { en: "Bronze, Silver & Gold sponsorship packages & guidelines.", ar: "باقات الرعاية البرونزية والفضية والذهبية والإرشادات." },
       },
       {
         href: "/support",
-        label: { en: "Sadaqah Jariyah & Bursaries", ar: "صدقة جارية والمنح الطلابية" },
-        description: { en: "Sponsor a student, Quran prizes & classroom books.", ar: "كفالة طالب وجوائز القرآن ومكتبة الفصل." },
-      },
-      {
-        href: "/community",
-        label: { en: "Surrey Family Bulletin & Bazaar", ar: "لوحة الأسر وبازار العيد" },
-        description: { en: "Vetted halal services, workshops & vendor tables.", ar: "خدمات معتمدة وورش وبازار العيد." },
+        label: { en: "Support Our School", ar: "دعم الأكاديمية" },
+        description: { en: "General Giving & Tuition Fund Program.", ar: "الدعم العام وبرنامج دعم الرسوم الطلابية." },
       },
     ],
   },
   {
     id: "contact",
     label: { en: "Contact", ar: "تواصل" },
-    children: [
-      {
-        href: "/contact",
-        label: { en: "Contact the Office", ar: "اتصل بالإدارة" },
-        description: { en: "Smart topic router, Surrey campus map & FAQs.", ar: "توجيه الاستفسارات وخريطة سري والأسئلة الشائعة." },
-      },
-      {
-        href: "/careers",
-        label: { en: "Careers & Teaching", ar: "الوظائف والتدريس" },
-        description: { en: "Join our Sunday faculty & volunteer educators.", ar: "انضم إلى فريق المعلمين والمتطوعين." },
-      },
-    ],
+    children: contactChildren,
   },
 ];
 

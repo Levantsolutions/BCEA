@@ -12,7 +12,6 @@
   ContentAuditEntry,
   SchoolEventPlan,
 } from "@/types/bcea";
-import { NEWS_ARTICLES } from "./news";
 import { PROGRAMS } from "./programs";
 import { GALLERY_ITEMS } from "./gallery";
 import { DIGITAL_RESOURCES } from "./resources";
@@ -63,6 +62,8 @@ export const DEFAULT_BRAND_LIBRARY: BrandLibraryConfig = {
   },
   siteTokens: {
     PRINCIPAL_NAME: "",
+    PRIVACY_OFFICER_NAME: "Privacy Officer (Pending Board Confirmation)",
+    PRIVACY_OFFICER_EMAIL: "administration@bcegyptianacademy.org",
     TERM_DATES: "Sept 2026 – May 2027",
     TUITION_K12_ANNUAL: "",
     TUITION_BC_CREDIT: "",
@@ -252,77 +253,7 @@ export const SEED_ARCADE_GAMES: CleanArcadeGame[] = [
   },
 ];
 
-export const SEED_CMS_ARTICLES: CmsArticle[] = [
-  ...NEWS_ARTICLES.map((a, idx) => ({
-    id: `art-${idx + 1}`,
-    slug: a.slug,
-    title: a.title,
-    excerpt: a.excerpt,
-    body_markdown: a.body_markdown,
-    category: a.category,
-    reading_time_minutes: a.reading_time_minutes,
-    featured_image_url: String(a.featured_image_url),
-    is_featured: a.is_featured,
-    sponsor_override_id: a.sponsor_override_id ?? null,
-    status: "published" as const,
-    published_at: a.published_at,
-    updated_at: a.published_at,
-    seo_slug: a.slug,
-    seo_description: a.excerpt.en,
-  })),
-  {
-    id: "art-scheduled-1",
-    slug: "ramadan-2027-community-iftar-announcement",
-    title: {
-      en: "Save the Date: Annual Ramadan Community Iftar & Youth Recitation Night",
-      ar: "احجز الموعد: إفطار رمضان المجتمعي السنوي وأمسية التلاوة",
-    },
-    excerpt: {
-      en: "Scheduled announcement for families, alumni and Surrey sponsors to gather for our annual Iftar.",
-      ar: "إعلان مجدول للأسر والخريجين ورعاة سري للاجتماع في إفطارنا الرمضاني السنوي.",
-    },
-    body_markdown: {
-      en: "Join BC Egyptian Academy families, educators and alumni for an evening of reflection, student Quran recitation and warm hospitality in Surrey.\n\nRSVP details and table sponsorship options will open right here once published.",
-      ar: "انضموا إلى أسر الأكاديمية المصرية ومعلميها وخريجيها في أمسية رمضانية دافئة وتلاوات طلابية في سري.",
-    },
-    category: "community_events",
-    reading_time_minutes: 2,
-    featured_image_url: "/assets/bcea/campus/ramadan-goals-class.jpg",
-    is_featured: false,
-    status: "scheduled",
-    publish_at: "2027-02-01T16:00:00-08:00",
-    published_at: null,
-    updated_at: "2026-12-15T12:00:00Z",
-    seo_slug: "ramadan-2027-community-iftar-announcement",
-    seo_description: "Annual Ramadan Community Iftar in Surrey hosted by BC Egyptian Academy.",
-  },
-  {
-    id: "art-draft-1",
-    slug: "spring-2027-bc-credit-mock-exam-tips",
-    title: {
-      en: "Draft: 5 Study Habits for High School Credit Final Exam Confidence",
-      ar: "مسودة: ٥ عادات دراسية للثقة في الاختبار النهائي للساعات المعتمدة",
-    },
-    excerpt: {
-      en: "Work-in-progress teacher guide for Grade 10–12 credit students preparing for May oral and written assessments.",
-      ar: "دليل قيد الإعداد لطلاب الصفوف ١٠–١٢ استعداداً لامتحانات مايو.",
-    },
-    body_markdown: {
-      en: "Draft notes from our BC Credit instructional team covering daily 15-minute reading habits, oral dialogue prompts and rubric review.",
-      ar: "ملاحظات أولية من فريق الساعات المعتمدة حول القراءة اليومية والمحادثة الشفهية.",
-    },
-    category: "bc_credit_updates",
-    reading_time_minutes: 3,
-    featured_image_url: "/assets/bcea/events/graduation-certificate.jpg",
-    is_featured: false,
-    status: "draft",
-    publish_at: null,
-    published_at: null,
-    updated_at: "2026-12-15T15:00:00Z",
-    seo_slug: "spring-2027-bc-credit-mock-exam-tips",
-    seo_description: "Study guide for BC High School Arabic credit exam readiness.",
-  },
-];
+export const SEED_CMS_ARTICLES: CmsArticle[] = [];
 
 export const SEED_CMS_PAGES: CmsHeroPageConfig[] = [
   {
@@ -330,16 +261,16 @@ export const SEED_CMS_PAGES: CmsHeroPageConfig[] = [
     slug: "/",
     title: { en: "Homepage Hero & Announcement", ar: "واجهة الصفحة الرئيسية والإعلان" },
     headline: {
-      en: "Arabic, Quranic Studies & BC Accredited High School Credit for Surrey Families.",
-      ar: "اللغة العربية والدراسات القرآنية وساعات الثانوية المعتمدة لأسر سري منذ ١٩٧٦.",
+      en: "Arabic, Quranic Studies & Grade 11 BC Credit for Surrey Families.",
+      ar: "اللغة العربية والدراسات القرآنية ومعادلة الصف الحادي عشر لأسر سري.",
     },
     subheadline: {
-      en: "Serving Surrey families since 1976 with accredited K–12 Arabic, BC High School Credit, Quranic Studies, and our Adult Program.",
-      ar: "نخدم أسر سري منذ ١٩٧٦ ببرامج معتمدة في اللغة العربية وساعات الثانوية والقرآن الكريم وبرنامج الكبار.",
+      en: "Serving Surrey families since 1976 with structured K–12 Arabic, BC Ministry Grade 11 Arabic Credit, Quranic Studies, and our Adult Program.",
+      ar: "نخدم أسر سري منذ ١٩٧٦ ببرامج اللغة العربية (روضة–١٢) ومعادلة الصف الحادي عشر المعتمدة والقرآن الكريم وبرنامج الكبار.",
     },
     announcement_pill: {
-      en: "Surrey, BC · BC Ministry Accredited Arabic Credit",
-      ar: "سري، كولومبيا البريطانية · ساعات عربية معتمدة من الوزارة",
+      en: "Surrey, BC · BC Ministry Grade 11 Arabic Credit",
+      ar: "سري، كولومبيا البريطانية · معادلة الصف ١١ المعتمدة في العربية",
     },
     status: "published",
     published_at: "2026-09-01T10:00:00Z",
@@ -375,65 +306,7 @@ export const SEED_CMS_GALLERY: CmsGalleryItem[] = GALLERY_ITEMS.map((g) => ({
   updated_at: `${g.event_date}T12:00:00Z`,
 }));
 
-export const SEED_CMS_SPONSORS: CmsSponsorCampaign[] = [
-  {
-    id: "sp-founding-gold",
-    business_name: "Founding Gold Partner Slot",
-    category: "Surrey Community Partner",
-    tier: "gold",
-    tagline: {
-      en: "Headline placement on the Homepage Marquee, Newsletter header & Games Hub.",
-      ar: "ظهور رئيسي في شريط الصفحة الرئيسية وترويسة النشرة وركن ألعاب الأطفال.",
-    },
-    cta_label: { en: "Claim Gold Slot", ar: "احجز الباقة الذهبية" },
-    destination_url: "/sponsors",
-    logo_url: "/assets/bcea/logos/bcea-crest.png",
-    allowed_zones: [
-      "homepage_partner_ribbon",
-      "newsroom_native_card",
-      "interactive_result_spotlight",
-      "newsletter_presented_by",
-      "calendar_event_spotlight",
-      "partner_directory",
-    ],
-    start_date: "2026-09-01",
-    end_date: "2027-06-30",
-    monthly_fee_cad: 300,
-    impressions_count: 1420,
-    clicks_count: 68,
-    status: "published",
-    published_at: "2026-09-01T10:00:00Z",
-    updated_at: "2026-12-01T10:00:00Z",
-  },
-  {
-    id: "sp-founding-silver",
-    business_name: "Founding Silver Partner Slot",
-    category: "Surrey Local Business",
-    tier: "silver",
-    tagline: {
-      en: "Native Newsroom card + Weekly Trivia & Placement Matcher spotlight.",
-      ar: "بطاقة مدمجة في الأخبار وظهور مميز في المسابقة الأسبوعية.",
-    },
-    cta_label: { en: "Claim Silver Slot", ar: "احجز الباقة الفضية" },
-    destination_url: "/sponsors",
-    logo_url: "/assets/bcea/logos/bcea-crest.png",
-    allowed_zones: [
-      "homepage_partner_ribbon",
-      "newsroom_native_card",
-      "interactive_result_spotlight",
-      "calendar_event_spotlight",
-      "partner_directory",
-    ],
-    start_date: "2026-09-01",
-    end_date: "2027-06-30",
-    monthly_fee_cad: 150,
-    impressions_count: 980,
-    clicks_count: 42,
-    status: "published",
-    published_at: "2026-09-01T10:00:00Z",
-    updated_at: "2026-12-01T10:00:00Z",
-  },
-];
+export const SEED_CMS_SPONSORS: CmsSponsorCampaign[] = [];
 
 export const SEED_CMS_STUDY_PACKS: CmsStudyPack[] = DIGITAL_RESOURCES.map((r) => ({
   id: r.product_id,
@@ -448,151 +321,15 @@ export const SEED_CMS_STUDY_PACKS: CmsStudyPack[] = DIGITAL_RESOURCES.map((r) =>
   updated_at: "2026-09-01T10:00:00Z",
 }));
 
-export const SEED_BOARD_MEETINGS: BoardMeeting[] = [
-  {
-    id: "bm-2026-12",
-    academic_year: "2026–2027",
-    title: "Q2 Regular Board Meeting · 2027 Platform Launch & Ramadan Budget",
-    meeting_date: "2026-12-13",
-    meeting_time: "6:30 PM – 8:15 PM PST",
-    location: "Invergarry Adult Education Centre · Room 104 & Zoom",
-    zoom_link: "https://zoom.us/j/bcea-board-session",
-    quorum_required: 4,
-    attendees: [
-      { id: "ba-1", name: "Eng. Mervat Kharsa", title: "President", status: "present" },
-      { id: "ba-2", name: "Dr. Fatma Taha", title: "School Supervisor", status: "present" },
-      { id: "ba-3", name: "Mrs. Nagat Elesseily", title: "Vice President", status: "present" },
-      { id: "ba-4", name: "Mrs. Mona Malash", title: "Secretary", status: "present" },
-      { id: "ba-5", name: "Dr. Hala Ahmed", title: "Treasurer", status: "present" },
-      { id: "ba-6", name: "Dr. Taher Morsi", title: "Director", status: "present" },
-      { id: "ba-7", name: "Mr. Gihad Nassar", title: "Director", status: "present" },
-    ],
-    minutes: {
-      call_to_order:
-        "Meeting called to order at 6:32 PM by the Chair. Opening reflection delivered and quorum confirmed (7 of 7 Board Members present).",
-      previous_minutes_approval:
-        "Minutes from the October 2026 Board Meeting were reviewed. Motion to approve as circulated carried unanimously.",
-      principals_report:
-        "Fall Sunday attendance remained steady across K–12 First- and Second-Language streams. BC High School Credit diagnostic mock exams completed smoothly with constructive feedback shared with Grade 10–12 families. Planning underway for the Annual Quran & Islamic Character Competition.",
-      financial_sponsorship_update:
-        "Treasurer presented Q2 operating summary. The 2027 digital platform introduces three ethical, privacy-first community revenue streams (tiered local sponsorships, digital study packs, and Eid Bazaar vendor tables) to subsidize student awards and tuition assistance.",
-      adjournment:
-        "With no further business, the meeting adjourned at 8:12 PM. Next regular Board session scheduled for February 2027.",
-    },
-    resolutions: [
-      {
-        id: "res-2026-04",
-        code: "RES-2026-04",
-        motion: "Approve launch of the 2027 bilingual BCEA platform, CleanArcade educational hub, and cookie-free Community Partner sponsorship tiers.",
-        moved_by: "Dr. Fatma Taha",
-        seconded_by: "Mr. Gihad Nassar",
-        outcome: "passed",
-      },
-      {
-        id: "res-2026-05",
-        code: "RES-2026-05",
-        motion: "Authorize Events Coordinator to open 20 vetted vendor tables for the Spring 2027 BCEA Eid Bazaar & Family Festival.",
-        moved_by: "Mrs. Nagat Elesseily",
-        seconded_by: "Dr. Hala Ahmed",
-        outcome: "passed",
-      },
-    ],
-    action_items: [
-      { id: "act-1", title: "Confirm 2027–28 tuition schedule tokens in Brand Library", owner: "Dr. Hala Ahmed", due_date: "2027-01-20", status: "in_progress" },
-      { id: "act-2", title: "Finalize Surrey hall rental confirmation for Eid Bazaar", owner: "Events Coordinator", due_date: "2027-01-30", status: "open" },
-      { id: "act-3", title: "Distribute Quran Competition rubrics to K–12 faculty", owner: "Dr. Fatma Taha", due_date: "2027-01-12", status: "completed" },
-    ],
-    is_published: true,
-  },
-  {
-    id: "bm-2026-05",
-    academic_year: "2025–2026",
-    title: "Annual General Meeting & Year-End Academic Review",
-    meeting_date: "2026-05-24",
-    meeting_time: "3:30 PM – 5:15 PM PDT",
-    location: "Invergarry Adult Education Centre · Surrey, BC",
-    quorum_required: 4,
-    attendees: [
-      { id: "ba2-1", name: "Eng. Mervat Kharsa", title: "President", status: "present" },
-      { id: "ba2-2", name: "Dr. Fatma Taha", title: "School Supervisor", status: "present" },
-      { id: "ba2-3", name: "Mrs. Nagat Elesseily", title: "Vice President", status: "present" },
-      { id: "ba2-4", name: "Mrs. Mona Malash", title: "Secretary", status: "present" },
-      { id: "ba2-5", name: "Dr. Hala Ahmed", title: "Treasurer", status: "present" },
-      { id: "ba2-6", name: "Dr. Taher Morsi", title: "Director", status: "excused" },
-      { id: "ba2-7", name: "Mr. Gihad Nassar", title: "Director", status: "present" },
-    ],
-    minutes: {
-      call_to_order: "Annual General Meeting called to order at 3:35 PM. Quorum met (6 of 7 present).",
-      previous_minutes_approval: "Spring 2026 Board minutes approved unanimously.",
-      principals_report:
-        "Celebrated successful completion of the 2025–2026 school year, Grade 11 BC Credit examinations, and strong participation in the End-of-Year Showcase.",
-      financial_sponsorship_update:
-        "Hot lunch and bake sale fundraisers fully covered Quran Competition trophies and student graduation certificates.",
-      adjournment: "Meeting adjourned at 5:10 PM with gratitude to parent volunteers and teachers.",
-    },
-    resolutions: [
-      {
-        id: "res-2025-11",
-        code: "RES-2025-11",
-        motion: "Approve 2026–2027 academic calendar start date in September and commission digital modernization of bcegyptianacademy.org.",
-        moved_by: "Eng. Mervat Kharsa",
-        seconded_by: "Mrs. Mona Malash",
-        outcome: "passed",
-      },
-    ],
-    action_items: [
-      { id: "act-201", title: "Archive 2025–26 graduation photos with verified parent consent", owner: "Mrs. Mona Malash", due_date: "2026-06-15", status: "completed" },
-    ],
-    is_published: true,
-  },
-  {
-    id: "bm-2025-02",
-    academic_year: "2024–2025",
-    title: "Winter Curriculum & PIPA Confidentiality Governance Review",
-    meeting_date: "2025-02-09",
-    meeting_time: "4:00 PM – 5:30 PM PST",
-    location: "Invergarry Adult Education Centre · Surrey, BC",
-    quorum_required: 4,
-    attendees: [
-      { id: "ba3-1", name: "Eng. Mervat Kharsa", title: "President", status: "present" },
-      { id: "ba3-2", name: "Dr. Fatma Taha", title: "School Supervisor", status: "present" },
-      { id: "ba3-3", name: "Mrs. Nagat Elesseily", title: "Vice President", status: "present" },
-      { id: "ba3-4", name: "Mrs. Mona Malash", title: "Secretary", status: "present" },
-      { id: "ba3-5", name: "Dr. Hala Ahmed", title: "Treasurer", status: "present" },
-      { id: "ba3-6", name: "Dr. Taher Morsi", title: "Director", status: "present" },
-      { id: "ba3-7", name: "Mr. Gihad Nassar", title: "Director", status: "present" },
-    ],
-    minutes: {
-      call_to_order: "Called to order at 4:00 PM with full attendance (7 of 7).",
-      previous_minutes_approval: "November 2024 minutes approved without amendments.",
-      principals_report: "Reviewed alignment of K–12 Arabic streams and reinforced explicit guardian media consent collection.",
-      financial_sponsorship_update: "Confirmed balanced operating reserves for 2024–2025.",
-      adjournment: "Adjourned at 5:28 PM.",
-    },
-    resolutions: [
-      {
-        id: "res-2025-02",
-        code: "RES-2025-02",
-        motion: "Adopt updated BC PIPA student confidentiality & explicit gallery media-consent policy.",
-        moved_by: "Dr. Taher Morsi",
-        seconded_by: "Dr. Fatma Taha",
-        outcome: "passed",
-      },
-    ],
-    action_items: [
-      { id: "act-301", title: "Publish Confidentiality & Privacy Policy prominently on academy site", owner: "Mrs. Mona Malash", due_date: "2025-03-01", status: "completed" },
-    ],
-    is_published: true,
-  },
-];
+export const SEED_BOARD_MEETINGS: BoardMeeting[] = [];
 
 export const SEED_EVENT_PLANS: SchoolEventPlan[] = [
   {
     id: "evp-eid-bazaar",
     title_en: "BCEA Spring Eid Bazaar & Family Festival",
     title_ar: "بازار العيد الربيعي ومهرجان الأسرة",
-    description_en: "Vibrant Surrey community bazaar featuring 20 vetted local artisan & halal food booths, kids calligraphy corner, and family giveaways.",
-    description_ar: "بازار مجتمعي مبهج في سري يضم ٢٠ طاولة معتمدة للحرف والأطعمة الحلال وركن الخط العربي للأطفال.",
+    description_en: "Vibrant Surrey community bazaar featuring 20 curated local artisan & halal food booths, kids calligraphy corner, and family giveaways.",
+    description_ar: "بازار مجتمعي مبهج في سري يضم ٢٠ طاولة للحرف والأطعمة الحلال وركن الخط العربي للأطفال.",
     status: "registration_open",
     event_date: "2027-03-07",
     start_time: "11:00",
@@ -725,17 +462,6 @@ export const SEED_AUDIT_LOG: ContentAuditEntry[] = [
     author_role: "super_admin",
     timestamp: "2026-12-15T14:20:00Z",
     note: "Published 2027 kinetic frontpage configuration",
-  },
-  {
-    id: "aud-2",
-    collection: "news",
-    item_id: "art-scheduled-1",
-    item_title: "Save the Date: Annual Ramadan Community Iftar",
-    action: "scheduled",
-    author_name: "Web & Editorial Manager",
-    author_role: "website_manager",
-    timestamp: "2026-12-15T12:00:00Z",
-    note: "Scheduled for 2027-02-01 16:00 PST",
   },
   {
     id: "aud-3",

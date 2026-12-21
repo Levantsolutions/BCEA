@@ -35,6 +35,17 @@ const tok = (token: string, envKey: string, legacy: string | null = null): Token
   };
 };
 
+export const LAUNCH_FLAGS = {
+  studyPacksEnabled: false,
+  wordOfTheDayEnabled: false,
+  boardPortalEnabled: false,
+} as const;
+
+export const privacyOfficerDefault = {
+  name: "Privacy Officer (Pending Board Confirmation)",
+  email: "administration@bcegyptianacademy.org",
+} as const;
+
 export const siteConfig = {
   name: {
     en: "BC Egyptian Academy for Arabic and Islamic Studies",
@@ -68,6 +79,11 @@ export const siteConfig = {
     CLASS_SCHEDULE_HOURS: tok("{{CLASS_SCHEDULE_HOURS}}", "NEXT_PUBLIC_CLASS_SCHEDULE_HOURS", "Sundays, 11:00 am – 3:00 pm"),
     ACADEMY_PHONE: tok("{{ACADEMY_PHONE}}", "NEXT_PUBLIC_ACADEMY_PHONE", "+1 778-879-4362"),
     CONTACT_EMAIL: tok("{{CONTACT_EMAIL}}", "NEXT_PUBLIC_CONTACT_EMAIL", "administration@bcegyptianacademy.org"),
+    PRIVACY_OFFICER_NAME: tok(
+      "{{PRIVACY_OFFICER_NAME}}",
+      "NEXT_PUBLIC_PRIVACY_OFFICER_NAME",
+      "Privacy Officer (Pending Board Confirmation)",
+    ),
     PRIVACY_OFFICER_EMAIL: tok("{{PRIVACY_OFFICER_EMAIL}}", "NEXT_PUBLIC_PRIVACY_OFFICER_EMAIL", "administration@bcegyptianacademy.org"),
     STAFF_WEBMAIL_URL: tok("{{STAFF_WEBMAIL_URL}}", "NEXT_PUBLIC_STAFF_WEBMAIL_URL", "https://giowm1102.siteground.biz/webmail/mail"),
     NEXT_TERM_STATUS: tok("{{NEXT_TERM_STATUS}}", "NEXT_PUBLIC_NEXT_TERM_STATUS", "Registration open · 2026–27"),

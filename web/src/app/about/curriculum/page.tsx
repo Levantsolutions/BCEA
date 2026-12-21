@@ -5,9 +5,9 @@ import { PageHero, Section } from "@/components/ui/Section";
 import { CurriculumExplorer } from "./CurriculumExplorer";
 
 export const metadata: Metadata = {
-  title: "Curriculum Framework",
+  title: "Curriculum Framework & Grade 11 BC Arabic Credit",
   description:
-    "Explore BC Egyptian Academy's Arabic, BC High School Credit, Quranic & Islamic Studies, and Adult Arabic curriculum milestones from Pre-K through Grade 12.",
+    "Explore BC Egyptian Academy's Arabic, Grade 11 BC Ministry Arabic Credit equivalency, Quranic & Islamic Studies, and Adult Arabic curriculum milestones from Pre-K through Grade 12.",
 };
 
 export default function CurriculumPage() {
@@ -31,8 +31,8 @@ export default function CurriculumPage() {
         </Suspense>
         <p className="mt-8 text-xs text-ink-2">
           <T
-            en="Questions about level placement? Visit our Interactive Hub matcher or contact the school office."
-            ar="هل لديك استفسار عن تحديد المستوى؟ جرّب مستشار اختيار البرنامج أو تواصل مع إدارة المدرسة."
+            en="Not sure which level? Our teachers assess new students on the first day and place them in the right class, or contact the school office with questions."
+            ar="هل أنت غير متأكد من المستوى المناسب؟ يقيّم معلمونا الطلاب الجدد في اليوم الأول ويضعونهم في الفصل المناسب، أو تواصل مع إدارة المدرسة."
           />
         </p>
       </Section>

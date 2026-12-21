@@ -4,27 +4,27 @@ import { EthicalCharterBadge } from "@/components/sponsors/EthicalCharterBadge";
 import { SadaqahSection } from "@/components/sponsors/SadaqahSection";
 
 export const metadata: Metadata = {
-  title: "Sadaqah Jariyah · Sponsor a Student & Library",
+  title: "Support Our School · General Giving & Tuition Fund Program",
   description:
-    "Support tuition bursaries, Quran Competition awards, and Arabic classroom libraries at BC Egyptian Academy in Surrey, BC.",
+    "Support classroom resources, Quran competition awards, and the confidential Tuition Fund Program at BC Egyptian Academy in Surrey, BC.",
 };
 
 export default function SupportPage() {
   return (
     <>
       <PageHero
-        eyebrow={{ en: "Sadaqah Jariyah Endowment", ar: "صندوق الصدقة الجارية" }}
-        title={{ en: "Sponsor a Student & Classroom Library", ar: "اكفل طالباً وادعم مكتبة الفصل" }}
+        eyebrow={{ en: "Support Our School", ar: "دعم الأكاديمية" }}
+        title={{ en: "Support Our School & Student Learning", ar: "ادعم مدرستنا وبرامجنا الطلابية" }}
         lead={{
-          en: "Invest in beneficial knowledge (Ilm) and mutual support (Takaful) so every child in Surrey can learn Arabic and Quran with dignity.",
-          ar: "استثمر في العلم النافع والتكافل المجتمعي حتى يتمكن كل طفل في سري من تعلّم العربية والقرآن بكرامة.",
+          en: "Contribute to General Giving or our confidential Tuition Fund Program so every child in Surrey can learn Arabic and Quran with dignity. Official payment receipts are issued; BCEA does not issue charitable tax receipts.",
+          ar: "ساهم في الدعم العام للأكاديمية أو برنامج دعم الرسوم الطلابية السري ليواصل كل طفل في سري تعلّم العربية والقرآن بكرامة. يُصدر إيصال دفع رسمي فقط ولا تصدر الأكاديمية إيصالات ضريبية.",
         }}
-        crumbs={[{ label: { en: "Support BCEA", ar: "دعم الأكاديمية" } }]}
+        crumbs={[{ label: { en: "Support Our School", ar: "دعم الأكاديمية" } }]}
       />
       <Section tone="surface">
         <div className="space-y-8">
-          <EthicalCharterBadge />
           <SadaqahSection />
+          <EthicalCharterBadge />
         </div>
       </Section>
     </>

@@ -97,7 +97,7 @@ export function HeroCarousel() {
           {/* Crisp Inline Newsletter Bar · generous spacing so placeholder never clips */}
           <div className="mt-6 border-t border-white/15 pt-5">
             <p className="mb-2 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-gold">
-              {t("Weekly Surrey Family Bulletin", "النشرة الأسبوعية لأسر سري")}
+              {t("School Newsletter", "النشرة المدرسية")}
             </p>
             <NewsletterCapture source="hero_bar" variant="bar" invert />
           </div>

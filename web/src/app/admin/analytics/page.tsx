@@ -3,10 +3,8 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  Activity,
   ChevronRight,
   Clock,
-  Compass,
   Download,
   FilterX,
   Gamepad2,
@@ -14,6 +12,7 @@ import {
   Mail,
   Monitor,
   Printer,
+  ShieldCheck,
   Smartphone,
   Tablet,
   TrendingUp,
@@ -333,8 +332,8 @@ export default function GranularAnalyticsPage() {
       requiredPermission="analytics:read"
       title={{ en: "Granular Analytics", ar: "التحليلات التفصيلية الشاملة" }}
       subtitle={{
-        en: "Privacy-first, cookie-free telemetry across BCEA pages, Games, Arabic/English routes, Ethical Sponsors, and Adhan check-ins.",
-        ar: "قياسات دقيقة خالية من ملفات التتبع لجميع الصفحات والألعاب والرعاة ومواقيت الصلاة.",
+        en: "Privacy-first, cookie-free telemetry across BCEA pages, Games, Arabic/English routes, and Community Sponsors.",
+        ar: "قياسات دقيقة خالية من ملفات التتبع لجميع الصفحات والألعاب ومسارات اللغة والرعاة.",
       }}
     >
       {/* Breadcrumb */}
@@ -811,7 +810,7 @@ export default function GranularAnalyticsPage() {
               {report.busiestDayLabel}
             </p>
             <p className="tabular text-xs font-semibold text-teal">
-              {report.busiestDayPct}% of weekly pageviews
+              {report.busiestDayPct}% of traffic
             </p>
           </div>
           <div className="rounded-xl border border-sand bg-canvas p-3.5">
@@ -1344,19 +1343,19 @@ export default function GranularAnalyticsPage() {
         </div>
       </div>
 
-      {/* ROW 9 · BCEA Sponsorship ROI, Newsletter & Adhan Engagement Band */}
+      {/* ROW 9 · BCEA Sponsorship ROI & School Newsletter Engagement Band */}
       <div className="grid gap-5 lg:grid-cols-3">
-        {/* Ethical Sponsorship ROI */}
+        {/* Community Sponsorship ROI */}
         <div className="card p-5 lg:col-span-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Handshake className="size-5 text-gold" />
               <div>
                 <h2 className="font-display text-lg font-bold text-nile">
-                  BCEA Ethical Sponsorship ROI
+                  BCEA Community Sponsorship ROI
                 </h2>
                 <p className="text-xs text-ink-2">
-                  Live impressions, clicks, CTR %, and active monthly CAD contribution synced with CMS Sponsor Plans.
+                  Aggregate impressions, clicks, CTR %, and active monthly CAD contribution synced with CMS Sponsor Plans.
                 </p>
               </div>
             </div>
@@ -1410,14 +1409,14 @@ export default function GranularAnalyticsPage() {
           </div>
         </div>
 
-        {/* Newsletter & Adhan Engagement */}
+        {/* School Newsletter & Cookie-Free Privacy Summary */}
         <div className="flex flex-col gap-5">
           {/* Newsletter by Widget Source */}
           <div className="card p-5">
             <div className="flex items-center gap-2">
               <Mail className="size-4 text-teal" />
               <h2 className="font-display text-base font-bold text-nile">
-                Newsletter by widget source
+                School Newsletter by source
               </h2>
             </div>
             <div className="mt-3 space-y-2.5 text-xs">
@@ -1433,35 +1432,18 @@ export default function GranularAnalyticsPage() {
             </div>
           </div>
 
-          {/* Daily Adhan Widget Engagement */}
+          {/* Cookie-Free Privacy Guarantee Card */}
           <div className="card border-teal/30 bg-gradient-to-br from-nile to-[#0D3448] p-5 text-white">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Compass className="size-4 text-leaf" />
+                <ShieldCheck className="size-4 text-leaf" />
                 <h2 className="font-display text-base font-bold text-white">
-                  Adhan Widget Check-ins
+                  BC PIPA Cookie-Free Telemetry
                 </h2>
               </div>
-              <Activity className="size-4 text-gold" />
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
-              <div className="rounded-xl bg-white/10 p-3">
-                <p className="text-[0.68rem] text-white/75">Daily avg check-ins</p>
-                <p className="tabular mt-0.5 font-display text-xl font-extrabold text-leaf">
-                  {report.adhanCheckins.dailyAvg.toLocaleString()}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/10 p-3">
-                <p className="text-[0.68rem] text-white/75">Chime opt-in rate</p>
-                <p className="tabular mt-0.5 font-display text-xl font-extrabold text-gold-100">
-                  {report.adhanCheckins.chimeOptInPct}%
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[0.72rem] text-white/80">
-              Top location: <strong className="text-white">{report.adhanCheckins.topCity}</strong> ·{" "}
-              <span className="tabular">{report.adhanCheckins.totalPeriodViews.toLocaleString()}</span>{" "}
-              prayer timetable views this period.
+            <p className="mt-3 text-xs leading-relaxed text-white/85">
+              Zero behavioral tracking cookies or cross-site ad pixels. All family analytics and sponsor impressions are stored as aggregate totals only.
             </p>
           </div>
         </div>

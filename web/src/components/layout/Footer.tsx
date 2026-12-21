@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { ArrowRight, Lock, Mail, MapPin, ShieldCheck } from "lucide-react";
 import type { SocialPlatform } from "@/types/bcea";
-import { telHref } from "@/config/siteConfig";
+import { telHref, LAUNCH_FLAGS } from "@/config/siteConfig";
+import { OPEN_POSITIONS } from "@/data/careers";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
@@ -59,9 +60,16 @@ export function Footer() {
   const activeSocials = socialLinks.filter((s) => s.active && s.url.trim().length > 0);
   const fc = brand.footerConfig;
   const credit = brand.footerCredit;
-  const academyCol = fc.columns[0];
-  const programsCol = fc.columns[1];
-  const actionsCol = fc.columns[2];
+  const filterFooterLinks = (links: typeof fc.columns[number]["links"] = []) =>
+    links.filter((l) => {
+      if (l.href === "/learn" || l.href === "/community") return false;
+      if (l.href === "/resources" && !LAUNCH_FLAGS.studyPacksEnabled) return false;
+      if (l.href === "/careers" && OPEN_POSITIONS.length === 0) return false;
+      return true;
+    });
+  const academyCol = fc.columns[0] ? { ...fc.columns[0], links: filterFooterLinks(fc.columns[0].links) } : undefined;
+  const programsCol = fc.columns[1] ? { ...fc.columns[1], links: filterFooterLinks(fc.columns[1].links) } : undefined;
+  const actionsCol = fc.columns[2] ? { ...fc.columns[2], links: filterFooterLinks(fc.columns[2].links) } : undefined;
 
   return (
     <footer

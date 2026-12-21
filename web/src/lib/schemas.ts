@@ -94,6 +94,90 @@ export const ProgramTrackSchema = z.enum(["k12_arabic", "bc_high_school_credit",
 export type ProgramTrack = z.infer<typeof ProgramTrackSchema>;
 export const ArabicProficiencySchema = z.enum(["beginner", "developing", "intermediate", "advanced"]);
 
+export const RegistrationParentSchema = z.object({
+  full_name: z.string().trim().min(2),
+  relationship: z.string().trim().min(1),
+  email: z.email(),
+  phone_number: PhoneSchema,
+});
+export type RegistrationParent = z.infer<typeof RegistrationParentSchema>;
+
+export const RegistrationOptionalParentSchema = z.object({
+  full_name: z.string().trim().optional(),
+  relationship: z.string().trim().optional(),
+  email: z.string().trim().optional(),
+  phone_number: z.string().trim().optional(),
+});
+
+export const RegistrationAddressSchema = z.object({
+  street: z.string().trim().min(3),
+  city: z.string().trim().min(2),
+  province: z.string().trim().min(2),
+  postal_code: z.string().trim().min(3).max(16),
+});
+export type RegistrationAddress = z.infer<typeof RegistrationAddressSchema>;
+
+export const RegistrationPickupAdultSchema = z.object({
+  full_name: z.string().trim().min(2),
+  relationship: z.string().trim().min(1),
+  phone_number: PhoneSchema,
+});
+export type RegistrationPickupAdult = z.infer<typeof RegistrationPickupAdultSchema>;
+
+export const RegistrationChildSchema = z.object({
+  full_name: z.string().trim().min(2),
+  dob: IsoDate,
+  program_track: ProgramTrackSchema,
+  current_grade_or_level: z.string().trim().min(1),
+  arabic_proficiency: ArabicProficiencySchema,
+  school_attending: z.string().trim().max(120).optional(),
+  medical_or_allergy_notes: z.string().trim().max(1000),
+  no_known_medical_conditions: z.boolean(),
+  photo_consent: z.enum(["yes", "no"]),
+});
+export type RegistrationChild = z.infer<typeof RegistrationChildSchema>;
+
+export const MultiChildRegistrationSubmissionSchema = z
+  .object({
+    preferred_locale: LocaleSchema,
+    parent1: RegistrationParentSchema,
+    is_single_parent: z.boolean(),
+    parent2: RegistrationOptionalParentSchema.nullable().optional(),
+    address: RegistrationAddressSchema,
+    pickup_adults: z.array(RegistrationPickupAdultSchema).length(2),
+    children: z.array(RegistrationChildSchema).min(1),
+    confidentiality_policy_accepted: z.literal(true),
+    eces_waiver_accepted: z.literal(true),
+    emergency_medical_consent: z.literal(true),
+    payment_acknowledgment: z.literal(true),
+    newsletter_opt_in: z.boolean(),
+    company_website: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (!data.is_single_parent) {
+      const p2 = RegistrationParentSchema.safeParse(data.parent2 ?? {});
+      if (!p2.success) {
+        for (const issue of p2.error.issues) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["parent2", ...issue.path],
+            message: issue.message,
+          });
+        }
+      }
+    }
+    data.children.forEach((child, idx) => {
+      if (!child.no_known_medical_conditions && child.medical_or_allergy_notes.trim().length === 0) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["children", idx, "medical_or_allergy_notes"],
+          message: "medical_notes_required",
+        });
+      }
+    });
+  });
+export type MultiChildRegistrationSubmission = z.infer<typeof MultiChildRegistrationSubmissionSchema>;
+
 export const StudentRegistrationApplicationSchema = z.object({
   application_id: z.string(),
   program_track: ProgramTrackSchema,
@@ -175,6 +259,19 @@ export type ContactInquiry = z.infer<typeof ContactInquirySchema>;
 export const ContactSubmissionSchema = ContactInquirySchema.omit({ inquiry_id: true, submitted_at: true });
 export type ContactSubmission = z.infer<typeof ContactSubmissionSchema>;
 
+export const ContactTicketSchema = z.object({
+  topic: z.string().trim().min(1),
+  full_name: z.string().trim().min(2),
+  email: z.email(),
+  phone_number: PhoneSchema.nullable().optional(),
+  subject: z.string().trim().max(200).optional(),
+  message: z.string().trim().min(10).max(4000),
+  preferred_locale: LocaleSchema.default("en"),
+  source_page: z.string().max(200).optional(),
+  company_website: z.string().optional(),
+});
+export type ContactTicket = z.infer<typeof ContactTicketSchema>;
+
 // ---------------------------------------------------------------------------
 // 2. Newsroom, newsletter & interactive traffic
 // ---------------------------------------------------------------------------
@@ -211,6 +308,16 @@ export const NewsletterSubmissionSchema = NewsletterSubscriberSchema.omit({ cons
   segments: z.array(SubscriberSegmentSchema).min(1),
 });
 export type NewsletterSubmission = z.infer<typeof NewsletterSubmissionSchema>;
+
+export const NewsletterSubscribeSchema = z.object({
+  email: z.email(),
+  full_name: z.string().trim().max(120).nullable().optional(),
+  preferred_locale: LocaleSchema.optional(),
+  segments: z.array(SubscriberSegmentSchema).optional(),
+  source_widget: z.string().max(120).optional(),
+  company_website: z.string().optional(),
+});
+export type NewsletterSubscribe = z.infer<typeof NewsletterSubscribeSchema>;
 
 export const DailyArabicWordSchema = z.object({
   publish_date: IsoDate,

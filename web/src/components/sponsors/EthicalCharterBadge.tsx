@@ -14,12 +14,12 @@ export function EthicalCharterBadge({ className = "" }: { className?: string }) 
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald">
-          {t("BCEA Ethical Partner Charter", "ميثاق الشراكة الأخلاقية للأكاديمية المصرية")}
+          {t("Our Sponsor Guidelines", "إرشادات الرعاية المجتمعية")}
         </p>
         <p className="mt-1 text-sm leading-relaxed text-nile">
           {t(
-            "Every sponsor, community listing, and bazaar vendor is vetted by BCEA administration to uphold Islamic values of modesty, family dignity, and community tolerance, with strictly zero interest/riba lending, alcohol, gambling, immodest media, or behavioral tracking cookies.",
-            "يخضع كل راعٍ وإعلان مجتمعي وطاولة بازار لمراجعة إدارة الأكاديمية حفاظاً على القيم الإسلامية والاحتشام وكرامة الأسرة والتسامح، مع منع كامل للربا والكحول والمقامرة وأي أدوات تتبع سلوكية.",
+            "BCEA reviews all partner submissions for alignment with our family-friendly community guidelines and avoids interest-based lending, alcohol, gambling, immodest media, and behavioral ad tracking.",
+            "تراجع إدارة الأكاديمية جميع طلبات الشراكة لضمان توافقها مع إرشاداتنا الأسرية والمجتمعية، مع تجنّب الإعلانات المرتبطة بالفوائد الربوية أو الكحول أو المقامرة أو المحتوى غير اللائق أو التتبع السلوكي.",
           )}
         </p>
       </div>

@@ -8,16 +8,14 @@ import {
   EyeOff,
   Globe,
   Mail,
-  MoonStar,
   Plug,
   Save,
   Send,
   ShieldCheck,
   Workflow,
 } from "lucide-react";
-import type { AdhanConfig, IntegrationsConfig, VisualWorkflow } from "@/types/bcea";
+import type { IntegrationsConfig, VisualWorkflow } from "@/types/bcea";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
-import { usePlatformData } from "@/context/PlatformDataContext";
 import { useAuth } from "@/context/AuthContext";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
 import { AdminShell } from "@/components/admin/AdminShell";
@@ -63,10 +61,8 @@ function MaskedKeyInput({
 export default function IntegrationsAndWorkflowsPage() {
   const { user, users } = useAuth();
   const { brand, updateIntegrations } = useBrandLibrary();
-  const { adhanConfig, setAdhanConfig } = usePlatformData();
 
   const [cfg, setCfg] = useState<IntegrationsConfig>(brand.integrations);
-  const [adhan, setAdhan] = useState<AdhanConfig>(adhanConfig);
   const [section, setSection] = useState<"ai" | "email" | "workflows" | "apis">("workflows");
   const [toast, setToast] = useState<string | null>(null);
 
@@ -145,8 +141,8 @@ export default function IntegrationsAndWorkflowsPage() {
       requiredPermission="integrations:manage"
       title={{ en: "Integration & Workflows", ar: "التكاملات وسير العمل الآلي" }}
       subtitle={{
-        en: "Central hub for AI Assistant connectors (Anthropic, OpenAI, Gemini, Custom API), Email dispatch (Resend, EmailJS), AlAdhan Prayer API, Stripe & webhooks.",
-        ar: "المركز الموحد لموصلات الذكاء الاصطناعي والبريد الإلكتروني ومواقيت الصلاة والمدفوعات وسير العمل.",
+        en: "Central hub for AI Assistant visibility & connectors, MailerLite, Google Sheets, Resend email alerts, and visual school workflows.",
+        ar: "المركز الموحد لإعدادات المساعد الذكي، MailerLite، Google Sheets، تنبيهات البريد وسير العمل الآلي.",
       }}
     >
       {toast && (
@@ -163,7 +159,7 @@ export default function IntegrationsAndWorkflowsPage() {
             { id: "workflows" as const, label: "1. Workflows (Visual Builder)", icon: <Workflow className="size-3.5" /> },
             { id: "ai" as const, label: "2. AI Connectors (4 Providers)", icon: <Bot className="size-3.5" /> },
             { id: "email" as const, label: "3. Email Connectors (Resend & EmailJS)", icon: <Mail className="size-3.5" /> },
-            { id: "apis" as const, label: "4. External APIs & Adhan", icon: <Plug className="size-3.5" /> },
+            { id: "apis" as const, label: "4. Website AI Toggle & Env APIs", icon: <Plug className="size-3.5" /> },
           ].map((t) => (
             <button
               key={t.id}
@@ -233,6 +229,54 @@ export default function IntegrationsAndWorkflowsPage() {
 
         return (
         <div className="space-y-5">
+          {/* Public Website Visibility Toggle: Show Public AI Assistant (Ask BCEA) */}
+          <div className="card flex flex-wrap items-center justify-between gap-4 border-gold/40 bg-canvas/60 p-5">
+            <div>
+              <h2 className="font-display text-base font-extrabold text-nile">
+                Show Public AI Assistant (Ask BCEA) on Website
+              </h2>
+              <p className="mt-0.5 text-xs text-ink-2">
+                Off by default at launch. When turned off, the floating Ask BCEA button is hidden and search empty states link to Contact the School Office (/contact).
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={cfg.showPublicAiAssistant}
+              onClick={() => {
+                const nextVal = !cfg.showPublicAiAssistant;
+                const nextCfg: IntegrationsConfig = {
+                  ...cfg,
+                  showPublicAiAssistant: nextVal,
+                  visualWorkflows: brand.integrations.visualWorkflows,
+                };
+                setCfg(nextCfg);
+                updateIntegrations(
+                  nextCfg,
+                  `${nextVal ? "Enabled" : "Disabled"} Show Public AI Assistant (Ask BCEA) on Website`,
+                );
+                flash(
+                  nextVal
+                    ? "Public AI Assistant (Ask BCEA) is now visible on the website."
+                    : "Public AI Assistant (Ask BCEA) is hidden on the website (default).",
+                );
+              }}
+              className={`inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-xs font-extrabold transition ${
+                cfg.showPublicAiAssistant
+                  ? "border-emerald/40 bg-emerald text-white hover:bg-emerald-600"
+                  : "border-sand bg-surface text-nile hover:border-gold"
+              }`}
+            >
+              <span
+                aria-hidden
+                className={`size-2.5 rounded-full ${
+                  cfg.showPublicAiAssistant ? "bg-white" : "bg-ink-2/45"
+                }`}
+              />
+              {cfg.showPublicAiAssistant ? "Website Widget: ON" : "Website Widget: OFF"}
+            </button>
+          </div>
+
           {/* Master Switch Card: Connect Public AI Assistant to Active LLM */}
           <div className="card space-y-4 border-teal/35 p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
@@ -1011,91 +1055,104 @@ export default function IntegrationsAndWorkflowsPage() {
       )}
 
       {/* ================================================================ */}
-      {/* TAB 4 · CONSOLIDATED EXTERNAL APIS (ALADHAN, STRIPE, WEBMAIL)    */}
+      {/* TAB 4 · NETLIFY ENV SETUP & EXTERNAL ENDPOINTS                   */}
       {/* ================================================================ */}
       {section === "apis" && (
         <div className="space-y-6">
-          {/* Consolidated Existing External APIs (AlAdhan, Webhooks, Stripe, Webmail, Analytics) */}
+          {/* Public AI Widget Toggle Mirror */}
+          <div className="card flex flex-wrap items-center justify-between gap-4 border-gold/40 bg-canvas/60 p-5">
+            <div>
+              <h3 className="font-display text-base font-extrabold text-nile">
+                Show Public AI Assistant (Ask BCEA) on Website
+              </h3>
+              <p className="mt-0.5 text-xs text-ink-2">
+                Default OFF at launch. Controls the floating Ask BCEA button and Public Search AI fallback across all public pages.
+              </p>
+            </div>
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-sand bg-surface px-4 py-2 text-xs font-bold text-nile">
+              <input
+                type="checkbox"
+                checked={cfg.showPublicAiAssistant}
+                onChange={(e) => {
+                  const nextCfg: IntegrationsConfig = {
+                    ...cfg,
+                    showPublicAiAssistant: e.target.checked,
+                    visualWorkflows: brand.integrations.visualWorkflows,
+                  };
+                  setCfg(nextCfg);
+                  updateIntegrations(
+                    nextCfg,
+                    `${e.target.checked ? "Enabled" : "Disabled"} Show Public AI Assistant (Ask BCEA) on Website`,
+                  );
+                  flash(
+                    e.target.checked
+                      ? "Public AI Assistant (Ask BCEA) enabled on website."
+                      : "Public AI Assistant (Ask BCEA) hidden on website.",
+                  );
+                }}
+                className="size-4 accent-emerald"
+              />
+              {cfg.showPublicAiAssistant ? "Visible on Website" : "Hidden (Launch Default)"}
+            </label>
+          </div>
+
           <div className="grid gap-5 lg:grid-cols-2">
-            {/* AlAdhan Prayer API */}
+            {/* Netlify Server Environment Variables Checklist */}
             <div className="card space-y-4 p-6">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <MoonStar className="size-5 text-emerald" />
-                  <div>
-                    <h3 className="font-display text-base font-extrabold text-nile">AlAdhan Prayer API (No Key Required)</h3>
-                    <p className="text-[0.7rem] text-ink-2">Powers the Surrey Prayer &amp; Adhan Companion + Header pill.</p>
+              <div>
+                <h3 className="font-display text-base font-extrabold text-nile">
+                  Netlify Serverless Environment Setup
+                </h3>
+                <p className="text-[0.7rem] text-ink-2">
+                  Secrets live securely in Netlify Environment Variables (never exposed in client JS). When unset, forms run cleanly in local preview mode.
+                </p>
+              </div>
+
+              <div className="space-y-3 text-xs">
+                {[
+                  {
+                    title: "MailerLite Newsletter (/.netlify/functions/mailerlite-*)",
+                    vars: "MAILERLITE_API_KEY, MAILERLITE_GROUP_ID",
+                    desc: "Powers /news archive & School Newsletter opt-in sync.",
+                  },
+                  {
+                    title: "Google Sheets Registration (/.netlify/functions/register)",
+                    vars: "GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY, GOOGLE_SHEET_ID, GOOGLE_SHEET_TAB",
+                    desc: "Appends 1 row per child with formula-injection escaping & Yes/No photo consent.",
+                  },
+                  {
+                    title: "Resend Dual Emails (Registration & Tickets)",
+                    vars: "RESEND_API_KEY, ADMIN_NOTIFICATION_EMAIL, FROM_EMAIL",
+                    desc: "Sends parent confirmation + instant admin inbox alerts.",
+                  },
+                  {
+                    title: "Admin Tickets API (/.netlify/functions/tickets)",
+                    vars: "TICKETS_ADMIN_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY",
+                    desc: "Protects GET/PATCH endpoints via Bearer token; optional Supabase persistence.",
+                  },
+                ].map((card) => (
+                  <div key={card.title} className="rounded-xl border border-sand bg-canvas p-3.5">
+                    <p className="font-bold text-nile">{card.title}</p>
+                    <p className="mt-1 font-mono text-[0.68rem] text-teal">{card.vars}</p>
+                    <p className="mt-1 text-[0.7rem] text-ink-2">{card.desc}</p>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAdhanConfig(adhan, { name: user?.full_name ?? "Admin", role: user?.role ?? "super_admin" });
-                    flash(`Saved AlAdhan Prayer API defaults (${adhan.city}, method ${adhan.method}).`);
-                  }}
-                  className="inline-flex h-8 items-center gap-1 rounded-full bg-emerald px-4 text-xs font-bold text-white"
-                >
-                  <Save className="size-3.5" />
-                  Save Adhan
-                </button>
+                ))}
               </div>
-
-              <div className="grid gap-3 text-xs sm:grid-cols-2">
-                <label className="block font-bold text-nile">
-                  Default City
-                  <input
-                    value={adhan.city}
-                    onChange={(e) => setAdhan({ ...adhan, city: e.target.value })}
-                    className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3"
-                  />
-                </label>
-                <label className="block font-bold text-nile">
-                  Country
-                  <input
-                    value={adhan.country}
-                    onChange={(e) => setAdhan({ ...adhan, country: e.target.value })}
-                    className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3"
-                  />
-                </label>
-                <label className="block font-bold text-nile sm:col-span-2">
-                  Calculation Method
-                  <select
-                    value={adhan.method}
-                    onChange={(e) => setAdhan({ ...adhan, method: Number(e.target.value) })}
-                    className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3"
-                  >
-                    <option value={2}>2 · ISNA (Islamic Society of North America · Default)</option>
-                    <option value={3}>3 · Muslim World League (MWL)</option>
-                    <option value={4}>4 · Umm al-Qura University, Makkah</option>
-                    <option value={5}>5 · Egyptian General Authority of Survey</option>
-                  </select>
-                </label>
-              </div>
-
-              <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-nile">
-                <input
-                  type="checkbox"
-                  checked={adhan.show_header_pill}
-                  onChange={(e) => setAdhan({ ...adhan, show_header_pill: e.target.checked })}
-                  className="size-4 accent-emerald"
-                />
-                Show Next Prayer countdown pill in top utility bar
-              </label>
             </div>
 
-            {/* Webhooks, Stripe, Webmail & Analytics Endpoints */}
+            {/* Webhooks, Payment Links, Webmail & Analytics Endpoints */}
             <div className="card space-y-4 p-6">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Plug className="size-5 text-teal" />
                   <div>
-                    <h3 className="font-display text-base font-extrabold text-nile">External Endpoints, Stripe &amp; Webmail</h3>
+                    <h3 className="font-display text-base font-extrabold text-nile">External Endpoints, Payment Links &amp; Webmail</h3>
                     <p className="text-[0.7rem] text-ink-2">Single source of truth for external links, webhooks, and feeds.</p>
                   </div>
                 </div>
                 <button
                   type="button"
-                  onClick={() => saveAll("Updated external API endpoints, Stripe checkout links & Staff Webmail URL")}
+                  onClick={() => saveAll("Updated external API endpoints, payment links & Staff Webmail URL")}
                   className="inline-flex h-8 items-center gap-1 rounded-full bg-nile px-4 text-xs font-bold text-white hover:bg-teal"
                 >
                   <Save className="size-3.5" />
@@ -1123,29 +1180,29 @@ export default function IntegrationsAndWorkflowsPage() {
                     onChange={(e) =>
                       setCfg({ ...cfg, externalApis: { ...cfg.externalApis, newsletterWebhookUrl: e.target.value } })
                     }
-                    placeholder="https://hooks.zapier.com/... or Mailchimp/Buttondown webhook"
+                    placeholder="Optional webhook adapter (MailerLite uses /.netlify/functions/mailerlite-subscribe)"
                     className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 font-mono text-xs"
                   />
                 </label>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="block font-bold text-nile">
-                    Stripe Study Packs URL
-                    <input
-                      type="url"
-                      value={cfg.externalApis.stripeStudyPacksUrl}
-                      onChange={(e) =>
-                        setCfg({ ...cfg, externalApis: { ...cfg.externalApis, stripeStudyPacksUrl: e.target.value } })
-                      }
-                      className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 font-mono text-xs"
-                    />
-                  </label>
-                  <label className="block font-bold text-nile">
-                    Stripe Sadaqah Jariyah URL
+                    Support Our School Payment Link
                     <input
                       type="url"
                       value={cfg.externalApis.stripeSadaqahUrl}
                       onChange={(e) =>
                         setCfg({ ...cfg, externalApis: { ...cfg.externalApis, stripeSadaqahUrl: e.target.value } })
+                      }
+                      className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 font-mono text-xs"
+                    />
+                  </label>
+                  <label className="block font-bold text-nile">
+                    Optional Tuition Payment Link
+                    <input
+                      type="url"
+                      value={cfg.externalApis.stripeStudyPacksUrl}
+                      onChange={(e) =>
+                        setCfg({ ...cfg, externalApis: { ...cfg.externalApis, stripeStudyPacksUrl: e.target.value } })
                       }
                       className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 font-mono text-xs"
                     />

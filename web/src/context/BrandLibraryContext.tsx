@@ -21,9 +21,10 @@ import type {
 } from "@/types/bcea";
 import { DEFAULT_BRAND_LIBRARY } from "@/data/seedEnterprise";
 import { recordAuditEvent } from "@/lib/globalAuditLog";
-import { containsLegacyEmDash, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
+import { containsLegacyCopy, sanitizeEmDashesDeep } from "@/lib/sanitizeCopy";
 
-const STORAGE_KEY = "bcea_brand_library_v4";
+const STORAGE_KEY = "bcea_brand_library_v5";
+const LEGACY_STORAGE_KEY = "bcea_brand_library_v4";
 
 type BrandLibraryContextValue = {
   brand: BrandLibraryConfig;
@@ -72,45 +73,62 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const id = window.setTimeout(() => {
       try {
+        const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw !== null) {
+          localStorage.removeItem(LEGACY_STORAGE_KEY);
+        }
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as Partial<BrandLibraryConfig>;
+        const sourceRaw = raw ?? legacyRaw;
+        if (sourceRaw) {
+          const parsed = JSON.parse(sourceRaw) as Partial<BrandLibraryConfig>;
+          const isLegacyMigration = !raw && Boolean(legacyRaw);
           const merged: BrandLibraryConfig = {
             logos: { ...DEFAULT_BRAND_LIBRARY.logos, ...parsed.logos },
             colors: { ...DEFAULT_BRAND_LIBRARY.colors, ...parsed.colors },
             marquee: { ...DEFAULT_BRAND_LIBRARY.marquee, ...parsed.marquee },
-            headerConfig: {
-              ...DEFAULT_BRAND_LIBRARY.headerConfig,
-              ...parsed.headerConfig,
-              navItems:
-                parsed.headerConfig?.navItems && parsed.headerConfig.navItems.length > 0
-                  ? parsed.headerConfig.navItems
-                  : DEFAULT_BRAND_LIBRARY.headerConfig.navItems,
-            },
-            footerConfig: {
-              ...DEFAULT_BRAND_LIBRARY.footerConfig,
-              ...parsed.footerConfig,
-              columns:
-                parsed.footerConfig?.columns && parsed.footerConfig.columns.length > 0
-                  ? parsed.footerConfig.columns
-                  : DEFAULT_BRAND_LIBRARY.footerConfig.columns,
-            },
+            headerConfig: isLegacyMigration
+              ? DEFAULT_BRAND_LIBRARY.headerConfig
+              : {
+                  ...DEFAULT_BRAND_LIBRARY.headerConfig,
+                  ...parsed.headerConfig,
+                  navItems:
+                    parsed.headerConfig?.navItems && parsed.headerConfig.navItems.length > 0
+                      ? parsed.headerConfig.navItems
+                      : DEFAULT_BRAND_LIBRARY.headerConfig.navItems,
+                },
+            footerConfig: isLegacyMigration
+              ? DEFAULT_BRAND_LIBRARY.footerConfig
+              : {
+                  ...DEFAULT_BRAND_LIBRARY.footerConfig,
+                  ...parsed.footerConfig,
+                  columns:
+                    parsed.footerConfig?.columns && parsed.footerConfig.columns.length > 0
+                      ? parsed.footerConfig.columns
+                      : DEFAULT_BRAND_LIBRARY.footerConfig.columns,
+                },
             footerCredit: { ...DEFAULT_BRAND_LIBRARY.footerCredit, ...parsed.footerCredit },
-            seoMeta: {
-              ...DEFAULT_BRAND_LIBRARY.seoMeta,
-              ...parsed.seoMeta,
-              pageOverrides: {
-                ...DEFAULT_BRAND_LIBRARY.seoMeta.pageOverrides,
-                ...parsed.seoMeta?.pageOverrides,
-              },
-              schemaOrg: {
-                ...DEFAULT_BRAND_LIBRARY.seoMeta.schemaOrg,
-                ...parsed.seoMeta?.schemaOrg,
-              },
-            },
+            seoMeta: isLegacyMigration
+              ? DEFAULT_BRAND_LIBRARY.seoMeta
+              : {
+                  ...DEFAULT_BRAND_LIBRARY.seoMeta,
+                  ...parsed.seoMeta,
+                  pageOverrides: {
+                    ...DEFAULT_BRAND_LIBRARY.seoMeta.pageOverrides,
+                    ...parsed.seoMeta?.pageOverrides,
+                  },
+                  schemaOrg: {
+                    ...DEFAULT_BRAND_LIBRARY.seoMeta.schemaOrg,
+                    ...parsed.seoMeta?.schemaOrg,
+                  },
+                },
             integrations: {
               ...DEFAULT_BRAND_LIBRARY.integrations,
               ...parsed.integrations,
+              showPublicAiAssistant: isLegacyMigration
+                ? false
+                : typeof parsed.integrations?.showPublicAiAssistant === "boolean"
+                  ? parsed.integrations.showPublicAiAssistant
+                  : DEFAULT_BRAND_LIBRARY.integrations.showPublicAiAssistant,
               useLiveLlmForAssistant:
                 typeof parsed.integrations?.useLiveLlmForAssistant === "boolean"
                   ? parsed.integrations.useLiveLlmForAssistant
@@ -140,8 +158,8 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
                 ...parsed.integrations?.externalApis,
               },
               workflows:
-                parsed.integrations?.workflows && parsed.integrations.workflows.length > 0
-                  ? parsed.integrations.workflows
+                !isLegacyMigration && parsed.integrations?.workflows && parsed.integrations.workflows.length > 0
+                  ? parsed.integrations.workflows.filter((w) => w.id !== "wf-aladhan-prayer")
                   : DEFAULT_BRAND_LIBRARY.integrations.workflows,
               visualWorkflows:
                 parsed.integrations?.visualWorkflows && parsed.integrations.visualWorkflows.length > 0
@@ -158,7 +176,7 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
           const cleaned = sanitizeEmDashesDeep(merged);
           setBrand(cleaned);
           syncCssVariables(cleaned);
-          if (containsLegacyEmDash(raw)) {
+          if (isLegacyMigration || containsLegacyCopy(sourceRaw)) {
             try {
               localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
             } catch {
@@ -203,6 +221,7 @@ export function BrandLibraryProvider({ children }: { children: ReactNode }) {
     syncCssVariables(DEFAULT_BRAND_LIBRARY);
     try {
       localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
       /* ignore */
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, HeartHandshake } from "lucide-react";
+import { ArrowRight, HeartHandshake, ReceiptText } from "lucide-react";
 import { usePlatformData } from "@/context/PlatformDataContext";
 import { useLocale } from "@/lib/i18n/LocaleProvider";
 import { QuranAyahPlaque } from "@/components/sponsors/QuranAyahPlaque";
@@ -19,22 +19,33 @@ export function SadaqahSection({ showAyah = true }: { showAyah?: boolean }) {
         <div className="max-w-2xl">
           <p className="eyebrow">
             <HeartHandshake aria-hidden className="size-4 text-emerald" />
-            {t("Sadaqah Jariyah · Takaful & Ilm", "الصدقة الجارية · التكافل والعلم")}
+            {t("Support Our School · General Giving & Tuition Fund", "دعم الأكاديمية · الدعم العام وبرنامج دعم الرسوم")}
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-nile">
-            {t("Sponsor a Student & Classroom Library", "اكفل طالباً أو مكتبة صفية")}
+            {t("Support Our School", "ادعم مدرستنا وطلابنا")}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-2">
             {t(
-              "Dignified, confidential giving supporting tuition bursaries for Surrey families in need, Annual Quran Competition prizes, and classroom Arabic libraries.",
-              "عطاء كريم وسري لدعم المنح الدراسية للأسر المحتاجة وجوائز مسابقة القرآن السنوية ومكتبات الفصول العربية.",
+              "Contributions directly support General Giving (classroom books, Quran competition awards, and student learning activities) and our confidential Tuition Fund Program for Surrey families experiencing hardship.",
+              "تساهم تبرعاتكم مباشرة في الدعم العام للأكاديمية (الكتب الصفية وجوائز القرآن والأنشطة الطلابية) وبرنامج دعم الرسوم الطلابية السري للأسر المستحقة.",
             )}
           </p>
         </div>
         {showAyah && <QuranAyahPlaque className="w-full lg:w-auto lg:max-w-[460px] lg:shrink-0" />}
       </div>
 
-      <div className="grid gap-5 md:grid-cols-3 items-stretch">
+      {/* Explicit Receipt Notice: Payment receipts only, no charitable tax receipts */}
+      <div className="flex items-start gap-3 rounded-2xl border border-gold/40 bg-gold-100/50 px-5 py-3.5 text-xs leading-relaxed text-nile sm:text-sm">
+        <ReceiptText aria-hidden className="mt-0.5 size-4 shrink-0 text-gold-600" />
+        <p className="font-medium">
+          {t(
+            "Receipt Notice: Official payment receipts are issued for all contributions; BCEA does not issue charitable tax receipts.",
+            "تنويه الإيصالات: يُصدر إيصال دفع رسمي فقط لجميع المساهمات، ولا تصدر الأكاديمية إيصالات ضريبية للتبرعات.",
+          )}
+        </p>
+      </div>
+
+      <div className="grid items-stretch gap-5 md:grid-cols-2">
         {active.map((tier) => {
           const external = /^https?:/.test(tier.payment_url);
           return (

@@ -61,7 +61,7 @@ const PILLAR_DOTS = ["bg-teal", "bg-gold", "bg-emerald", "bg-leaf"];
 
 /**
  * 01 · ACADEMIC PATHWAY & PROGRAMS
- * Consolidates all 6 Grade Levels (Pre-K through Grade 12 BC Credit & Adult Program)
+ * Consolidates all 6 Grade Levels (Pre-K through Grade 11 BC Arabic Credit & Adult Program)
  * and the 4 BCEA Academic Pillars into ONE unified, non-repetitive interactive explorer.
  */
 export function AcademicPathwayExplorer() {
@@ -87,8 +87,8 @@ export function AcademicPathwayExplorer() {
         id="academic-pathway-heading"
         eyebrow={{ en: "01 · Academic Pathway & Programs", ar: "٠١ · المسار الأكاديمي والبرامج" }}
         title={{
-          en: "One Structured Journey from Pre-K to BC High School Credit & Adult Mastery",
-          ar: "مسار تعليمي متكامل من الروضة إلى ساعات الثانوية المعتمدة وبرنامج الكبار",
+          en: "One Structured Journey from Pre-K to Grade 11 BC Arabic Credit & Adult Mastery",
+          ar: "مسار تعليمي متكامل من الروضة إلى معادلة الصف ١١ في BC وبرنامج الكبار",
         }}
         lead={{
           en: "Explore each stage's learning milestones, authentic Surrey campus life, and four core academic pillars, then jump directly into pre-filled registration.",

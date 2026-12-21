@@ -134,7 +134,8 @@ export function ArcadeGameTheater({
           <iframe
             src={game.embed_url}
             title={game.title_en}
-            sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-pointer-lock"
+            referrerPolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-forms"
             allow="fullscreen; gamepad"
             onLoad={() => setLoaded(true)}
             className="h-full w-full border-0"
@@ -164,7 +165,7 @@ export function CleanArcadePreview({ fullPage = false }: { fullPage?: boolean })
 
   const inner = (
     <div className="space-y-7">
-      {fullPage && <SponsorSlot zone="interactive_result_spotlight" variant="micro" />}
+      {fullPage && <SponsorSlot zone="interactive_result_spotlight" variant="micro" tier="gold" />}
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div role="tablist" aria-label={t("Game categories", "فئات الألعاب")} className="flex flex-wrap gap-2">
@@ -243,13 +244,6 @@ export function CleanArcadePreview({ fullPage = false }: { fullPage?: boolean })
             {t("Open Student Learning Games", "فتح أنشطة وألعاب الطلاب")}
             <ArrowRight aria-hidden className="rtl-flip size-4" />
           </Link>
-          <Link
-            href="/resources"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-sand bg-canvas px-6 text-sm font-semibold text-nile transition hover:border-teal hover:text-teal"
-          >
-            {t("Downloadable Study Packs", "حزم الدراسة الرقمية")}
-            <ArrowRight aria-hidden className="rtl-flip size-4" />
-          </Link>
         </div>
       )}
 
@@ -263,10 +257,10 @@ export function CleanArcadePreview({ fullPage = false }: { fullPage?: boolean })
     <Section tone="surface" labelledBy="games-heading">
       <SectionHeader
         id="games-heading"
-        eyebrow={{ en: "06 · Student Learning Activities", ar: "٠٦ · أنشطة التعلّم التفاعلية للطلاب" }}
+        eyebrow={{ en: "05 · Student Learning Activities", ar: "٠٥ · أنشطة التعلّم التفاعلية للطلاب" }}
         title={{ en: "Modest, Ad-Free Arabic, Islamic & Math Practice", ar: "أنشطة تعليمية هادفة وآمنة في العربية والإسلاميات والرياضيات" }}
         lead={{
-          en: "Curated, chat-free enrichment activities hosted safely via CleanArcade.com alongside downloadable study packs to support home practice between Sundays.",
+          en: "Curated, chat-free enrichment activities hosted safely via CleanArcade.com to support home practice between Sundays.",
           ar: "أنشطة إثرائية منتقاة خالية من الإعلانات والدردشة لمساندة الطلاب في المراجعة المنزلية طوال الأسبوع.",
         }}
       />

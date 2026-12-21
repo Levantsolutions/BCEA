@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import type { AdminPermission } from "@/types/bcea";
+import { LAUNCH_FLAGS } from "@/config/siteConfig";
 import { useAuth } from "@/context/AuthContext";
 import { useBrandLibrary } from "@/context/BrandLibraryContext";
 import { usePlatformData } from "@/context/PlatformDataContext";
@@ -43,15 +44,17 @@ interface AdminSearchHit {
 
 const STATIC_NAV_HITS: AdminSearchHit[] = [
   { id: "nav-analytics", category: "Navigation", title: "Granular Analytics", subtitle: "Traffic, World Map, Sponsor ROI & Busiest Hours", href: "/admin/analytics", perm: "analytics:read" },
-  { id: "nav-cms", category: "Navigation", title: "CMS Studio", subtitle: "News, Programs, Grades, Hero Slides & Study Packs", href: "/admin/cms", perm: "cms:manage" },
-  { id: "nav-hf", category: "Navigation", title: "Header & Footer Manager", subtitle: "Edit navigation, campus address, socials & Levant credit", href: "/admin/cms#header-footer", perm: "cms:manage" },
-  { id: "nav-tickets", category: "Navigation", title: "Tickets Inbox", subtitle: "AI Assistant follow-up & family inquiries", href: "/admin/tickets", perm: "tickets:manage" },
+  { id: "nav-cms", category: "Navigation", title: "CMS Studio", subtitle: "School Stories, Programs, Grades, Hero Slides & Sponsors", href: "/admin/cms", perm: "cms:manage" },
+  { id: "nav-hf", category: "Navigation", title: "Header & Footer Manager", subtitle: "Edit navigation, campus address, socials & developer credit", href: "/admin/cms#header-footer", perm: "cms:manage" },
+  { id: "nav-tickets", category: "Navigation", title: "Tickets Inbox", subtitle: "Contact & AI Assistant family inquiries", href: "/admin/tickets", perm: "tickets:manage" },
   { id: "nav-events", category: "Navigation", title: "School Event Planner", subtitle: "Ramadan, Eid Bazaar booths, volunteers & Calendar sync", href: "/admin/events", perm: "events:manage" },
-  { id: "nav-board", category: "Navigation", title: "Board Members Portal", subtitle: "Meetings, Quorum, Resolutions & Printable MoM", href: "/board", perm: "board:read" },
+  ...(LAUNCH_FLAGS.boardPortalEnabled
+    ? [{ id: "nav-board", category: "Navigation" as const, title: "Board Members Portal", subtitle: "Meetings, Quorum, Resolutions & Printable MoM", href: "/board", perm: "board:read" as AdminPermission }]
+    : []),
   { id: "nav-brand", category: "Navigation", title: "Brand Studio & Asset Library", subtitle: "Official Logos, 9-Color System, 6-Slide Deck & Canva Hub", href: "/admin/brand-library", perm: "brand:manage" },
   { id: "nav-media", category: "Navigation", title: "Media Library", subtitle: "Upload, tag & swap BCEA photos across pages", href: "/admin/brand-library#media", perm: "brand:manage" },
   { id: "nav-seo", category: "Navigation", title: "SEO & Meta Studio", subtitle: "Bilingual meta tags, OpenGraph previews & Schema.org JSON-LD", href: "/admin/brand-library#seo", perm: "brand:manage" },
-  { id: "nav-integrations", category: "Navigation", title: "Integration & Workflows", subtitle: "Visual Workflow Builder, AI, Resend, EmailJS & AlAdhan API", href: "/admin/integrations", perm: "integrations:manage" },
+  { id: "nav-integrations", category: "Navigation", title: "Integration & Workflows", subtitle: "Visual Workflow Builder, AI, MailerLite, Sheets & Resend", href: "/admin/integrations", perm: "integrations:manage" },
   { id: "nav-workflows", category: "Navigation", title: "Visual Workflow Builder", subtitle: "Node-based BCEA school automations canvas", href: "/admin/integrations#workflows", perm: "integrations:manage" },
   { id: "nav-users", category: "Navigation", title: "Users & RBAC", subtitle: "Collaborator accounts, presets & 18 BCEA permissions", href: "/admin/users", perm: "users:manage" },
   { id: "nav-audit", category: "Navigation", title: "Global Audit Log", subtitle: "Control-panel-wide governance trail & JSON/CSV export", href: "/admin/users#audit", perm: "audit:read" },
@@ -205,7 +208,7 @@ export function AdminGlobalSearchBar() {
       );
     }
 
-    if (can("board:read")) {
+    if (LAUNCH_FLAGS.boardPortalEnabled && can("board:read")) {
       data.boardMeetings.forEach((bm) =>
         items.push({
           id: `bm-${bm.id}`,
@@ -235,7 +238,6 @@ export function AdminGlobalSearchBar() {
         { id: "conn-gemini", category: "Workflows & APIs", title: "Google Gemini Connector", subtitle: `Model: ${brand.integrations.ai.gemini.model}`, href: "/admin/integrations#ai", perm: "integrations:manage" },
         { id: "conn-resend", category: "Workflows & APIs", title: "Resend Email Connector", subtitle: `From: ${brand.integrations.email.resend.fromEmail}`, href: "/admin/integrations#email", perm: "integrations:manage" },
         { id: "conn-emailjs", category: "Workflows & APIs", title: "EmailJS Connector", subtitle: "Bilingual templates & test email dispatch", href: "/admin/integrations#email", perm: "integrations:manage" },
-        { id: "conn-aladhan", category: "Workflows & APIs", title: "AlAdhan Prayer API", subtitle: "Surrey, BC ISNA Prayer Timings & Header Countdown", href: "/admin/integrations#apis", perm: "integrations:manage" },
       );
     }
 

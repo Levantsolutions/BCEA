@@ -250,10 +250,10 @@ export function WorkflowInspectorPane({
                 className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 text-xs font-medium text-nile"
               >
                 <option value="Any sponsorship tier">Any sponsorship tier</option>
-                <option value="Gold Patron">Gold Patron</option>
-                <option value="Silver Community Partner">Silver Community Partner</option>
-                <option value="Bronze Supporter">Bronze Supporter</option>
-                <option value="Sadaqah Jariyah Bursary">Sadaqah Jariyah Bursary</option>
+                <option value="Gold Sponsor">Gold Sponsor</option>
+                <option value="Silver Sponsor">Silver Sponsor</option>
+                <option value="Bronze Sponsor">Bronze Sponsor</option>
+                <option value="Support Our School">Support Our School</option>
               </select>
             </label>
           )}
@@ -271,8 +271,8 @@ export function WorkflowInspectorPane({
                 <option value="/programs">/programs (Academic Programs)</option>
                 <option value="/about/curriculum">/about/curriculum (BC Credit)</option>
                 <option value="/about/calendar">/about/calendar (School Events)</option>
-                <option value="/sponsors">/sponsors (Patronage Media Kit)</option>
-                <option value="/support">/support (Sadaqah Jariyah)</option>
+                <option value="/sponsors">/sponsors (Community Sponsors)</option>
+                <option value="/support">/support (Support Our School)</option>
                 <option value="/contact">/contact (Contact Office)</option>
               </select>
             </label>
@@ -488,7 +488,7 @@ export function WorkflowInspectorPane({
                     <option value="Arabic Welcome Email (Resend/EmailJS)">Arabic Welcome Email (Resend/EmailJS)</option>
                     <option value="English Welcome Email (Resend/EmailJS)">English Welcome Email (Resend/EmailJS)</option>
                     <option value="Bilingual Welcome Email">Bilingual Welcome Email</option>
-                    <option value="Weekly Surrey Bulletin Welcome">Weekly Surrey Bulletin Welcome</option>
+                    <option value="School Newsletter Welcome">School Newsletter Welcome</option>
                     <option value="AI Ticket Confirmation Receipt">AI Ticket Confirmation Receipt</option>
                   </select>
                 </label>
@@ -585,7 +585,7 @@ export function WorkflowInspectorPane({
                 List / Audience Tag
                 <input
                   type="text"
-                  value={c.listTag || "weekly-surrey-bulletin"}
+                  value={c.listTag || "school-newsletter"}
                   onChange={(e) => setCfg({ listTag: e.target.value })}
                   className="mt-1 h-9 w-full rounded-xl border border-sand bg-canvas px-3 font-mono text-xs"
                 />

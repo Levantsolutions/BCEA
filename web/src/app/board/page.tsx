@@ -77,7 +77,7 @@ export default function BoardPortalPage() {
       meeting_time: "6:30 PM – 8:00 PM PST",
       location: newLoc,
       quorum_required: 4,
-      attendees: boardMeetings[0].attendees.map((a, i) => ({ ...a, id: `ba-${Date.now()}-${i}` })),
+      attendees: (boardMeetings[0]?.attendees ?? []).map((a, i) => ({ ...a, id: `ba-${Date.now()}-${i}` })),
       minutes: {
         call_to_order: "Meeting called to order. Quorum verified.",
         previous_minutes_approval: "Previous meeting minutes approved.",
@@ -183,6 +183,17 @@ export default function BoardPortalPage() {
             className="h-10 rounded-xl border border-sand bg-surface px-3 text-sm sm:col-span-4"
           />
         </form>
+      )}
+
+      {filtered.length === 0 && (
+        <div className="card p-8 text-center">
+          <p className="font-display text-lg font-bold text-nile">
+            Board Portal Paused for Launch
+          </p>
+          <p className="mt-2 text-sm text-ink-2">
+            Sample board meeting records are cleared for launch privacy. Authorized board admins can create a new meeting record above when ready.
+          </p>
+        </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-[300px_1fr]">

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { BookOpen, CheckCircle2, Download, Loader2, ShoppingBag, X } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, Clock, Download, Loader2, ShoppingBag, X } from "lucide-react";
+import { LAUNCH_FLAGS } from "@/config/siteConfig";
 import { RESOURCE_TRACK_LABELS } from "@/data/resources";
 import type { CmsStudyPack } from "@/types/bcea";
 import { usePlatformData } from "@/context/PlatformDataContext";
@@ -20,6 +21,40 @@ export function ResourcesClient() {
   const [modalItem, setModalItem] = useState<CmsStudyPack | null>(null);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "err">("idle");
+
+  if (!LAUNCH_FLAGS.studyPacksEnabled) {
+    return (
+      <div className="card mx-auto max-w-2xl p-8 text-center md:p-10">
+        <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-teal-50 text-teal">
+          <Clock aria-hidden className="size-7" />
+        </span>
+        <h2 className="mt-5 font-display text-2xl font-bold text-nile">
+          {t("Digital Study Packs launching later", "حزم الدراسة الرقمية ستنطلق لاحقاً")}
+        </h2>
+        <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink-2">
+          {t(
+            "Downloadable study packs and printables are scheduled for a later phase. Explore our live academic programs or contact the school office for classroom materials.",
+            "تم جدولة حزم الدراسة الرقمية والمطبوعات لمرحلة قادمة. يمكنكم استكشاف برامجنا الأكاديمية الحالية أو التواصل مع إدارة المدرسة.",
+          )}
+        </p>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href="/programs"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-6 text-sm font-bold text-nile shadow-[var(--shadow-gold)] transition hover:bg-nile hover:text-white"
+          >
+            {t("Back to Programs", "العودة إلى البرامج")}
+            <ArrowRight aria-hidden className="rtl-flip size-4" />
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-sand bg-canvas px-5 text-sm font-semibold text-nile transition hover:border-gold"
+          >
+            {t("Contact School Office", "تواصل مع الإدارة")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   const published = studyPacks.filter((r) => r.status === "published");
   const items = filter === "all" ? published : published.filter((r) => r.target_track === filter);

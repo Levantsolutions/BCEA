@@ -6,7 +6,7 @@ import { RegistrationWizard } from "./RegistrationWizard";
 export const metadata: Metadata = {
   title: "Apply / Register",
   description:
-    "Unified 4-step online registration for K–12 Arabic, BC High School Credit Arabic, Quranic & Islamic Studies, and Adult Arabic at BC Egyptian Academy in Surrey, BC.",
+    "Unified 4-step family registration for K–12 Arabic, Grade 11 BC High School Credit Arabic, Quran & Islamic Studies, and Adult Arabic at BC Egyptian Academy in Surrey, BC.",
 };
 
 export default function RegisterPage() {
@@ -14,10 +14,10 @@ export default function RegisterPage() {
     <>
       <PageHero
         eyebrow={{ en: "Admissions · 2026–2027", ar: "القبول والتسجيل · ٢٠٢٦–٢٠٢٧" }}
-        title={{ en: "Student Registration & Application", ar: "التسجيل وطلب الالتحاق" }}
+        title={{ en: "Family & Student Registration", ar: "تسجيل الأسرة والطلاب" }}
         lead={{
-          en: "A calm, 4-step guided application with local auto-save, sibling discount review and instant confirmation receipt.",
-          ar: "نموذج ميسّر من ٤ خطوات مع حفظ تلقائي وإمكانية طلب خصم الإخوة وإيصال تأكيد فوري.",
+          en: "Register one or more children in a calm 4-step family application with medical safety notes, authorized pick-up contacts, explicit photo consent, and instant confirmation receipt.",
+          ar: "سجّل طفلاً واحداً أو أكثر في نموذج أسري ميسّر من ٤ خطوات يشمل الملاحظات الصحية وأشخاص الاستلام المخوّلين وموافقة التصوير الصريحة وإيصال تأكيد فوري.",
         }}
         crumbs={[{ label: { en: "Register", ar: "التسجيل" } }]}
       />

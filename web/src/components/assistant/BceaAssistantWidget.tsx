@@ -35,7 +35,7 @@ const TICKET_TOPICS = [
 ];
 
 const STARTER_CHIPS: Array<{ en: string; ar: string; opensTicket?: boolean }> = [
-  { en: "How does BC High School Credit work?", ar: "كيف تعمل ساعات الثانوية المعتمدة؟" },
+  { en: "How does Grade 11 BC Arabic Credit work?", ar: "كيف تعمل معادلة الصف ١١ للغة العربية؟" },
   { en: "What grades & Adult classes do you offer?", ar: "ما الصفوف وبرامج الكبار المتاحة؟" },
   { en: "When are the next school events?", ar: "ما مواعيد الفعاليات القادمة؟" },
   { en: "How can my business sponsor BCEA?", ar: "كيف ترعى شركتي الأكاديمية؟" },
@@ -64,8 +64,8 @@ export function BceaAssistantWidget() {
       sender: "assistant",
       text:
         locale === "ar"
-          ? "السلام عليكم! أهلاً بك في مساعد الأكاديمية المصرية في سري. اسألني عن الصفوف، ساعات الثانوية المعتمدة، برنامج الكبار، التقويم الدراسي، أو الرعاية المجتمعية."
-          : "As-salamu alaykum! Welcome to the BCEA Family & Admissions Assistant. Ask me anything about our grades, BC High School Credit, Adult Program, Surrey events, or ethical sponsorships.",
+          ? "السلام عليكم! أهلاً بك في مساعد الأكاديمية المصرية في سري. اسألني عن الصفوف، معادلة الصف ١١ للغة العربية، برنامج الكبار، التقويم الدراسي، أو الرعاية المجتمعية."
+          : "As-salamu alaykum! Welcome to the BCEA Family & Admissions Assistant. Ask me anything about our grades, Grade 11 BC Arabic Credit, Adult Program, Surrey events, or community sponsorships.",
       timestamp: "2026-12-16T00:00:00.000Z",
     },
   ]);
@@ -205,21 +205,32 @@ export function BceaAssistantWidget() {
       chatTranscript: messages,
     });
 
-    // Optional FastAPI backend forward when API is connected (fails silently on static Netlify export)
-    const apiBase = process.env.NEXT_PUBLIC_BCEA_API_BASE;
-    if (apiBase) {
-      try {
-        await fetch(`${apiBase.replace(/\/$/, "")}/api/tickets`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(created),
-        });
-      } catch {
-        /* local reactive Tickets Inbox already persisted */
+    // Post to Netlify Function (`/.netlify/functions/tickets`) with clean static preview fallback
+    let remoteTicketId = created.ticketId;
+    try {
+      const res = await fetch("/.netlify/functions/tickets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic,
+          full_name: visitorName.trim(),
+          email: visitorEmail.trim(),
+          phone_number: visitorPhone.trim() || null,
+          subject,
+          message: questionSummary.trim(),
+          preferred_locale: preferredLocale,
+          source_page: pathname || "/",
+        }),
+      });
+      if (res.ok) {
+        const payload = (await res.json().catch(() => null)) as { ticketId?: string } | null;
+        if (payload?.ticketId) remoteTicketId = payload.ticketId;
       }
+    } catch {
+      /* local reactive Tickets Inbox already persisted */
     }
 
-    setSubmittedTicketId(created.ticketId);
+    setSubmittedTicketId(remoteTicketId);
     setTicketMode(false);
     setSuggestTicketBanner(false);
     setMessages((prev) => [

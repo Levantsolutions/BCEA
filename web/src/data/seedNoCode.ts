@@ -1,6 +1,5 @@
 import type {
   AcademicGradeLevel,
-  AdhanConfig,
   HeroSlide,
   SadaqahTier,
   SocialLinkItem,
@@ -119,8 +118,8 @@ export const SEED_GRADE_LEVELS: AcademicGradeLevel[] = [
   {
     id: "grd-hs2",
     order: 5,
-    title_en: "Grades 11–12 (BC Ministry Credit)",
-    title_ar: "الصفوف ١١–١٢ (الساعات المعتمدة)",
+    title_en: "Grade 11 Arabic (BC Ministry Credit)",
+    title_ar: "الصف الحادي عشر (معادلة وزارة التعليم في BC)",
     age_label_en: "BC Accredited",
     age_label_ar: "معتمد في BC",
     summary_en: "Accredited Arabic-as-a-Second-Language Graduation Credit",
@@ -158,14 +157,14 @@ export const SEED_SPONSOR_PLANS: SponsorTierPlan[] = [
   {
     id: "plan-bronze",
     tier_key: "bronze",
-    name_en: "Bronze Community Patron",
+    name_en: "Bronze Community Sponsor",
     name_ar: "راعٍ مجتمعي برونزي",
     price_cad: 75,
     interval: "monthly",
     features: [
-      { en: "Trusted Surrey Family & Halal Services Directory listing", ar: "إدراج في دليل خدمات أسر سري الحلال الموثوق" },
-      { en: "1 monthly Surrey Family Bulletin newsletter mention", ar: "إشارة شهرية في النشرة البريدية لأسر سري" },
-      { en: "Official BCEA Ethical Community Partner badge", ar: "شارة «شريك مجتمعي أخلاقي» المعتمدة من الأكاديمية" },
+      { en: "Logo & link in the Our Sponsors section", ar: "إدراج الشعار والرابط في قسم رعاتنا" },
+      { en: "Monthly School Newsletter mention (labelled Sponsored)", ar: "ذكر شهري في النشرة المدرسية (بعبارة برعاية)" },
+      { en: "Aligned with BCEA Community Sponsor Guidelines", ar: "متوافق مع إرشادات الرعاية المجتمعية للأكاديمية" },
     ],
     highlighted: false,
     max_slots: 12,
@@ -177,17 +176,17 @@ export const SEED_SPONSOR_PLANS: SponsorTierPlan[] = [
   {
     id: "plan-silver",
     tier_key: "silver",
-    name_en: "Silver Community Patron",
+    name_en: "Silver Community Sponsor",
     name_ar: "راعٍ مجتمعي فضي",
     price_cad: 150,
     interval: "monthly",
     features: [
-      { en: "Everything in Bronze Community Patron", ar: "كل مزايا الباقة البرونزية" },
-      { en: "Native Newsroom partner spotlight card", ar: "بطاقة شريك مدمجة في غرفة الأخبار" },
-      { en: "Weekly Trivia & Program Matcher result spotlight", ar: "ظهور مميز في نتيجة المسابقة ومستشار البرامج" },
-      { en: "Bi-weekly newsletter placement + monthly ROI report", ar: "ظهور كل أسبوعين في النشرة وتقرير أثر شهري" },
+      { en: "Everything in Bronze Community Sponsor", ar: "كل مزايا الباقة البرونزية" },
+      { en: "Featured placement on the News & Newsletter page", ar: "ظهور مميز في صفحة الأخبار والنشرة" },
+      { en: "School Calendar event spotlight recognition", ar: "ظهور تعريفي في بطاقة فعاليات التقويم" },
+      { en: "School Newsletter card placement (labelled Sponsored)", ar: "بطاقة في النشرة المدرسية (بعبارة برعاية)" },
     ],
-    highlighted: true,
+    highlighted: false,
     max_slots: 6,
     cta_label_en: "Reserve Silver Tier",
     cta_label_ar: "احجز الباقة الفضية",
@@ -197,15 +196,15 @@ export const SEED_SPONSOR_PLANS: SponsorTierPlan[] = [
   {
     id: "plan-gold",
     tier_key: "gold",
-    name_en: "Gold Community Patron",
+    name_en: "Gold Community Sponsor",
     name_ar: "راعٍ مجتمعي ذهبي",
     price_cad: 300,
     interval: "monthly",
     features: [
-      { en: "Everything in Silver Community Patron", ar: "كل مزايا الباقة الفضية" },
-      { en: "Homepage Continuous Marquee + Games banner spotlight", ar: "شريط الصفحة الرئيسية ولافتة ركن الألعاب" },
-      { en: "“Presented by” Weekly Newsletter header", ar: "ترويسة «برعاية» في النشرة الأسبوعية" },
-      { en: "1 quarterly featured partner story + Eid Bazaar priority table", ar: "مقال مميز كل ربع سنة وأولوية طاولة في بازار العيد" },
+      { en: "Everything in Silver Community Sponsor", ar: "كل مزايا الباقة الفضية" },
+      { en: "Homepage Partner Ribbon & Games Hub top Gold slot", ar: "شريط الشركاء في الرئيسية وأعلى ركن الألعاب" },
+      { en: "“Presented by” School Newsletter header (labelled Sponsored)", ar: "ترويسة «برعاية» في النشرة المدرسية" },
+      { en: "Priority recognition at annual school showcases", ar: "تقدير أولوي في الفعاليات المدرسية السنوية" },
     ],
     highlighted: false,
     max_slots: 3,
@@ -218,33 +217,26 @@ export const SEED_SPONSOR_PLANS: SponsorTierPlan[] = [
 
 export const SEED_SADAQAH_TIERS: SadaqahTier[] = [
   {
-    id: "sad-textbooks",
-    title_en: "Sponsor a Classroom Textbook & Library Set",
-    title_ar: "كفالة مجموعة كتب ومكتبة صفية",
-    description_en: "Provides voweled Arabic readers, Tajweed workbooks and illustrated Islamic stories for one Surrey classroom.",
-    description_ar: "توفير قصص عربية مشكولة وكتيبات تجويد ومصادر إسلامية مصورة لفصل دراسي كامل.",
+    id: "sup-general",
+    title_en: "General Giving",
+    title_ar: "الدعم العام للأكاديمية",
+    description_en:
+      "Supports Arabic classroom books, Quran competition awards, and student learning activities. Official payment receipts are issued; BCEA does not issue charitable tax receipts.",
+    description_ar:
+      "يدعم الكتب الصفية وجوائز مسابقة القرآن والأنشطة الطلابية. يُصدر إيصال دفع رسمي فقط ولا تصدر الأكاديمية إيصالات ضريبية.",
     suggested_cad: 75,
     frequency: "one_time",
     payment_url: "/contact?topic=general_office",
     active: true,
   },
   {
-    id: "sad-quran-awards",
-    title_en: "Support Annual Quran Competition Prizes",
-    title_ar: "دعم جوائز مسابقة القرآن الكريم السنوية",
-    description_en: "Funds trophies, certificates and encouragement gifts for KG through Grade 12 reciters and character project presenters.",
-    description_ar: "تمويل الدروع والشهادات وهدايا التشجيع لطلاب الروضة حتى الصف الثاني عشر في مسابقة القرآن.",
-    suggested_cad: 150,
-    frequency: "one_time",
-    payment_url: "/contact?topic=general_office",
-    active: true,
-  },
-  {
-    id: "sad-bursary",
-    title_en: "Student Tuition Bursary Fund (Takaful)",
-    title_ar: "صندوق المنح الدراسية والتكافل للطلاب",
-    description_en: "Confidentially assists families experiencing financial hardship so no child in Surrey is turned away from Arabic & Quran education.",
-    description_ar: "دعم سري وكريم للأسر المحتاجة حتى لا يُحرم أي طفل في سري من تعلّم العربية والقرآن.",
+    id: "sup-tuition-fund",
+    title_en: "Tuition Fund Program",
+    title_ar: "برنامج دعم الرسوم الطلابية",
+    description_en:
+      "Confidentially assists Surrey families experiencing financial hardship so no child is turned away. Official payment receipts are issued; BCEA does not issue charitable tax receipts.",
+    description_ar:
+      "يساعد الأسر المحتاجة بسرية تامة لضمان استمرار أبنائها في تعلّم العربية والقرآن. يُصدر إيصال دفع رسمي فقط ولا تصدر إيصالات ضريبية.",
     suggested_cad: 50,
     frequency: "monthly",
     payment_url: "/contact?topic=general_office",
@@ -281,7 +273,7 @@ export const SEED_SOCIAL_LINKS: SocialLinkItem[] = [
     id: "soc-wa",
     platform: "whatsapp",
     label: "WhatsApp Community",
-    handle: "Surrey Parents Bulletin",
+    handle: "Surrey Parents Updates",
     url: "https://wa.me/17788794362",
     active: true,
   },
@@ -302,13 +294,6 @@ export const SEED_SOCIAL_LINKS: SocialLinkItem[] = [
     active: true,
   },
 ];
-
-export const SEED_ADHAN_CONFIG: AdhanConfig = {
-  city: "Surrey",
-  country: "Canada",
-  method: 2, // ISNA (Islamic Society of North America)
-  show_header_pill: true,
-};
 
 export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
   {
@@ -365,7 +350,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
       {
         id: "m-102-2",
         sender: "assistant",
-        text: "تتوفر لدينا منح سرية من خلال صندوق التكافل (صدقة جارية) للأسر المؤهلة، ويمكن للإدارة تأكيد تفاصيل الرسوم ومواعيد تحديد المستوى مباشرة.",
+        text: "تتوفر لدينا مساعدة سرية من خلال برنامج دعم الرسوم الطلابية للأسر المؤهلة، ويمكن للإدارة تأكيد تفاصيل الرسوم ومواعيد تحديد المستوى مباشرة.",
         links: [{ label: "بوابة التسجيل", href: "/register" }],
         timestamp: "2026-12-14T21:05:02Z",
       },
@@ -398,7 +383,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
       {
         id: "m-103-2",
         sender: "assistant",
-        text: "Our Ethical Community Patronage tiers include Bronze, Silver, and Gold options. Gold includes homepage marquee placement, newsletter header credit, and Eid Bazaar table priority.",
+        text: "Our Community Sponsorship tiers include Bronze ($75), Silver ($150), and Gold ($300). Gold includes Homepage Partner Ribbon placement, School Newsletter header credit, and Games Hub top banner.",
         links: [{ label: "View Sponsorship Tiers", href: "/sponsors" }],
         timestamp: "2026-12-13T16:40:02Z",
       },
@@ -411,7 +396,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
         id: "note-103-1",
         author: "Web & Editorial Manager",
         role: "Website Manager",
-        text: "Verified clinic aligns with BCEA Ethical Partner Charter. Sent 2027 Media Kit & invoice options.",
+        text: "Reviewed clinic submission for alignment with BCEA Sponsor Guidelines. Sent Media Kit & invoice options.",
         type: "internal_note",
         createdAt: "2026-12-14T10:20:00Z",
       },
@@ -428,7 +413,7 @@ export const SEED_SUPPORT_TICKETS: VisitorSupportTicket[] = [
     subject: "Halal artisan vendor booth for Ramadan & Eid Bazaar",
     question:
       "I run a local Surrey Islamic calligraphy & modest gift studio. How do I apply for a vendor table at the upcoming Ramadan/Eid community bazaar?",
-    sourcePage: "/community",
+    sourcePage: "/about/calendar",
     chatTranscript: [],
     status: "resolved",
     priority: "normal",

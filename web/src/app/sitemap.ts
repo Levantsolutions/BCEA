@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/siteConfig";
+import { LAUNCH_FLAGS, siteConfig } from "@/config/siteConfig";
+import { OPEN_POSITIONS } from "@/data/careers";
 import { SEED_CMS_ARTICLES } from "@/data/seedEnterprise";
 
 export const dynamic = "force-static";
@@ -7,7 +8,8 @@ export const dynamic = "force-static";
 /**
  * Production XML Sitemap (`web/out/sitemap.xml`) for Netlify static export.
  * Strictly includes live, indexable public pages and published newsroom articles.
- * Private portals (`/admin/*`, `/board/*`, `/login`, `/staff`, `/api/*`) are excluded.
+ * Private portals (`/admin/*`, `/board/*`, `/login`, `/staff`, `/api/*`) and
+ * parked/retired routes (`/learn`, `/resources`, `/community`, empty `/careers`) are excluded.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");
@@ -31,11 +33,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/news/newsletter", changeFrequency: "weekly", priority: 0.8 },
     { path: "/sponsors", changeFrequency: "monthly", priority: 0.85 },
     { path: "/support", changeFrequency: "monthly", priority: 0.85 },
-    { path: "/resources", changeFrequency: "monthly", priority: 0.8 },
-    { path: "/community", changeFrequency: "weekly", priority: 0.8 },
-    { path: "/learn", changeFrequency: "weekly", priority: 0.8 },
+    ...(LAUNCH_FLAGS.studyPacksEnabled
+      ? [{ path: "/resources", changeFrequency: "monthly" as const, priority: 0.8 }]
+      : []),
+    ...(LAUNCH_FLAGS.wordOfTheDayEnabled
+      ? [{ path: "/learn", changeFrequency: "weekly" as const, priority: 0.8 }]
+      : []),
     { path: "/games", changeFrequency: "monthly", priority: 0.75 },
-    { path: "/careers", changeFrequency: "monthly", priority: 0.75 },
+    ...(OPEN_POSITIONS.length > 0
+      ? [{ path: "/careers", changeFrequency: "monthly" as const, priority: 0.75 }]
+      : []),
     { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   ];
 

@@ -55,7 +55,7 @@ const SOCIAL_PLATFORMS: SocialSpec[] = [
     bestFormats: [
       "Official Event Banners (Fall Registration, Ramadan Community Night, Eid Bazaar)",
       "Full Graduation & Award Photo Albums with clean 3–5 word corner badges",
-      "Bilingual Weekly Newsletter summaries & Community Partner acknowledgments",
+      "Bilingual School Newsletter summaries & Community Partner acknowledgments",
     ],
     mockupType: "banner",
   },
@@ -145,7 +145,7 @@ const SOCIAL_PLATFORMS: SocialSpec[] = [
     feed: "Broadcast Flyer: 1080 × 1350 px (Mobile-First)",
     video: "Status Clips: 1080 × 1920 px (≤30 sec)",
     safeZone: "Design high-contrast typography readable at 360px phone width; never send dense multi-paragraph flyers.",
-    cadence: "1–2 Weekly Digests + Urgent Notices Only",
+    cadence: "Regular Broadcasts + Urgent Notices Only",
     avatarRule: "Official Square EA Crest on Pure Ivory (#FFFFFF) for instant recognition in family chats.",
     bestFormats: [
       "Clean mobile-first bilingual reminders (class times, term dates using live tokens)",
@@ -201,8 +201,8 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
   };
 
   const shortBio = `BC Egyptian Academy · Surrey, BC (Est. 1976)\nK–12 Arabic · BC Credit · Quran · Adult Program\nالأكاديمية المصرية للدراسات العربية والإسلامية\n🌐 bcegyptianacademy.org`;
-  const extendedBioEn = `Serving Surrey, BC families since 1976, the BC Egyptian Academy for Arabic and Islamic Studies offers accredited K–12 Arabic Language, BC High School Credit pathways, Quran & Islamic Studies, and our dedicated Adult Program.`;
-  const extendedBioAr = `تخدم الأكاديمية المصرية في كولومبيا البريطانية عائلات مدينة ساري منذ عام ١٩٧٦ من خلال برامج معتمدة للغة العربية، الساعات الثانوية المعتمدة، القرآن الكريم والدراسات الإسلامية، وبرنامج الكبار.`;
+  const extendedBioEn = `Serving Surrey, BC families since 1976, the BC Egyptian Academy for Arabic and Islamic Studies offers K–12 Arabic Language, Grade 11 BC Arabic Credit equivalency, Quran & Islamic Studies, and our dedicated Adult Program.`;
+  const extendedBioAr = `تخدم الأكاديمية المصرية في كولومبيا البريطانية عائلات مدينة ساري منذ عام ١٩٧٦ من خلال برامج اللغة العربية، ومعادلة اللغة العربية للصف الحادي عشر، والقرآن الكريم والدراسات الإسلامية، وبرنامج الكبار.`;
   const captionTpl = `✨ Registration is open for ${termTok} at BC Egyptian Academy in Surrey, BC: K–12 Arabic, BC High School Credit, Quran & Islamic Studies, and our Adult Program.\n\nالتسجيل مفتوح الآن للفصل الدراسي القادم في الأكاديمية المصرية بساري لبرامج اللغة العربية والقرآن الكريم والدراسات الإسلامية وبرنامج الكبار.\n\n🌐 https://bcegyptianacademy.org/\n📧 ${emailTok} · 📞 ${phoneTok}\n\n#BCEgyptianAcademy #SurreyBC #ArabicEducation #BCHighSchoolCredit #الأكاديمية_المصرية`;
 
   return (
@@ -640,12 +640,12 @@ export function SocialMediaBrandGuideTab({ onToast }: { onToast: (msg: string) =
         </div>
       </div>
 
-      {/* 40/30/20/10 Weekly Cadence + Mandatory Social Guardrails */}
+      {/* 40/30/20/10 Content Cadence + Mandatory Social Guardrails */}
       <div className="grid gap-5 lg:grid-cols-12">
         <div className="card p-6 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.15em] text-teal">Recommended Weekly Content Mix</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-[0.15em] text-teal">Recommended Content Mix</p>
               <h3 className="font-display text-base font-extrabold text-nile">Balanced Community &amp; Academic Cadence</h3>
             </div>
             <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald">

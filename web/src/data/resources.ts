@@ -29,8 +29,8 @@ export const DIGITAL_RESOURCES: DigitalResourceProduct[] = [
   {
     product_id: "res-free-bc-checklist",
     title: {
-      en: "BC High School Arabic Credit Parent Roadmap",
-      ar: "خارطة طريق ساعات العربية المعتمدة لأولياء الأمور",
+      en: "Grade 11 BC Arabic Credit Parent Roadmap",
+      ar: "خارطة طريق معادلة العربية للصف الحادي عشر لأولياء الأمور",
     },
     description: {
       en: "A concise 4-page PDF guide explaining proficiency milestones, exam timing and counsellor credit transfer steps.",
@@ -45,8 +45,8 @@ export const DIGITAL_RESOURCES: DigitalResourceProduct[] = [
   {
     product_id: "res-pack-bc-prep",
     title: {
-      en: "BC High School Credit Arabic Exam Prep Guide",
-      ar: "دليل التحضير لامتحان العربية المعتمد للثانوية",
+      en: "Grade 11 BC Arabic Credit Exam Prep Guide",
+      ar: "دليل التحضير لامتحان معادلة العربية للصف الحادي عشر",
     },
     description: {
       en: "Practice reading passages, structured writing prompts, oral interview cue cards and annotated sample rubrics.",
